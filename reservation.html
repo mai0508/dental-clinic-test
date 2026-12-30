@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子どもの矯正相談 事前問診・予約｜éclat DENTAL CLINIC</title>
+<style>
+:root{--main:#3d8b7a;--dark:#2c6b5d;--accent:#e8f4f0;--text:#333;--sub:#666;--border:#dcebe5}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:#f7faf9;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+header{text-align:center;padding:28px 0 18px}header p{color:var(--sub);margin:0}h1{color:var(--dark);font-size:28px;line-height:1.5;margin:8px 0}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;padding:13px;border:1px solid var(--border);border-radius:999px;background:#fff;font-weight:bold;cursor:pointer}.tabs button.active{background:var(--main);color:#fff}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+h2{font-size:20px;color:var(--dark);margin:0 0 14px}.note{font-size:13px;color:var(--sub)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.slot{padding:14px 10px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;text-align:center}
+.slot.selected{background:var(--main);color:#fff;border-color:var(--main)}.slot:disabled{background:#eee;color:#999;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-weight:bold;margin:16px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:bold;color:var(--dark);font-size:17px;padding:0;margin-bottom:4px}
+.required{color:#b44;font-size:12px;margin-left:6px}.optional{color:var(--sub);font-size:12px;margin-left:6px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.choice{display:flex;align-items:center;gap:10px;min-height:56px;margin:0;padding:12px 14px;border:2px solid var(--border);border-radius:14px;background:#fff;font-weight:normal;cursor:pointer;line-height:1.45}
+.choice input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:var(--main)}
+.choice:has(input:checked),.choice.selected{border-color:var(--main);background:var(--accent);font-weight:bold;color:var(--dark)}
+.choice:focus-within{outline:3px solid #bfe0d5;outline-offset:2px}
+@media(max-width:560px){.choices{grid-template-columns:1fr 1fr}.choice{padding:11px 10px;font-size:15px}}
+.primary{width:100%;margin-top:22px;padding:16px;border:0;border-radius:999px;background:var(--main);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.primary:disabled{background:#aaa}.done{background:var(--accent);border-radius:14px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}th{color:var(--dark)}
+.cancel{border:1px solid #d99;background:#fff;color:#a33;border-radius:999px;padding:6px 12px;cursor:pointer}
+.hidden{display:none}.empty{color:var(--sub);text-align:center;padding:24px}
+@media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}td{border:0;padding:4px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p>éclat DENTAL CLINIC｜尾道市</p>
+<h1>子どもの矯正相談<br>事前問診・予約</h1>
+<p>気になることをまとめて選んで、空いている日時で予約を確定できます。</p>
+<p id="modeBanner" class="note" style="font-weight:bold"></p>
+</header>
+
+<div class="tabs">
+<button id="tabPatient" class="active" type="button">予約する</button>
+<button id="tabAdmin" type="button">院長用・予約一覧</button>
+</div>
+
+<main id="patientView">
+<section class="card">
+<h2>1. 事前問診</h2>
+<p class="note">当てはまるものをまとめて選んでください。相談したからといって、その場で治療を決める必要はありません。</p>
+
+<fieldset>
+<legend>お子さんの年齢<span class="required">必須</span></legend>
+<div class="choices" id="ageChoices">
+<label class="choice"><input type="radio" name="childAge" value="6歳以下">6歳以下</label>
+<label class="choice"><input type="radio" name="childAge" value="7〜9歳">7〜9歳</label>
+<label class="choice"><input type="radio" name="childAge" value="10〜12歳">10〜12歳</label>
+<label class="choice"><input type="radio" name="childAge" value="13歳以上">13歳以上</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>気になっていること<span class="required">必須・複数選択可</span></legend>
+<div class="choices" id="concernChoices">
+<label class="choice"><input type="checkbox" name="concerns" value="出っ歯">出っ歯</label>
+<label class="choice"><input type="checkbox" name="concerns" value="受け口">受け口</label>
+<label class="choice"><input type="checkbox" name="concerns" value="でこぼこ・重なり">でこぼこ・重なり</label>
+<label class="choice"><input type="checkbox" name="concerns" value="すきっ歯">すきっ歯</label>
+<label class="choice"><input type="checkbox" name="concerns" value="前歯が閉じない">前歯が閉じない</label>
+<label class="choice"><input type="checkbox" name="concerns" value="噛み合わせが深い">噛み合わせが深い</label>
+<label class="choice"><input type="checkbox" name="concerns" value="口元の出方">口元の出方</label>
+<label class="choice"><input type="checkbox" name="concerns" value="歯の真ん中のずれ">歯の真ん中のずれ</label>
+<label class="choice"><input type="checkbox" name="concerns" value="分からない">分からない</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>気になる癖・生活習慣<span class="optional">任意・複数選択可</span></legend>
+<div class="choices" id="habitChoices">
+<label class="choice"><input type="checkbox" name="habits" value="口呼吸">口呼吸</label>
+<label class="choice"><input type="checkbox" name="habits" value="下唇を噛む癖">下唇を噛む癖</label>
+<label class="choice"><input type="checkbox" name="habits" value="歯ぎしり・食いしばり">歯ぎしり・食いしばり</label>
+<label class="choice"><input type="checkbox" name="habits" value="舌で歯を押す癖">舌で歯を押す癖</label>
+<label class="choice"><input type="checkbox" name="habits" value="指しゃぶり">指しゃぶり</label>
+<label class="choice"><input type="checkbox" name="habits" value="頬杖・片側噛み">頬杖・片側噛み</label>
+<label class="choice"><input type="checkbox" name="habits" value="飲み込み方">飲み込み方</label>
+<label class="choice"><input type="checkbox" name="habits" value="食事の仕方">食事の仕方</label>
+<label class="choice"><input type="checkbox" name="habits" value="特にない">特にない</label>
+<label class="choice"><input type="checkbox" name="habits" value="分からない">分からない</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>来院のきっかけ<span class="optional">任意</span></legend>
+<div class="choices" id="sourceChoices">
+<label class="choice"><input type="radio" name="source" value="Instagram">Instagram</label>
+<label class="choice"><input type="radio" name="source" value="ホームページ">ホームページ</label>
+<label class="choice"><input type="radio" name="source" value="Google検索・マップ">Google検索・マップ</label>
+<label class="choice"><input type="radio" name="source" value="ご紹介">ご紹介</label>
+<label class="choice"><input type="radio" name="source" value="その他">その他</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>相談で知りたいこと<span class="optional">任意・複数選択可</span></legend>
+<div class="choices" id="wantChoices">
+<label class="choice"><input type="checkbox" name="wants" value="うちの子に合うか">うちの子に合うか</label>
+<label class="choice"><input type="checkbox" name="wants" value="費用の目安">費用の目安</label>
+<label class="choice"><input type="checkbox" name="wants" value="期間・通院">期間・通院</label>
+<label class="choice"><input type="checkbox" name="wants" value="痛み・目立ち方">痛み・目立ち方</label>
+<label class="choice"><input type="checkbox" name="wants" value="トレーニング">トレーニング</label>
+<label class="choice"><input type="checkbox" name="wants" value="始める時期">始める時期</label>
+</div>
+</fieldset>
+
+<label for="freeText">その他、気になっていること<span class="optional">任意</span></label>
+<textarea id="freeText" rows="3" placeholder="例：写真で口元を隠すことが気になっています"></textarea>
+</section>
+
+<section class="card">
+<h2>2. お名前と連絡先</h2>
+<label for="parentName">保護者のお名前<span class="required">必須</span></label>
+<input id="parentName" autocomplete="name" placeholder="例：山田 花子">
+<label for="childName">お子さんのお名前<span class="optional">任意</span></label>
+<input id="childName" placeholder="例：山田 太郎">
+<label for="phone">電話番号<span class="required">必須</span></label>
+<input id="phone" inputmode="tel" autocomplete="tel" placeholder="例：090-0000-0000">
+</section>
+
+<section class="card">
+<h2>3. 空いている日時を選ぶ</h2>
+<div id="slots" class="slots"></div>
+<p class="note">診療時間（月〜土10:00〜18:00）を参考にしたテスト用の予約枠です。予約済みの時間は選べません。</p>
+<button id="bookBtn" class="primary" type="button">この内容で予約を確定する</button>
+<p id="error" class="note" role="alert"></p>
+</section>
+<section id="doneBox" class="card hidden"><div class="done"><h2>予約が確定しました</h2><p id="doneText"></p><p class="note">当日は、医院から案内されたものをお持ちください。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="changeBtn" class="cancel" type="button">変更・キャンセルの連絡文を作る</button><p class="note" id="cancelGuide">変更・キャンセルは、公式LINEのメッセージでご連絡ください。</p></div></div></section>
+</main>
+
+<main id="adminView" class="hidden">
+<section class="card">
+<h2>院長用・予約と問診の一覧</h2>
+<p class="note">予約日時と事前問診（年齢、気になっていること、癖・習慣、きっかけ、知りたいこと、自由記入）を来院前に確認できます。</p>
+<div id="adminAuth"><label for="adminToken">院長用・合言葉</label>
+<input id="adminToken" type="password" placeholder="合言葉を入力してください">
+<button id="adminLoadBtn" class="primary" type="button">予約一覧を表示する</button>
+<p id="adminError" class="note" role="alert"></p></div>
+<div id="adminList"></div>
+</section>
+</main>
+</div>
+<script>
+/* GAS WebアプリのURLをここへ貼ると、別端末でも共有される本接続になります。
+   空欄のままなら、このブラウザ内だけ保存するデモ表示です。 */
+const GAS_API_URL='https://script.google.com/macros/s/AKfycbx6qzuTnNS7srm9NLP0COvgWr8qG5WppubGZOMI0pn3NMxXLkeZN6VDS-H-O1cNBEag7g/exec';
+const DEMO= !GAS_API_URL;
+const SLOT_DEFS=[
+{id:'s1',label:'1月7日（木）10:00'},{id:'s2',label:'1月7日（木）11:30'},{id:'s3',label:'1月7日（木）15:00'},
+{id:'s4',label:'1月8日（金）10:00'},{id:'s5',label:'1月8日（金）16:00'},{id:'s6',label:'1月9日（土）11:00'},
+{id:'s7',label:'1月12日（火）10:00'},{id:'s8',label:'1月12日（火）13:30'},{id:'s9',label:'1月12日（火）16:30'}
+];
+const KEY='dentalReservationDemoV1';
+const intakeId=new URLSearchParams(location.search).get('intake')||'';
+let selectedSlot='';let lastBooking=null;let apiSlots=null;let apiReservations=[];let bookingKey='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(rows){localStorage.setItem(KEY,JSON.stringify(rows))}
+function checkedValues(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value)}
+function radioValue(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||''}
+function displayList(value){return Array.isArray(value)?value.join('、'):(value||'')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function api(payload){
+ const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ return res.json();
+}
+function currentSlots(){
+ if(!DEMO&&apiSlots)return apiSlots.map(s=>({id:s.id,label:s.label,booked:s.status!=='open'}));
+ const booked=new Set(load().map(r=>r.slotId));
+ return SLOT_DEFS.map(s=>({...s,booked:booked.has(s.id)}));
+}
+async function refreshSlots(){
+ if(!DEMO){try{const r=await api({action:'slots'});if(r.ok)apiSlots=r.slots;}catch(e){}}
+ renderSlots();
+}
+function renderSlots(){
+ document.getElementById('slots').innerHTML=currentSlots().map(s=>
+  `<button type="button" class="slot ${selectedSlot===s.id?'selected':''}" data-slot="${s.id}" aria-pressed="${selectedSlot===s.id}" ${s.booked?'disabled':''}>${esc(s.label)}${s.booked?'<br>予約済み':'<br>○ 空き'}</button>`).join('');
+ document.querySelectorAll('[data-slot]').forEach(btn=>btn.addEventListener('click',()=>{selectedSlot=btn.dataset.slot;renderSlots();}));
+}
+function adminRows(){return DEMO?load():apiReservations;}
+function renderAdmin(){
+ const rows=adminRows();const box=document.getElementById('adminList');
+ if(!rows.length){box.innerHTML='<p class="empty">まだ予約はありません。</p>';return;}
+ const slots=currentSlots();
+ box.innerHTML=`<table><thead><tr><th>予約日時</th><th>保護者</th><th>年齢・悩み</th><th>知りたいこと</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.slotLabel)}<br><span class="note">${esc(r.id)}</span></td><td>${esc(r.parentName)}<br>${esc(r.phone)}${r.childName?'<br>お子さん：'+esc(r.childName):''}</td><td>年齢：${esc(r.childAge||r.age)||'—'}<br>気になっていること：${esc(displayList(r.concerns||r.concern))||'—'}<br><span class="note">癖・習慣：${esc(displayList(r.habits||r.habit))||'—'}</span></td><td>知りたいこと：${esc(displayList(r.wants||r.memo))||'—'}<br><span class="note">きっかけ：${esc(r.source)||'—'}${r.freeText?'<br>自由記入：'+esc(r.freeText):''}</span>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:bold;color:var(--dark)">カルテメモを開く</summary>
+<div style="margin-top:10px">
+${['考えられる治療法','おおよその期間','おおよその費用','精密検査の内容と費用','痛み・違和感','後戻りと保定'].map(x=>`<label style="font-weight:normal;margin:6px 0"><input type="checkbox" data-explained="${r.id}" value="${x}" ${(r.explained||[]).includes(x)?'checked':''} style="width:auto"> ${x}</label>`).join('')}
+<label>カウンセリングメモ・質問</label><textarea data-chartmemo="${r.id}" rows="3" placeholder="説明したこと、患者さんからの質問・反応">${esc(r.chartMemo)}</textarea>
+<label>次の予定</label><select data-nextplan="${r.id}"><option value="">選んでください</option>${['精密検査を予約','検討中','見送り'].map(x=>`<option ${r.nextPlan===x?'selected':''}>${x}</option>`).join('')}</select>
+<button class="cancel" data-savechart="${r.id}" style="margin-top:10px">カルテメモを保存</button>
+</div></details></td><td><select data-newslot="${r.id}" style="min-width:170px;margin-bottom:6px">${slots.filter(x=>x.id===r.slotId||!x.booked).map(x=>`<option value="${x.id}" ${x.id===r.slotId?'selected':''}>${esc(x.label)}</option>`).join('')}</select><br><button class="cancel" data-change="${r.id}">日時変更</button> <button class="cancel" data-cancel="${r.id}">取消</button></td></tr>`).join('')}</tbody></table>`;
+ document.querySelectorAll('[data-cancel]').forEach(btn=>btn.addEventListener('click',async()=>{
+   if(!confirm('この予約を取り消しますか？'))return;
+   if(DEMO){save(load().filter(r=>r.id!==btn.dataset.cancel));}
+   else{const r=await api({action:'adminCancel',adminToken:adminToken(),reservationId:btn.dataset.cancel});if(!r.ok){alert(r.error);return;}await loadAdmin();}
+   await refreshSlots();renderAdmin();
+ }));
+ document.querySelectorAll('[data-savechart]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const id=btn.dataset.savechart;
+   const data={explained:[...document.querySelectorAll(`[data-explained="${id}"]:checked`)].map(x=>x.value),
+     chartMemo:document.querySelector(`[data-chartmemo="${id}"]`).value,
+     nextPlan:document.querySelector(`[data-nextplan="${id}"]`).value};
+   if(DEMO){const rows2=load();const row=rows2.find(r=>r.id===id);if(row){Object.assign(row,data);save(rows2);}}
+   else{const r=await api({action:'adminSaveChart',adminToken:adminToken(),reservationId:id,...data});if(!r.ok){alert(r.error);return;}}
+   alert('カルテメモを保存しました');
+ }));
+ document.querySelectorAll('[data-change]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const id=btn.dataset.change;const newSlotId=document.querySelector(`[data-newslot="${id}"]`).value;
+   if(DEMO){const slot=SLOT_DEFS.find(x=>x.id===newSlotId);const rows2=load();const row=rows2.find(r=>r.id===id);
+     if(row&&slot){row.slotId=slot.id;row.slotLabel=slot.label;save(rows2);}alert('予約日時を変更しました');}
+   else{const r=await api({action:'adminChange',adminToken:adminToken(),reservationId:id,newSlotId});
+     if(!r.ok){alert(r.error);return;}alert('予約日時を変更しました：'+r.slotLabel);await loadAdmin();}
+   await refreshSlots();renderAdmin();
+ }));
+}
+function adminToken(){return document.getElementById('adminToken').value;}
+async function loadAdmin(){
+ if(DEMO){renderAdmin();return;}
+ const err=document.getElementById('adminError');
+ try{const r=await api({action:'adminList',adminToken:adminToken()});
+   if(!r.ok){err.textContent=r.error||'一覧を取得できませんでした。';return;}
+   err.textContent='';apiReservations=r.reservations;apiSlots=r.slots;renderSlots();renderAdmin();
+ }catch(e){err.textContent='通信できませんでした。時間をおいて再度お試しください。';}
+}
+document.getElementById('adminLoadBtn').addEventListener('click',loadAdmin);
+document.getElementById('bookBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('bookBtn');const error=document.getElementById('error');
+ if(!bookingKey)bookingKey=(crypto.randomUUID?crypto.randomUUID():'key-'+Date.now()+'-'+Math.random());
+ const concerns=checkedValues('concerns');const habits=checkedValues('habits');const wants=checkedValues('wants');
+ const data={slotId:selectedSlot,intakeId,
+  parentName:document.getElementById('parentName').value.trim(),
+  childName:document.getElementById('childName').value.trim(),
+  childAge:radioValue('childAge'),
+  concerns,concern:concerns.join('、'),
+  habits,habit:habits.join('、'),
+  source:radioValue('source'),
+  wants,memo:wants.join('、'),
+  freeText:document.getElementById('freeText').value.trim(),
+  phone:document.getElementById('phone').value.trim(),
+  idempotencyKey:bookingKey};
+ if(!data.childAge||!data.concerns.length||!data.parentName||!data.phone||!data.slotId){
+   error.textContent='年齢、気になっていること、保護者のお名前、電話番号、空いている日時を選んでください。';
+   document.getElementById('patientView').scrollIntoView({behavior:'smooth'});return;}
+ btn.disabled=true;btn.textContent='予約を確定しています…';
+ try{
+  let slotLabel='';
+  if(DEMO){
+   const rows=load();
+   if(rows.some(r=>r.slotId===data.slotId))throw new Error('その時間は予約済みになりました。別の日時を選んでください。');
+   const slot=SLOT_DEFS.find(s=>s.id===data.slotId);slotLabel=slot.label;
+   lastBooking={id:'demo-'+Date.now(),slotLabel,parentName:data.parentName};
+   rows.push({...data,id:lastBooking.id,slotLabel,explained:[],chartMemo:'',nextPlan:''});save(rows);
+  }else{
+   const r=await api({action:'book',...data});
+   if(!r.ok)throw new Error(r.error||'予約できませんでした。');
+   slotLabel=r.slotLabel;lastBooking={id:r.reservationId,slotLabel,parentName:data.parentName};
+  }
+  error.textContent='';
+  document.getElementById('doneText').textContent=`${slotLabel}に、${data.parentName}様の相談予約を受け付けました。予約番号：${lastBooking.id}`;
+  document.getElementById('doneBox').classList.remove('hidden');
+  selectedSlot='';bookingKey='';await refreshSlots();
+  document.getElementById('doneBox').scrollIntoView({behavior:'smooth'});
+ }catch(e){error.textContent=e.message;await refreshSlots();}
+ btn.disabled=false;btn.textContent='この内容で予約を確定する';
+});
+document.getElementById('changeBtn').addEventListener('click',()=>{
+ const text=lastBooking?`予約の変更・キャンセルをお願いします。\n予約番号：${lastBooking.id}\nお名前：${lastBooking.parentName}\n現在の予約日時：${lastBooking.slotLabel}\n変更希望日時：`:'予約の変更・キャンセルをお願いします。';
+ document.getElementById('cancelGuide').textContent='公式LINEへ送る文：'+text;
+ if(navigator.clipboard)navigator.clipboard.writeText(text);
+});
+function show(admin){
+ document.getElementById('patientView').classList.toggle('hidden',admin);
+ document.getElementById('adminView').classList.toggle('hidden',!admin);
+ document.getElementById('tabPatient').classList.toggle('active',!admin);
+ document.getElementById('tabAdmin').classList.toggle('active',admin);
+ if(admin&&DEMO)renderAdmin();
+}
+document.getElementById('tabPatient').addEventListener('click',()=>show(false));
+document.getElementById('tabAdmin').addEventListener('click',()=>show(true));
+document.getElementById('modeBanner').textContent=DEMO
+ ?'🟡 デモ表示：このブラウザ内だけで保存されます（GAS API未接続）'
+ :'🟢 予約システムに接続しています';
+if(DEMO)document.getElementById('adminAuth').classList.add('hidden');
+function syncChoiceStyles(){
+ document.querySelectorAll('.choice input').forEach(input=>{
+  input.closest('.choice').classList.toggle('selected',input.checked);
+ });
+}
+document.querySelectorAll('.choice input').forEach(input=>input.addEventListener('change',syncChoiceStyles));
+function setRadio(name,value){
+ document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{input.checked=input.value===value;});
+}
+function setChecks(name,value){
+ const values=Array.isArray(value)?value:String(value||'').split('、').map(x=>x.trim()).filter(Boolean);
+ document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{input.checked=values.includes(input.value);});
+}
+async function prefillIntake(){
+ if(DEMO||!intakeId)return;
+ try{const r=await fetch(GAS_API_URL+'?action=intake&intake_id='+encodeURIComponent(intakeId)).then(x=>x.json());
+  if(!r.ok)return;const i=r.intake;
+  setRadio('childAge',i.age);setChecks('concerns',i.concerns);setChecks('habits',i.habits);
+  setRadio('source',i.source);setChecks('wants',i.wants);
+  document.getElementById('freeText').value=i.freeText||'';
+  syncChoiceStyles();
+ }catch(e){}
+}
+refreshSlots();prefillIntake();
+</script>
+</body>
+</html>

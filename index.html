@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子どものノンワイヤー矯正のご相談｜éclat DENTAL CLINIC</title>
+<meta name="description" content="10歳前後のお子さんのノンワイヤー矯正のご相談。まずはLINEで、気になっていることを送ってください。">
+<style>
+  /* 色はここだけ変えれば全体に反映されます（コンセプト到着後に調整） */
+  :root{
+    --main:#7a6a5f;        /* メインカラー（仮） */
+    --main-dark:#4f463f;
+    --accent:#f4efe8;      /* 薄い背景 */
+    --line-green:#06c755;  /* LINEボタン */
+    --text:#333;
+    --sub:#666;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);line-height:1.9;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0}
+  h2{font-size:24px;line-height:1.5;text-align:center;margin-bottom:28px;color:var(--main-dark)}
+  p{margin-bottom:16px}
+  .note{font-size:13px;color:var(--sub)}
+  /* 最初の画面 */
+  .hero{background:linear-gradient(180deg,var(--accent),#fff);padding:64px 0 48px;text-align:center}
+  .hero .clinic{font-size:14px;color:var(--sub);margin-bottom:16px}
+  .hero h1{font-size:30px;line-height:1.55;color:var(--main-dark);margin-bottom:20px}
+  .hero p{text-align:left}
+  .logo{width:min(300px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:18px}
+  .photo{width:100%;height:auto;display:block;border-radius:20px;margin:24px 0;box-shadow:0 10px 28px rgba(79,70,63,.14)}
+  /* LINEボタン */
+  .line-btn{display:block;max-width:420px;margin:28px auto 10px;background:var(--line-green);color:#fff;text-align:center;text-decoration:none;font-weight:bold;font-size:18px;padding:16px 20px;border-radius:999px;box-shadow:0 4px 12px rgba(6,199,85,.3)}
+  .btn-note{text-align:center}
+  /* チェックリスト */
+  .check{list-style:none;background:#fff;border:1px solid #e4d9ce;border-radius:16px;padding:24px}
+  .check li{padding:8px 0 8px 32px;position:relative}
+  .check li::before{content:"✓";position:absolute;left:4px;color:var(--main);font-weight:bold}
+  .alt{background:var(--accent)}
+  .card{background:#fff;border-radius:16px;padding:28px 24px}
+  /* 流れ */
+  .steps{list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;position:relative;padding:0 0 28px 56px}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--main);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:46px;bottom:4px;width:2px;background:#ddd0c2}
+  .steps strong{display:block;margin-bottom:4px}
+  /* FAQ */
+  details{background:#fff;border:1px solid #e4d9ce;border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  summary{font-weight:bold;cursor:pointer}
+  details p{margin:12px 0 0}
+  /* 費用・医院情報 */
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{border:1px solid #e4d9ce;padding:12px 14px;text-align:left;vertical-align:top}
+  th{background:var(--accent);width:38%;font-weight:bold}
+  footer{background:var(--main-dark);color:#fff;text-align:center;padding:28px 20px;font-size:14px}
+  /* スマホで常に見えるLINEボタン */
+  .fixed-btn{position:fixed;left:12px;right:12px;bottom:12px;z-index:10}
+  .fixed-btn a{display:block;background:var(--line-green);color:#fff;text-align:center;text-decoration:none;font-weight:bold;padding:15px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  body{padding-bottom:76px}
+  @media(min-width:721px){.fixed-btn{left:auto;right:24px;width:340px}}
+</style>
+</head>
+<body>
+
+<!-- ===== 最初の画面（正式ロゴと素材写真が届いたら差し替え） ===== -->
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo-eclat.jpg" alt="éclat DENTAL CLINIC">
+    <p class="clinic">尾道市長江｜女性専門・完全予約制</p>
+    <h1>矯正中も、<br>子どもらしく笑える時間を。</h1>
+    <p>お子さんの歯並びが気になり始めたとき、矯正中の見た目や痛みを心配するお母さんは少なくありません。</p>
+    <p>éclat DENTAL CLINICでは、ワイヤーを使わない子どもの矯正相談を受け付けています。成長の長い期間も、人前や写真で気軽に笑えるよう、まずはお子さんに合う方法を一緒に確認しませんか。</p>
+    <img class="photo" src="clinic-entrance.jpg" alt="éclat DENTAL CLINICの入口">
+    <!-- LINEの友だち追加URLが決まったら href を差し替え -->
+    <a class="line-btn" href="https://lin.ee/xhmSOyL">LINEで相談・予約へ進む</a>
+    <p class="note btn-note">相談したからといって、その場で治療を決める必要はありません。</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>こんな心配はありませんか</h2>
+    <ul class="check">
+      <li>写真を撮るとき、子どもの口元が気になる</li>
+      <li>気づくと口が開いている、下唇を噛む癖がある</li>
+      <li>飲み込み方や食事の仕方が気になる</li>
+      <li>矯正中も、自信を持って笑顔でいてほしい</li>
+      <li>痛い思いをさせたくない</li>
+      <li>うちの子にもノンワイヤー矯正ができるのか分からない</li>
+      <li>期間や費用、通院の負担が分からないまま相談に行くのが不安</li>
+    </ul>
+    <p style="margin-top:20px">一つでも当てはまる場合は、治療を始めるかどうかを決める前に、まず相談で選択肢を確認できます。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>子どもの矯正は、<br>マウスピースとトレーニング</h2>
+    <div class="card">
+      <p>お子さんの場合は、シリコンのマウスピースとトレーニングを基本に、筋肉の力と生活習慣から歯並びを整えていきます。</p>
+      <p>トレーニングでは、舌や唇、口のまわりの筋肉の使い方、飲み込み方、食事の仕方を確認しながら練習します。</p>
+      <p>マウスピースは、1日30分と睡眠時の装着が目安です。お子さんの状態や成長に合わせて、進め方をご説明します。</p>
+      <p>装置の見え方、痛みの感じ方、治療期間には個人差があります。成長や歯並びの状態によっては、別の方法や開始時期をご提案する場合もあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 院長の思い ===== -->
+<section>
+  <div class="wrap">
+    <h2>院長の思い</h2>
+    <p>私自身、歯並びがコンプレックスで、人前で思い切り笑えなかった時期があります。同じ歯科医師だった父に救われ、今度は私が子どもたちに伝えていきたいと思うようになりました。</p>
+    <p>矯正は、歯並びが整うまでの期間も子どもの大切な日常です。その期間も気にせず笑える方法を、保護者の方と一緒に考えたいと思っています。まずは、お話を聞かせてください。</p>
+    <p style="text-align:right">院長　本多 千展</p>
+    <div class="card" style="margin-top:28px">
+      <p><strong>目立ちにくい装置で</strong><br>矯正中も、口元を気にしすぎず過ごせるよう配慮します。</p>
+      <p><strong>後戻りを防ぐ習慣づくり</strong><br>歯並びだけでなく、舌や唇、飲み込み、食事の仕方も整えていきます。</p>
+      <p style="margin-bottom:0"><strong>噛み合わせと身体の使い方</strong><br>歯並びや噛み合わせだけでなく、姿勢や身体の使い方も確認します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>相談で分かること</h2>
+    <ul class="check">
+      <li>お子さんの歯並びで考えられる治療方法</li>
+      <li>ノンワイヤー矯正が適しているかどうか</li>
+      <li>治療期間の目安</li>
+      <li>費用の目安と、支払いの考え方</li>
+      <li>マウスピースの装着時間と、舌・唇・飲み込み・食事のトレーニング</li>
+      <li>治療を始める前に知っておきたい注意点</li>
+    </ul>
+    <p style="margin-top:20px">相談後に治療を始めるかどうかは、内容を確認してからお決めいただけます。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>相談から治療開始までの流れ</h2>
+    <ol class="steps">
+      <li><strong>LINEで問診に答える</strong>お子さんの年齢や、気になっていることを選んでください。</li>
+      <li><strong>予約へ進む</strong>問診のあと、予約の案内が届きます。</li>
+      <li><strong>相談・検査</strong>歯並び、噛み合わせ、生活習慣などを確認し、必要な検査についてご説明します。</li>
+      <li><strong>治療計画のご説明</strong>方法・期間・費用・注意点をご説明します。</li>
+      <li><strong>治療開始</strong>内容にご納得いただいてから開始します。</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>メニュー・費用の考え方</h2>
+    <table>
+      <tr><th>子どもの矯正相談</th><td>［仮：○○円／要確認］</td></tr>
+      <tr><th>検査・診断</th><td>［仮：○○円／要確認］</td></tr>
+      <tr><th>ノンワイヤー矯正</th><td>［仮：○○円〜／要確認］</td></tr>
+    </table>
+    <p style="margin-top:16px">費用と期間は、成長や歯並びの状態を確認したうえでご説明します。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>治療を始める前に<br>知っておきたいこと</h2>
+    <ul class="check">
+      <li>マウスピースは1日30分と睡眠時の装着が目安で、保護者の見守りが必要です</li>
+      <li>トレーニングは、ご家庭での継続が大切です</li>
+      <li>歯の動き方や痛みの感じ方には個人差があります</li>
+      <li>成長や状態によっては、別の治療方法や開始時期をご提案する場合があります</li>
+      <li>装置の周りに汚れがたまると、むし歯や歯ぐきの炎症が起こりやすくなります</li>
+      <li>治療後は、後戻りを防ぐための保定装置と定期検診が必要です</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details><summary>Q. 何歳ごろから相談できますか。</summary>
+      <p>A. 歯並びが気になり始めた時点でご相談いただけます。成長や歯の状態を確認し、始める時期も含めてご提案します。</p></details>
+    <details><summary>Q. 装置は目立ちますか。</summary>
+      <p>A. ワイヤーを使わない方法ですが、装置の見え方には個人差があります。相談時に装着のイメージをご確認いただけます。</p></details>
+    <details><summary>Q. 痛みはありますか。</summary>
+      <p>A. 歯を動かすため、違和感や痛みを感じる場合があります。感じ方には個人差があります。</p></details>
+    <details><summary>Q. 食事や歯磨きはどうしますか。</summary>
+      <p>A. 装置の種類によります。食事や歯磨き、学校生活に合わせた使い方を、治療計画に合わせてご説明します。</p></details>
+    <details><summary>Q. マウスピースはいつ着けますか。</summary>
+      <p>A. 1日30分と睡眠時の装着が目安です。お子さんの状態に合わせてご説明します。</p></details>
+    <details><summary>Q. どんなトレーニングをしますか。</summary>
+      <p>A. 舌や唇、口のまわりの筋肉の使い方、飲み込み方、食事の仕方を練習します。</p></details>
+    <details><summary>Q. トレーニングだけでもできますか。</summary>
+      <p>A. 基本は、シリコンのマウスピースとトレーニングをセットで行います。</p></details>
+    <details><summary>Q. 相談したら、その場で決めなければいけませんか。</summary>
+      <p>A. いいえ。方法・期間・費用を確認してから、ご自宅で検討していただけます。</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>医院紹介・アクセス</h2>
+    <img class="photo" src="clinic-interior.jpg" alt="éclat DENTAL CLINICの院内">
+    <table>
+      <tr><th>医院名</th><td>éclat DENTAL CLINIC</td></tr>
+      <tr><th>院長</th><td>［仮：○○ ○○］</td></tr>
+      <tr><th>住所</th><td>広島県尾道市長江1丁目15-11</td></tr>
+      <tr><th>診療時間</th><td>月〜土 10:00〜18:00（完全予約制）</td></tr>
+      <tr><th>休診日</th><td>日曜・祝日</td></tr>
+      <tr><th>対象</th><td>女性専門</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap" style="text-align:center">
+    <h2>まずは、気になっていることを<br>LINEで送ってください</h2>
+    <p style="text-align:left">LINEでお子さんの年齢や気になっていることを選ぶと、予約の案内へ進みます。相談で分かることを確認してから、治療を始めるかどうかを決められます。</p>
+    <a class="line-btn" href="https://lin.ee/xhmSOyL">LINEで相談・予約へ進む</a>
+  </div>
+</section>
+
+<footer>éclat DENTAL CLINIC</footer>
+
+<div class="fixed-btn"><a href="https://lin.ee/xhmSOyL">LINEで相談・予約へ進む</a></div>
+
+</body>
+</html>

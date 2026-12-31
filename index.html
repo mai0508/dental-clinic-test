@@ -1,3 +1,17 @@
+
+茶々丸
+
+
+
+
+
+
+
+
+
+
+
+index-o.txt
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -400,6 +414,33 @@ footer .fname{font-size:17px;font-weight:800;letter-spacing:.06em}
  section{padding-left:88px;padding-right:88px}
 }
 
+
+/* O案: PC完全全幅（スマホ767px以下は従来のまま） */
+@media(min-width:768px){
+ html,body{width:100%;margin:0;padding:0;overflow-x:hidden}
+ body{background:#fff}
+ .page{width:100%;max-width:none;margin:0;box-shadow:none;border-radius:0}
+ .testbar,header,section,footer{width:100%;box-sizing:border-box}
+ header{padding-left:5vw;padding-right:5vw}
+ section{padding-left:5vw;padding-right:5vw}
+ footer{padding-left:5vw;padding-right:5vw}
+ /* 内側の最大幅制限を解除し、画面幅に合わせて伸縮 */
+ .parent-photo,.foot-points,.daynight,.continue,.monthly,.final img{max-width:none;width:100%}
+ .banner{max-width:none}
+ .fv{width:100%}
+ .fv-photo img{width:100%;max-height:min(62vh,640px)}
+ .cards2,.appliance,.training,.price,.faq,.reserve,.access{width:100%}
+ .wcard img{width:100%}
+ .parent-photo img,.family img,.access>img,.final img{width:100%}
+ /* 固定CTAは右下に小さく。本文の下部余白で重なり回避 */
+ .fixed-cta{right:20px;bottom:20px;width:292px}
+ footer{padding-bottom:110px}
+}
+@media(min-width:1600px){
+ .page{max-width:none}
+ section{padding-left:5vw;padding-right:5vw}
+}
+
 </style></head>
 <body><div class="page">
 <div class="testbar">テスト制作ページです。実際の予約受付ではありません。</div>
@@ -592,3 +633,4 @@ footer .fname{font-size:17px;font-weight:800;letter-spacing:.06em}
 </div>
 <div class="fixed-cta"><a class="line-btn" href="https://lin.ee/xhmSOyL"><span class="lb">LINE</span>LINEで矯正相談を予約する<span class="arr">›</span></a></div>
 </body></html>
+

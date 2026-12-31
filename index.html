@@ -1,9 +1,7 @@
-
-index-m.txt
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>子どものノンワイヤー矯正相談｜éclat DENTAL CLINIC（M案プレビュー）</title>
+<title>子どものノンワイヤー矯正相談｜éclat DENTAL CLINIC（N案プレビュー）</title>
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -280,6 +278,128 @@ footer .fname{font-size:17px;font-weight:800;letter-spacing:.06em}
  .fv{column-gap:28px}.fv h1 .l1{font-size:44px}.fv h1 .l3{font-size:52px}.fv-photo img{height:470px}
  .cards2{grid-template-columns:1fr 1fr}
 }
+
+/* N案: PC本格レスポンシブ（スマホ767px以下はL/M案のまま） */
+@media(min-width:768px){
+ html{background:#e8f6f2}
+ body{background:linear-gradient(180deg,#eef9f6 0,#e2f5ff 42%,#eaf9f4 100%);font-size:17px;line-height:1.75}
+ .page{width:100%;max-width:1280px;margin:0 auto;box-shadow:0 0 70px rgba(18,74,73,.14)}
+ .testbar{padding:9px 24px;font-size:13px;letter-spacing:.04em}
+ header{padding:14px clamp(32px,5vw,72px)}
+ header img{height:56px}
+ .city{font-size:14px;padding:6px 16px}
+ section{padding:76px clamp(40px,6vw,84px) 84px}
+ .sec-head{gap:20px;margin-bottom:34px}
+ .sec-num{font-size:58px;padding:12px 10px}
+ .sec-head .en{font-size:13px}
+ .sec-head h2{font-size:42px;line-height:1.35}
+ h2.big{font-size:42px}
+ .line-btn,.teal-btn{max-width:620px;font-size:19px;padding:18px 24px;border-radius:16px}
+ /* FV: PCでは横長写真を活かし、顔の拡大・切れを抑える */
+ .fv{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:clamp(36px,4vw,64px);align-items:center;min-height:min(820px,calc(100vh - 92px));padding-top:54px;padding-bottom:64px}
+ .fv h1{margin:22px 0 8px}
+ .fv h1 .l1{font-size:clamp(50px,4.4vw,68px);line-height:1.3}
+ .fv h1 .l2{font-size:clamp(24px,2vw,30px);margin-top:18px}
+ .fv h1 .l3{font-size:clamp(60px,5.2vw,80px);line-height:1.25}
+ .badge{font-size:15px;padding:8px 18px}
+ .pill{font-size:17px;padding:12px 22px;margin:22px 0 0}
+ .fv-photo{align-self:center}
+ .fv-photo img{width:100%;height:auto;aspect-ratio:16/11;max-height:470px;object-fit:cover;object-position:50% 42%;border-radius:28px 28px 90px 28px/28px 28px 72px 28px}
+ .bubble{left:24px;bottom:-22px;font-size:18px;padding:18px 24px}
+ .fv>.photo-note{margin-top:30px}
+ .fv>.fv-sub{text-align:left;font-size:19px;margin:24px 0 20px}
+ .fv-sub b{font-size:23px}
+ .fv>.line-btn{width:100%;max-width:560px;margin-left:0}
+ .fv-points{font-size:15px;gap:18px;margin-top:34px;padding-top:20px;border-top:1px solid #d8eee7}
+ /* 共感 */
+ .empathy{padding-top:70px}
+ .banner{font-size:18px;padding:13px;margin-top:24px;margin-bottom:30px}
+ .cards2{gap:22px}
+ .wcard{border-radius:20px}
+ .wcard img{height:150px;object-position:center}
+ .wcard .body{padding:18px 18px 22px}
+ .wcard h3{font-size:20px}
+ .wcard p{font-size:14.5px}
+ .parent-photo{max-width:980px;margin-top:38px}
+ .parent-photo img{height:460px;object-position:50% 34%}
+ .parent-photo .bubble{font-size:17px}
+ .empathy .ask{font-size:20px;margin-top:48px}
+ .empathy>.line-btn{margin-left:auto;margin-right:auto}
+ .foot-points{max-width:980px;font-size:14.5px;padding:18px 20px;margin-top:24px}
+ /* 治療 */
+ .appliance{padding:44px 48px;border-radius:28px}
+ .appliance h3{font-size:42px}
+ .appliance ul{font-size:17px;line-height:2.15}
+ .appliance img{max-height:360px;object-fit:contain}
+ .sub-label{margin-top:42px}
+ h3.center-title{font-size:30px;margin-bottom:24px}
+ .daynight{max-width:900px;gap:22px}
+ .dn{padding:30px 22px;border-radius:22px}
+ .dn b{font-size:26px}.dn p{font-size:14.5px}
+ .training{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:38px 34px;font-size:17px;border-radius:28px}
+ .training>h3{grid-column:1/-1}
+ .training .trow{display:flex;width:auto;margin:0;padding:14px 18px}
+ .trow b{font-size:17px}.trow small{font-size:13.5px}
+ .continue,.monthly{max-width:980px}
+ .continue{padding:28px 32px}.continue h3{font-size:23px}.continue p{font-size:15.5px}
+ .monthly{padding:22px 28px}.monthly b{font-size:25px}
+ /* 院長・医院 */
+ #director{column-gap:56px}
+ #director>.director-photo{height:560px;object-position:50% 16%;border-radius:26px}
+ .dir-name b{font-size:28px}
+ #director>.message{padding:40px}
+ .message h3{font-size:24px}.message .lead{font-size:22px}.message p{font-size:16.5px}
+ #director>details{margin-top:14px}
+ summary{padding:17px 20px;font-size:17px}
+ details .in{font-size:15.5px;padding:0 20px 20px}
+ #director>.family{padding:42px 48px;border-radius:28px}
+ .family h3{font-size:34px}.family img{height:420px;object-position:50% 42%}
+ .chips span{font-size:14px;padding:7px 16px}
+ /* 費用 */
+ .price{column-gap:28px}
+ .price-lead{font-size:26px}
+ .step-card,.child-card{padding:42px 34px;border-radius:26px}
+ .step-card h3,.child-card h3{font-size:24px}
+ .big-price{font-size:68px}
+ .included{padding:38px 34px;border-radius:28px}
+ .included h3{font-size:27px}.inc{padding:22px 14px}.inc b{font-size:16px}
+ .fee-rows{gap:16px}.fee-row{padding:18px 20px}.fee-row b{font-size:16.5px}.fee-row .amt{font-size:22px}
+ .risk{padding:28px 32px}.risk h3{font-size:21px}.risk li{font-size:15px}
+ /* FAQ・予約・アクセス */
+ .faq{column-gap:26px}
+ .faq details summary{font-size:17px}
+ .reserve{padding:44px 42px;border-radius:28px;column-gap:22px}
+ .reserve h3{font-size:30px}.step{padding:18px 20px}.step b{font-size:17px}.step small{font-size:14px}
+ .access{column-gap:52px;margin-top:52px}
+ .access h3{font-size:30px}
+ .access>img{height:430px;object-position:50% 45%;border-radius:24px}
+ .access .row{font-size:17px;margin-top:14px}
+ .days span{font-size:14px;padding:5px 12px}
+ .final img{height:500px;max-width:1000px;object-position:50% 36%;border-radius:28px}
+ .final h2{font-size:32px}.final p{font-size:17px}
+ footer{padding:34px 24px 56px;font-size:14.5px}
+ /* PC固定CTAは右下の小さいボタンにし、本文CTAを覆わない */
+ .fixed-cta{left:auto;right:24px;transform:none;bottom:24px;width:308px}
+ .fixed-cta .line-btn{font-size:15.5px;padding:13px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(6,199,85,.34)}
+ .fixed-cta .line-btn .lb{width:30px;height:30px;font-size:10px}
+}
+@media(min-width:768px) and (max-width:1023px){
+ section{padding:58px 36px 66px}
+ .fv{grid-template-columns:1fr 1fr;column-gap:32px;min-height:auto}
+ .fv h1 .l1{font-size:46px}.fv h1 .l3{font-size:56px}
+ .fv-photo img{aspect-ratio:4/3;max-height:420px}
+ .cards2{grid-template-columns:1fr 1fr}
+ .sec-head h2,h2.big{font-size:36px}
+ .training{grid-template-columns:1fr}
+ #director{grid-template-columns:1fr 1fr;column-gap:34px}
+ #director>.director-photo{height:470px}
+ .access{grid-template-columns:1fr 1fr;column-gap:34px}
+}
+@media(min-width:1600px){
+ .page{max-width:1280px}
+ section{padding-left:88px;padding-right:88px}
+}
+
 </style></head>
 <body><div class="page">
 <div class="testbar">テスト制作ページです。実際の予約受付ではありません。</div>
@@ -472,6 +592,3 @@ footer .fname{font-size:17px;font-weight:800;letter-spacing:.06em}
 </div>
 <div class="fixed-cta"><a class="line-btn" href="https://lin.ee/xhmSOyL"><span class="lb">LINE</span>LINEで矯正相談を予約する<span class="arr">›</span></a></div>
 </body></html>
-
-
-チャット — 茶々丸

@@ -355,7 +355,7 @@ function detailHtml(r,s){
  <div class="sec"><h3>4. 相談内容</h3>
   <p><b>気になること</b></p>
   ${tags?`<div class="tags">${tags}</div>`:'<p class="note">未回答</p>'}
-  <div class="feelBox"><b>保護者から見たお子さんの様子</b>${esc(r.childFeeling)||'—（未回答）'}</div>
+  ${r.childFeeling?`<div class="feelBox"><b>保護者から見たお子さんの様子</b>${esc(r.childFeeling)}</div>`:``}
   <p><b>先生に伝えておきたいこと</b></p>
   ${r.freeText?`<div class="freeText">${esc(r.freeText)}</div>`:'<p class="note">—（未回答）</p>'}
  </div>

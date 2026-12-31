@@ -1,3 +1,19 @@
+
+茶々丸
+
+
+
+
+
+
+
+
+
+
+
+
+
+reservation.txt（コード）
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,318 +21,488 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>子どもの矯正相談 事前問診・予約｜éclat DENTAL CLINIC</title>
 <style>
-:root{--main:#3d8b7a;--dark:#2c6b5d;--accent:#e8f4f0;--text:#333;--sub:#666;--border:#dcebe5}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:#f7faf9;line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
-header{text-align:center;padding:28px 0 18px}header p{color:var(--sub);margin:0}h1{color:var(--dark);font-size:28px;line-height:1.5;margin:8px 0}
-.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;padding:13px;border:1px solid var(--border);border-radius:999px;background:#fff;font-weight:bold;cursor:pointer}.tabs button.active{background:var(--main);color:#fff}
-.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
-h2{font-size:20px;color:var(--dark);margin:0 0 14px}.note{font-size:13px;color:var(--sub)}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.slot{padding:14px 10px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;text-align:center}
-.slot.selected{background:var(--main);color:#fff;border-color:var(--main)}.slot:disabled{background:#eee;color:#999;cursor:not-allowed;text-decoration:line-through}
-label{display:block;font-weight:bold;margin:16px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
-fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:bold;color:var(--dark);font-size:17px;padding:0;margin-bottom:4px}
-.required{color:#b44;font-size:12px;margin-left:6px}.optional{color:var(--sub);font-size:12px;margin-left:6px}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.choice{display:flex;align-items:center;gap:10px;min-height:56px;margin:0;padding:12px 14px;border:2px solid var(--border);border-radius:14px;background:#fff;font-weight:normal;cursor:pointer;line-height:1.45}
-.choice input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:var(--main)}
-.choice:has(input:checked),.choice.selected{border-color:var(--main);background:var(--accent);font-weight:bold;color:var(--dark)}
-.choice:focus-within{outline:3px solid #bfe0d5;outline-offset:2px}
-@media(max-width:560px){.choices{grid-template-columns:1fr 1fr}.choice{padding:11px 10px;font-size:15px}}
-.primary{width:100%;margin-top:22px;padding:16px;border:0;border-radius:999px;background:var(--main);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
-.primary:disabled{background:#aaa}.done{background:var(--accent);border-radius:14px;padding:18px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}th{color:var(--dark)}
-.cancel{border:1px solid #d99;background:#fff;color:#a33;border-radius:999px;padding:6px 12px;cursor:pointer}
-.hidden{display:none}.empty{color:var(--sub);text-align:center;padding:24px}
-@media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}td{border:0;padding:4px 0}}
+:root{--ivory:#f8f5ee;--sage:#456b59;--sage2:#5d826e;--pale:#e8efe8;--gold:#b99a5f;--brown:#7a5c42;--text:#343b37;--sub:#6f7772;--border:#e3d9c8;--err:#a33}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:var(--ivory);line-height:1.7;font-size:16px}
+.testbar{background:var(--sage);color:#fff;text-align:center;font-size:13px;padding:8px 12px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:8px 16px 40px}
+header{text-align:center;padding:12px 0}
+.lockup{display:flex;align-items:center;justify-content:center;gap:12px}.lockup img.logo{height:38px;width:auto;object-fit:contain}.lockup span{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.22em;color:var(--brown);font-size:13px;white-space:nowrap}
+header .clinic{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.18em;color:var(--brown);font-size:13px;margin-top:6px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;color:var(--sage);font-size:19px;line-height:1.5;margin:12px 0 2px}
+.lead{color:var(--sub);font-size:14px;margin:0}
+.progress{margin:10px 0 4px}
+.progress .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);letter-spacing:.08em}
+.bars{display:flex;gap:6px;margin-top:8px}
+.bars span{flex:1;height:4px;border-radius:99px;background:#ddd3bd}
+.bars span.on{background:var(--sage)}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px 18px;margin-top:12px;box-shadow:0 6px 24px rgba(122,92,66,.06)}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:22px;color:var(--sage);margin:0 0 6px}
+.note{font-size:14px;color:var(--sub)}
+label.field{display:block;font-weight:bold;margin:18px 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],textarea,select{width:100%;min-height:48px;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:#fff;color:var(--text)}
+textarea{min-height:76px}
+fieldset{border:0;padding:0;margin:24px 0 0}
+legend{font-weight:bold;color:var(--sage);font-size:16px;padding:0}
+.required{color:var(--err);font-size:12px;margin-left:6px;font-weight:bold}
+.optional{color:var(--sub);font-size:12px;margin-left:6px;font-weight:normal}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choice{display:flex;align-items:center;gap:9px;min-height:52px;padding:11px 12px;border:1.5px solid var(--border);border-radius:14px;background:#fff;cursor:pointer;line-height:1.45;font-size:15px;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.choice input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--sage)}
+.choice:has(input:checked),.choice.selected{border-color:var(--sage2);background:var(--pale);font-weight:bold;color:var(--sage)}
+.choice:focus-within{outline:3px solid #cfe0d2;outline-offset:2px}
+.choice.wide{grid-column:1/-1}
+details{margin-top:24px;border:1px solid var(--border);border-radius:14px;padding:6px 14px 14px;background:#fdfbf7}
+summary{cursor:pointer;font-weight:bold;color:var(--sage);min-height:44px;display:flex;align-items:center}
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;min-height:54px;border-radius:999px;font-size:16px;font-weight:bold;cursor:pointer;border:1.5px solid var(--sage)}
+.btn.primary{background:var(--sage);color:#fff}
+.btn.ghost{background:#fff;color:var(--sage);flex:0 0 104px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.error{display:none;background:#fdf0ef;border:1px solid #e5b8b4;color:var(--err);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px}
+.error.show{display:block}
+.slotgroup{margin-top:18px}
+.slotgroup h3{font-size:15px;color:var(--brown);margin:0 0 8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.slot{min-height:50px;padding:10px 4px;border:1.5px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;font-size:15px;color:var(--text)}
+.slot.selected{background:var(--pale);border-color:var(--sage);font-weight:bold;color:var(--sage)}
+.slot:disabled{background:#f1ede3;color:#a39a89;cursor:not-allowed;text-decoration:line-through}
+.selectedInfo{background:var(--pale);border-radius:12px;padding:12px;text-align:center;margin-top:18px;color:var(--sage);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--border);padding:10px 6px;text-align:left;vertical-align:top}
+th{color:var(--sage);width:38%;font-weight:bold}
+.doneMark{width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin:4px auto 10px}.doneWhen{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:24px;font-weight:700;color:var(--sage);text-align:center;margin:10px 0 4px;line-height:1.5}.doneNo{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 16px}.lineBtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#23734e;color:#fff;font-weight:bold;text-decoration:none;font-size:16px}body.compact header h1,body.compact header .lead{display:none}body.compact header{padding:12px 0 2px}
+.hidden{display:none!important}
+.birthdate{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:end}.birthdate label{font-size:13px;color:var(--sub)}.birthdate input{text-align:center}.subbox{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#fdfbf7}
+@media(max-width:380px){.choices{grid-template-columns:1fr 1fr}.choice{font-size:14px;padding:10px 9px}.slots{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+<div class="testbar">テスト制作ページです。実際の予約受付ではありません。実際の患者情報は入力しないでください。</div>
 <div class="wrap">
 <header>
-<p>éclat DENTAL CLINIC｜尾道市</p>
+<div class="lockup"><img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAEMApEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9GKKKKyLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiop7uC1wZ54oc/8APWRU/mR+dZGoeOfDmlLm813TbYAbsvdKT+hNNJsDcorzPXf2lPhr4eIFz4rtJmIzttAZz9PlzXnPiP8Abq8F6Z5iaZpmqavKPubVWFGPbJbJA98UWFc+kqyPE/i7RfBentfa5qttpdqufnuWCFj6KM5Jx2HPtXxv4q/by8S6tYtDoPh+y0CSRSBdTTteso6EgbFHHuD+NfO3ifxbrfjbU5dU1/UrjVr+QjdNO3TjGFAOFUYIwoFNILn6ieCPiN4a+I9nPdeG9Xt9Vit2CTeUSGjZsldysARnBxx2NdJXx3/wT+iLXPjiUZ27bNTk5y3705/LivsSpasMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAAkDqay9b8U6J4ZRm1jWLDSkADb765SBcfViPzrkfjt8VIfhH8Pr3VwPN1CT/R7GHHLTMOD9FwT9K/NbxL4k1Txjq0+qazfSahfTMWM0zZA7bVHQDrwOKpITZ+nMPxo+H906xQeOfDU0jHhI9Ytmc+nAfp711lnfW2o2yXFpPHcW0mSs8TB0bBIIDKSDyD3r8h2y3BC9MYA7V7z+yR8WNW8IfEfRvDRnefQNXnFq9o5yIpGzsdPT5tufYk0NC3P0F74PWigEtyQoYdQDnFFSUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFIQSCFUMxGAOp/KlpMZOccigD5B/aD/AGePid4/+JmpavoksepaPcqhto21JIfs4CgFNjMONwJz9K8U1v8AZb+J3h6JpZ/C895jJb+z5EuWOB/djLE/ka/Sql+ZsZJJHK57HtVJgfkHLFLayvFKjRTIxV43UqyMDgqQehB6gjP0puSDgEj6GvZf2ufD0Hhz44a4LaNYob6OG+CgY+Z1G7HtuVv8ivGqpEsTHOacD82T165pKPb1piPsr/gn7bEaL43uSOGurSNSD6JIT/OvrOvmL9gm38v4eeI5tmPM1JRv9dsfP86+nazkUgooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKP1+tFJLIkKO8jrFGqlmdvuqAMkn2AyaaA+LP29/EqXninwxocUx3WFvLdTIG6NKyqpI9cRt16ZNfKoz06+3pXY/F7x3/wsv4j694iRWW2u7graq2NywKuyMEZODtXJxnkt9a485XseuBirRLAnkDg47etfTX7FfwhuNc8UnxrqUBGlaYStl5icT3GNpYZ4IUFsejD1FeZ/BX4Ba98adQc2mNP0W1ZftWpTKQB0JWP+9Jg8DoOc4OAf0V8HeEtN8B+GdP0LRoPs2n2MeyJCTk5JZm+rMxYn1NJ2BG0ep64/nRSAUtQygooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKO3rjmiigD4M/brtxH8Y9OYYzJokDE4/6bTj+lfOtfR/7eHHxf0nP/QCh/wDSi4r5wrVaolhRzkYOOetFIelAj7v/AGEkP/CpdUcD5G1aUKf+AJX0fXzz+wt/yRi7x21q5/8AQIa+hqykUgooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAA5orzz41/GjTvgloNjqd/Y3Gom8uRbx29uyq33S7MST0wpAGOp6jqOq8FeKrLxz4W0vX9PSaOy1CFZ4kuFCuoIPysAcbuDnGRx1p2A2aKKKQBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAABnivLv2mvGx8D/BbxBcxttu76P8As+DBGQZflJ/753V6jjPFfEX7d3jIah4z0fw1E4ePT7b7VKv/AE0kJxkH0UHFOO4Hy8ihUAAO1eB/T8OBXc/Bz4Xah8WvG1lo9lHJ9kV1e+ukbHkQbhub/eK52jv1xjNO+Dnwi1b4xeLYtI04PFZxlXvr7blbeLPU/wC02CF9+egr9I/AvgbSPh14Zs9C0S2W3sbZQpOPnkb+J2P95jyapuwkWvCnhXTPBWgWejaNbpZadaIEihjXGTzlm9WPUk9TmtYcDA+lFFQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAobofpRQ3f6GkwPhD9vP8A5LBpP/YBg/8ASi4r5xr6O/bz/wCSwaT/ANgGD/0ouK+ca2jsSwpO4+o/nS0ncfUfzoEfe/7Cn/JF7v31q5/9Ahr6Hr54/YT/AOSL3f8A2Grn/wBFw19D1nIpBRRRSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUHoSPTj60HoTWd4i1208MaFqOrXsohtLGF7iV26BVUt198cd89KEB8Z/t3eMV1Hxjo3huJg62Fu1zMB2dzxn8B+tfSn7N5P/CjvBmOP+JeoP/fTf41+cnjPxVc+OPFOra9dgifULlrjB/hBxtX8FAH5+9fo3+zed3wN8Fn109f5tVPYSPSaKKKhDCiiimAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFH8Qoo/pQAgwRk9D24/xr804tK8Q/tMfGTUn0/Est5cNI906nyrO2U7VZyP9kDCnkn8a/S08g5PBGDWN4Z8H6F4MtJLbQtIs9IglcyOtpCE3sTnJx1/HpQtBMwvhX8IPDvwh0M2GhWxSWdVN3dSOzPcyKuNzZJA6thRgDPFdseTmgZxgD67ew/yBQfoaHqCCiiigYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUmT/dNAC0UYb0Ao4HBNABRRRQAUUUUAFFFFABQ3f6Gihu/wBDSYHwh+3n/wAlg0n/ALAMH/pRcV8419Hft5/8lg0n/sAwf+lFxXzjW0diWFJ3H1H86Wk7j6j+dAj73/YT/wCSL3f/AGGrn/0XDX0PXzx+wn/yRe7/AOw1c/8AouGvoes5FIKKKKQwooooAKKKKACiiigAooo/LH60AFFHUcA5oz09TQAUUUUAFFFFABRRRQAUUUUAFFFFABRRQOfX+ufQfhzQAqqScDnuf8K+NP21/jNcT6kfh7pkxhtIlSbVtoGZXba8ceTyFXKsQDyWAOQMV698b/2n/DnwwsL7TtPu49V8VBTGlhAGZYGI4aR8bRgEHb1PpX586vrF7r+qXWo6jcvd3t1IZpp5OWZmPqOg4BA9OKpIlsqepx26nrmv00/Zu/5Ib4L9tPX+bV+ZZyckjoK/TT9m7/khvgz/ALB6/wA2pyBHpNFFFRYoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACgdaNpAPB5OOnTj/PavKfjH+0f4W+EKG1uHOqa8y5XS7R13p6NI3RR7H5sdqEhM9WP3cg4A7n1xnn2rhvH3xt8FfDSIHXdet4Lg/dsoh51yQeh2JlgO24gLyOa+APit8ePFfxY1KaXUL6Sz06QhU0q1dkgVQAMHHLE4HLZFUfg78JdT+MPi1dC0yWO0SGI3NxcyLlYIgyqW92yyj/gQPQGrSBH1Hrv7fPhq3eRdE8LarqQH3ZL6aO1U++FLkjv2Nce/7f2ts5KeEtMER/vXErEfjkfyr3v4efsw+BPh9aQgaZHrOoKAzX2oqJGY+qqeF56cYx3r0ttF050K/wBm2ZXGAPs0ZUfQbaTsM+PrP9v/AFVXzd+DLKSIkAfZb10J9eWDd+Oldv4c/bx8IajPFFrGh6topkYKZYmS7jTPc4Kvj6KT7Hv3PxT/AGYPBnxMs3aOyTQ9VUERXunxiPcxH8ajhuQO1fCHxV+FWt/CHxO2i61GG3L5tpdxcRXMe7G5T3PZh2/EGhJMD9JvB/xO8KfECHzfD2vWWqADLRwyASL0+8hwy9ehUf49Pxzx904PPf8ApX5AsoKkEBu5G3OMeh/zivd/gv8AtY+IfhmkGl6qr+INBVdqwyv/AKTECx+67feGein6dqdibn6D9uxormvAHxG0D4m+HYdZ0C9S6tJMK6kYeFiM7XXqG5+hHTPOOlIx0Oe2ahqw9wooooGFFFFABRRRQAUdsjmjjBJO0KpZiSABjvz7epr5Z+Lf7bWm6PNdaX4JtF1W5UFG1KfIgDdyi9WA7H/CmlcVz6jllSCPfK6xoM5diNvHuSPUfpXl3jL9p74beBzNHd+I4b+6jBH2TSwbqRmA+6SvyqfZmUepFfnt41+IHiH4iaoL/wAQ6pNqU4J2eYwCIDx8qjhe3oaxLSzuL68gtrSFri6uXEUMUa5eR2OFULnJYsQoHcnFVZDTPsnVv2/tKUMNI8HX0+eFe+vEiIz6qisPybHua5uT9v8A10sTH4S0sIDjD3UpP6cVpfCT9h8SW8WqeO7sBpAGXRrRgCg4IEkmec9wvQ9yK+mvDXww8J+ELNbbSfD2n2sSLtP7hXJz6s2ST70OyA+WrH/goBqkdwBf+DLKaPgYtrx0b8yH9+1dz4a/bu8EarIkWr6Tq+hO3WQKtzCvPdkO78lP4V9Cz6DpdxG8cml2Lowwy/ZU5/SvOfGn7Mvw88bQyifQINOunxi500+U4PqwHB/EYpbisd14Y8ZaF40slu9B1mx1aAgfPazBxnA6heQfUHp7ZFbRBHHX1wOlfm98Y/2dPFHwRuV1ESHUtFjYbNXslKeSckjzFHzJ/vZwSevavTf2f/2wJtG8nQfHc815ZmQJBrB+Z7cEABZB/Eo5+YYIz3AzQ46BsfalFRW1zDe28FxbzR3FvOvmRTRMCjqejKe4xUtTsCCiiigYUN3+hoobv9DSYHwh+3n/AMlg0n/sAwf+lFxXzjX0d+3n/wAlg0n/ALAMH/pRcV841tHYlhSdx9R/OlpO4+o/nQI+9/2E/wDki93/ANhq5/8ARcNfQ9fPH7Cf/JF7v/sNXP8A6Lhr6HrORSCiiikMKKKKACiiq2qarZaJYXF/qNzFZ2NuheWeZgioo6k9fbA7nii1wLBPGQMgDPHWqmrazp+hWcl1qd9b6dboMtLcyqige5YjH15FfIvxh/bbe5NzpngOLyY87W1i6VcuPWNTwo4+82fpXE/DL9k7xj8XI/7f8S38+jWNwAyzXytLdXAOTkKx+VfTcRj0p27gmfQnjH9tH4eeGZmg0+W98TTf3tKjUwKecr5rEA9OqqwrzTVv+CgMxfGmeCokHQG81Avn8FRcH8a9c8Jfsj/DjwxAEn0l9duN25rjUH3luAPujAxx6fia6m4+Anw7ubdoT4K0ZQwxuSAKw/75p6ID5oH7fniLp/wiGlBh/wBN5v8A4qtjSf8AgoAmVGq+Cm5wHeyv8AfRWQ5/Ou28c/sS+CNegkbQ3u/Dt833TGxmjz6lTzj2BFfHfxV+Fes/CTxVJo2rIJUI3W18i4guEwDlT/eGcFeox3ppJgfbfgz9sX4deLZ0t7i7u/Dlyw6axCqRk+0isy/99bT7V7PZanaanbLc2VzFd20gBSSFw6sPUMvB/KvyL46ADA7gVo+HPEuq+EdTTUdF1G402+TGJbZ9rMB2bsw9myKLIVz9bCCOPSjrweuK8A+Af7Vml/E24t9C11Y9H8RsoWN3YLBeEdVUn7rEYOD15xXv+CM5DAg45XFQ1YYUUUUAFFFKBuOMZzxQAjYXGe/qcf0/lRkc5IHcduPxr5m/ah+Anj34qeL9P1Xw1qEElhFaCBrOe8a2EThiSw27g24Ec8dDXiU/7FfxUugBPBo83oJtUL/oYzVJID7b8afFXwh8PrcS+INfstNJBKwtJulcDrtQZZvoF/rj5Y+Mv7a8mv2F5o3ge1n062lUI+rXXyXG3PzBEB+UMOMsd2CflFeJeP8A4D+N/hfarda5obRWGMG9tGE0KEHGGZQNo9yAB65wK4HOGIJBYZyMZ5zVJLoS2OkkM8hld/Okc7mctuZj/eJzyffrTQB9PagknGe3SimIM4BJ6c5+lfpp+zgMfAzwaAeRYKMHgjDNnj8eua/MvIA56d69c8Lfs1/EvxZ4bsNX0mCJtLu4xLAf7Q2ZUnH3e1DSA/SL0HFGPp+X/wBevzz/AOGR/i4B/wAekXP/AFE//rUf8MkfFv8A59Yv/Bn/APWqbId2foZj6fl/9eg8c9P8/Wvzz/4ZH+Lh6WkX/gz/APrVd0T9k34v2+s2MoaLTtkyMboakSYlDDLYHJ4zx36UrId2ff3TqQTRUVnDJb2cEUsolkiRUZ8YLMFALYPrgmpaloYUUUUAFFFFABRRRQAUUUUAFGOByBknOe3rQOpzggc8V8zfte/H6TwVYx+EPDt+keu3isdQljb57OAqCoGOAzgnkEkBT03KaFqBQ/aM/a0Phe9ufC/gwwXWoKjw3mqEFltnIIxCARmReoY5UEAYPWvi25uJr67kuriWSa5lYtJLIxZ3JPJLHknPrTNxJJJLMSSWJ5Zu7H3PP50Djtx6VrayJuS2ttLdzxQQRtNPM6xxxxrks5wqrj3bAr9K/gL8FtO+DnhFLaMCfWbxUm1G6chi0mMmNcAfIpJxnOSDk54HyJ+x58PB41+KkOp3MPmafoSfamLbdpmPEQIz2JZhxnKrX6Edfbvj9P5VLY0H+OaO+aKKgYDjp+FeaftB/DKw+Jvw01W1mtvM1Kzt5brTZUOHSdVLKucEhWYBW9QfXBHpdBAIIPIIwR6+1JbiZ+QRyCdysjA8xkH5fbB6EUm3jHGD2PI/L8K9D+P3gs+A/i54i01E8q1edrq3Xj/VyfMDwfXdXntbEnc/B/4vaz8GvFD6rpCQ3CXCeTdWlzuKTRllYk7TwwKjDdi2Od1fo98OvH+l/Ezwhp/iHSJN9tcqVeN+HgkAG6NgOjDPP/18V+U/GOenXn8f8T+de4fsofGc/CvxwNO1CfZ4c1hkhuEYFhFLnakigDI6hT7HnoMS1cEfodRR0/LGex+maKgsKKKMZoAKx/F3i7SvA3h+81rWboWen2y7mkILMx7KoHUnGAPXNad5eQ6fazXNzIsEECtLJI5AVFAyxJ7ADJr4D/ak/aEj+K+rw6FoMhfwrZSiRJSpVruYAjd8wyqgE4U9c568BpXJZU+M/wC1X4k+KUV5pNgq6J4baVgsVuzLcXEY7TNkj5h/CuPQ56V4ccDcAuF9B+YoO0tkElu+Tk5zR27n6VokIAMYABYgY4Ge/Xjn/wDX+Ffc37M37MFh4TsNK8X+JYJJvEbKJ7e0lI8uzB5VtuMmTHOScDHTOK8F/ZN+E8fxN+JUd5fxCbRNAMd5dR5wJJckwIw7gsjMf9zByCQf0RPXOBzydowKmTKSDk8knrnrQeTk8miioGB560DpgdD+tFJI6Rxs8jKiKCWYthVA5yT24oAg1LTbbWdOuNPvYkuLK4jaOWCQbkdSCCDn6n86/Nr9o34U2vwk+JMujabK76bPbJeWpmIZljdmXaSMA4ZGA9hzmvtfU/2pfhZpFybafxdBLMuci2tZp164+9GjKT+JFfIf7WXxL8P/ABS+Ienal4cu2v7C10uO1a4aFo8yCWVyFDgHADr26mrjcls6b9kz4/aj4V8RaV4J1Rxd6HqM621m8hJe2nc7VVSOCjMVGOxYfh92Ec8AgD16nn07V+RFnf3Ok3sF9ZSCK9tnE0EuM7JFO5WA7kMAfrX6s+A/FcXjnwZouvwn5dRtY5yPRio3r2ztYFc+340mhpm9RRRUjChu/wBDRQ3f6GkwPhD9vP8A5LBpP/YBg/8ASi4r5xr6O/bz/wCSwaT/ANgGD/0ouK+ca2jsSwpO4+o/nS0ncfUfzoEfe/7Cf/JF7v8A7DVz/wCi4a+h6+eP2E/+SL3f/Yauf/RcNfQ9ZyKQUUUUhhR16UUUAVtT1S10bTrjUL2VLWyto2lmuJThEUDJJ9R7d6/PT9oL9pHVfjHM+jW0SWPhm1ufMtokBE05AYBpGyQR82QoAGSMljg16x+298XXt/svgLTLllLKLnU9uQQpH7uPPfPLEAngDPBxXx7tGMcEnr6GrSJZ75+yX8D7D4r6/qGq66DLoekeWTbK2FuZmyVVjg/KFBJAHOAOhOf0COQQW6n9BjjH0H0r81Pgn+0LrnwQmvksrK31XS751kuLS5BQllGAysMkMQcc8cV9l/DP9qbwP8SLmz05LuXR9bumCpp18hBZvRZANrH05BOcYpNAj2DJOc856+9AAHQYoHGVIOc5/wA/59KKkoAdowOK5L4o/C/Rvi54Xl0TWVdIifMhuYSBJDIOjKTxjPUdxkV1tHABHXA4H/16FoB+TfjLwpe+BvFWqaDqKFLvT53gc4wH2k4YcfdYYI9iPWsXHOa+pP27fAo07xboniuCDbHqUBtbqRVABljxsJH94qSD2+QdD1+W8g1qtSWOiYpKrozJIjBkZeGUg5BB7EHBHfiv0F/ZR+N9z8VPDF3Ya5cW8viDTGCfuhsaaDaoV2Un727crY4+Ucc1+fPX8eK7L4Q/ES5+F3xA0nXrd3+zxuEvIkUnzLckB1xjqB8wx3Ue9Jq4j9S/b060VX07UrbWdOtb+ylWe0u4UnhlXIDxsoZWGecEEfn7VYrPYpBRRRQMOMYIB+tGD6D8qKKAIL+yg1TT7qyuokurWeJo5beUZR1I5Vgex/8Ar1+XXxi8ExfDn4n+IfDtsXNlZ3BNvvOSIiMqDxzjOM+mPWv1MwDwQMEjqK/O/wDbKgWD49aptOfMsraVv94qwP6KKqJLPEqKKKsQHv7V+mv7Nxx8DfBf/YPX+bV+ZXr9K/TT9m/n4G+C/wDsHr/NqmQ0elZ56n86TPufzooqblBn3P50e+T+dFFIAxzmiiigAooooAKKKKACiiigAoooODuAGSBkcdaAOO+LfxGt/hV4C1LxDcKryQKEtomx+9mbhV9+efoK/MDXNcv/ABNrF3qupzPc395K000rMWDM2SevPQ17r+2X8TJvFnxIl8N207rpehL5bRBiFa4IG4kdCVB2+oOa+fj1PIzgZq0raktiUYPvRRn3/OqYj7y/Yc8NLpnwqutX2/vdUvJCT2KxnZ/MGvovFeWfsu6Y2mfALwhDt2s1tJO3/bSZ3H6MK9Tz/nFZspBRS5Hr+lNyKQxaAQDncBj1pMilBGccY9xQB8O/t5aOlr8Q/D+ooABd6eyHtuMbYJ/8er5kr68/4KAqhPgl8DzNtyAcdBlMj88V8hgY61puSwoAPOw4bjDdwQeP1FFFMR+rfw68VweN/Amg65ERsvrVJfoSOc++QePeuir52/YZ1+TVvhJd2MjbxpeoSQruP3QwEgHsPmxX0TWb3KQUHjpxRTLiVLeGWWVhHFGhZ2PQKAST+lIZ8vfts/GBtE0SDwRpcxjutSjM1/IowUtz0TPqx6+31r4mBPTbtwAMDt6D9K7H4w+OD8R/iVrviAZ8m6n2wZyQIkARMZ6ZVVOPc1x1aJWJYUoIXk96SpLe2e8uYbePDSSusaL/AHixAA/WmCPu79h/weuhfCy61llxcazdFzuGTsi+VefzP419F8D8hWH4G8OxeE/BuiaRBGI47S0jjwoAydoyT75zW5WctSgooopABJAJHXtXxb+2V8cdSm8ST+BNFuprSxtFB1CWJtjzyMobZxztCkcd819pDGeelflt8amnb4v+MWuixuBqcobcSTkH5evooA+lUiWcUwHBUFR94DoPyoAx+WPoP8ilP6CitG9BAG288/hX6T/srn/iwHhAHIPkSjB/u+c+39BX5rkMSAqGRmOAo6sfQep9u9fqv8L/AAsfBPw68OaHIqiaxsYopSO8m0Fz75YsfxqZPQaOnooorMoKG7/Q0UN3+hpMD4Q/bz/5LBpP/YBg/wDSi4r5xr6O/bz/AOSwaT/2AYP/AEouK+ca2jsSwpO4+o/nS0ncfUfzoEfe/wCwn/yRe7/7DVz/AOi4a+h6+eP2E/8Aki93/wBhq5/9Fw19D1nIpBRRRSGFDYxj1HNFB4GQOQKAPze/axYv+0L4vYEnLWuRn/p1hGa8j46YA9q9g/a6tJbX9oLxQ0kZSOVbaaNhn50NvGu4e25WH/ATXj/GSAQR/StFsSxMDnjrSxvJFIHidkkRg6shwykcgg+tFJkDLZC4GSSOAPU0xI/T/wCA/jmf4i/Cfw9rN45a/a3EN02OXlQlSSe5IAY+5Nd/XlH7Lnha58KfBLw7BeI0VxdRm9MTj5kWViyg+ny4PHrXq9ZssKM4OePxoo6c+lID5o/b0THwv0CQAH/idJHnPrbzEf8AoNfDNfdv7eCBvg/pBIOV12Ej/wAB7gf1r4SLZPQjHWriSwpCN3BzS0VQj9D/ANjrxa/ib4JadbStum0eaSxbnOEB3xgjtwxA9lr26vjj9gLWmj1DxbpBdhG0MNyq7uCwbaTj1wa+x6zkNBRRRSKCiiigAr88v20ePj1qB/6h9r/6C1fobX55fto/8l51D/sH2v8A6C1XElnh9FFFUIPX6V+mf7N3/JDfBv8A2D1/m1fmZ6/Sv0z/AGbv+SG+Df8AsHr/ADapkNHpVFFFQUFFFFABRRRQAUUUUAFFFFABRRRQAHoTVfU9Rg0nTru9unEdrbQvPKx42Kq7mOe3yg1Y4PB78V5b+094iPhv4E+LZg/lzXdr9hQjuZWCMM/7pcfhTQmfnP4q14+K/FOta40RgOp3s980RbdsMsjOVz7bsVl/SgAg9TwO47UtaEiHpQeoBI59aWpLWP7ReWqKAxllVAD0IZgAKAPpfwj+3JL4S8L6XosXg23ni062jtVk/tNkLBVxuwIj1wOMnFa6/wDBQa7z/wAiNbj/ALirf/Ga+oYfhX4QjWNX8L6OWVQhzZIeg91PpT/+FWeDR/zLGjD/ALcY/wD4iodh9D5d/wCHg13/ANCRb/8Ag0b/AOM0f8PBrv8A6Ei3/wDBo3/xmvqH/hVvg7/oWNG/8AI//iKP+FW+Dv8AoWNG/wDACP8A+Ip2Qany9/w8Gu/+hHt//Bq3/wAZpP8Ah4NdgHHgi1z76s3/AMZr6iHws8Hf9Cxo3/gDH/8AEU4fC3wf28MaN9fsUf8A8RRZBqfnX8bfjhqPxt161v763g061tIfKt7KFy6oCcsSx5JOF/KvOvMX++Pzr9WP+FX+D+n/AAjGj/8AgFH/APEUo+Fvg7/oWNG/8Ao//iKd0Fj8pvMX+8PzFIJEP8Q/Ov1aPwt8Hf8AQsaP/wCAMf8A8RSf8Kv8H9B4Y0b/AMAY/wD4ilcLHzz/AME/3L+GPGIDBk/tCNuOmfKQZPvwK+rcYrN0bw1pHhxJE0rTLTTVkbzJFtIVjDkDaMhQK0vpwKh6lBXjn7WXjo+B/gzqogIN7qxXS4cthl8xW3tx6KCPqRXsfI6Eg+1fGv7fviAy6v4Q0AP8kVvNfMoOfmdgi598K3504iZ8ljHY8dgBgfl+VLQSSATRWhIV3HwP8OjxT8XfCmmHG2a+jZjjOFU7j/KuHr2v9jjThqXx60YnG23t7icsRnlY2x+pFJjR+iRO5mPTJz0x0/8A10Ui9+O+eKWoZQUUUUgD6gn2Hevj/wDas/Zp1TU9b1Hx14aDagLgq99pscRDoyrtMisCdwOBlcA5556H7AH1xQCFHP8ACMDHHFNAfkChDDgg849Tn/PagsAeSMEgYBGTnsPfOR0xX6f+Iv2f/h34uupbnVPCOly3Uh+e4ihMMj57lkKknnqal8LfAvwB4MnS40nwnptrdJ924eESyL9GfcR+feruTY+TP2af2Zdd8Sa7pPizWll0bStPu4buGCaE+ZesjBgoBOVXIGSQc849a+7j1zkMOMH1pAeAMAbRjg5OPaj26Cpk7jsFFFFSMKG7/Q0UN3+hpMD4Q/bz/wCSwaT/ANgGD/0ouK+ca+jv28/+SwaT/wBgGD/0ouK+ca2jsSwpO4+o/nS0ncfUfzoEfe/7Cf8AyRe7/wCw1c/+i4a+h6+eP2E/+SL3f/Yauf8A0XDX0PWcikFFFFIYUH8PxoooA8d/aA/Z1svjdb2dzFfLpGt2Kskd0YTIsyHkIwVgcZ6NzjPAr4d8efBTxp8Ob2SDVtCumhDYju7OIzQuOeQygkf8Cx+NfqJSMivkMAykYIPempOwH5NaR4M8Q69PHFp+g6peSScL5NnIVB9C23A/GvqT4QfsSXcd5p2seNr2OOOJxMdFgGfN7qrybgMZ6qFbPTIzX1/FCkGREiRcgjYoHP4Cn9gMlccDFF2JKwYUBQiiNFACqq4AXsAOwGPpxRRRSGFKQMH6UlGc+3FAHzl+3h/ySDS8/wDQdh/9ET18HnrX3f8At4c/B/Suf+Y7Af8AyBPXwgetXElhRRSHpVCPoz9hm8MPxZv7YEATaazEY67WB/rX3lXwH+xFx8aH/wCwXJ/6EtfflRIaCiiipKCiiigAr88v20f+S86h/wBg+1/9Bav0Nr88v20f+S86h/2D7X/0FquJLPD6KKKoQev0r9M/2bv+SG+Df+wev82r8zPX6V+mf7N3/JDfBv8A2D1/m1TIaPSqKKKgoKKKKACiiigAooooAKKKKACiiigAr50/bpvjD8IbG0BOLnVYzx6Krn+or6Lr5i/b1En/AAgHhsqDs/tGQN9fLGP600Sz4fxjj8/eiiitBBWh4egN14j0eBDtMl7AoPoPMWs+ruhTNBr2kyKdrJdwEH0xItDA/XS4I86QDpuI/U1HUk/M0hGMbjj6c1HWTKQZozRRQMM0UUUAFFFFABRRRQAUUUUAGAetfnx+2reG5+O93CSSlvYWyL6AlSx/Umv0H6Zr85/2vmJ+P3iLJzhLdfp+7HFNEs8aooorVCEJwCRX0H+w/EW+M8rgZKaZOQQOnKDJ/lXz7X0L+w5M0fxlnVTgSaTOrfTchx+YFSxo++MYCgDgdKKMknrmioZQUUUUgCiiigA2/wCFHf3oooAPxNFFFABRRRQAUN3+hoobv9DSYHwh+3n/AMlg0n/sAwf+lFxXzjX0d+3n/wAlg0n/ALAMH/pRcV841tHYlhSdx9R/OlpO4+o/nQI+9/2E/wDki93/ANhq5/8ARcNfQ9fPH7Cf/JF7v/sNXP8A6Lhr6HrORSCiiikMKKKKACig9OMfiaAjscKrFj0GOcevTt60IAob5SMkY+tcB48+PHgb4dRyjVfENo15GP8AjxtHE8xPoVUkqc8c184+Mf29NQld08MeH4bVRlVn1CXe3+9tXjPsadmK59me+R+Yx+dEjLGMsQq46twM/wCfavzi1T9rT4q6lPvbxP8AZI8H93aWUKIeueShPT/aqp4f0D4r/Hu6WO3l1zWLGVjuurqaVLBR3JP3D/wEU1HuK5+getfEzwh4cZhqninR7F1GTHPfRq//AHznJ/CuD1f9rn4WaSWQeI2v5AM7bKzmcHjsxQKfwY1434S/YEkURv4j8SpHtGGt9Lh3D/dDt0/75r1TSv2MfhhZW0S3OnXupSDH7+e+lQtz1KoygEZxTskNHh/7T/7SnhP4u+CLLQfD1vqfnwakl2097bLHGyLHIhClXbnLjGccA18yY9sd+lfWv7WXwN8EfDL4aadqXhnQV0y+l1WK3kn+1TzM8ZimJU+Y7AcqpzjPHua+SqcRMKQ9G+lLSHo30piPoL9iL/ktDf8AYLl/9CSvvyvgP9iL/ktDf9guX/0JK+/KiW40FFFFSUFFFFABX55fto/8l51D/sH2v/oLV+htfnl+2j/yXnUP+wfa/wDoLVcSWeH0UUVQg9fpX6Z/s3f8kN8G/wDYPX+bV+Znr9K/TP8AZu/5Ib4N/wCwev8ANqmQ0elUUUVBQUUUUAFFFFABRRRQAUUUUAFFFFAATgZ9Oa+e/wBuLSmvfg5BdqpP2LU4mbnorBlY/nt/OvoSuB+PPhhvGPwd8XaXEhkuXsHmhAHLSR/vFA+pXH400Jn5gduB+dFIGDhWGSCoOfTilq0SFOt5RbXMErcLHIsjH2DA/wBKbTXXcCCSA3Bpgfr1bTCe0t5hyJI1f8CAf61LXLfCzW/+Ej+G3hnUScm406A8dvl6foa6ms5FIKKKKQwooooAKKKKACiiigAooooAMEjHc8V+ev7aFjJa/HnUpim2O5srWZTx83ybT+q1+hVfF/7ffh02/iPwlrqIBHdWstkxA4LRsrA/98uPyNNAfKVFIDmlrXoQFe6/sW3YtfjxYIcDzrG6QD1Pllsfmv6V4VXpn7NerDR/jl4QmYlUkvBAx9AylT/Okxo/THaFzz1NFHG4gdjg/Wis2UFFFFIAooooAKKKKACiiigAooooAKG7/Q0UN3+hpMD4Q/bz/wCSwaT/ANgGD/0ouK+ca+jv28/+SwaT/wBgGD/0ouK+ca2jsSwpO4+o/nS0ncfUfzoEfe/7Cf8AyRe7/wCw1c/+i4a+h6+eP2E/+SL3f/Yauf8A0XDX0PWcikFFFFIYUdCo7saOvWuY+JXxC0z4YeDr/wAQ6sS0Fug2QK2x7iU/diUnoTxk9hk9OogKfxF+MXhH4VW0cniLVktZpVJito0aSWTGfuqoJwfVtor4v+Nf7WPiP4lJNpWi7/DugbuRDIy3Nwo4G9hjC/7I/EmvJ/iD491T4meL9Q8R6w0f269YHZFuCRRqoCIoPOAqge5BNc6evbpWiRLYbQGJAGSSWYjJOep+tXNG0m98QapbaZpltJd313IIobeMFmZyeAAOvb29cDmqZOB1xgda+3P2L/gzBofh/wD4TnU4N+p6jGyWKuM+RAT94f3S3r1xx0JyXsIb8Af2QLLQ7RdX+IWnRXetCTfDpjSLLbwKMFS2MqzbsnHIHHWvqCGKKCGOCKJIoY12rFGoCKPQAdB7U8r3znJzgDAFGT0yahtssXcSCD+HB/yKTH4H1ooPSkB85ft4D/i0GlH/AKjkP/omevg7+I194/t38/CHSv8AsOQ/+ibivg8jk1cSWFIejfSlpD0b6VTEfQX7EX/JaG/7Bcv/AKElfflfAf7EX/JaG/7Bcv8A6ElfflRLcaCiiipZQUUUUAFfnl+2j/yXnUP+wfa/+gtX6G1+eX7aP/JedQ/7B9r/AOgtVxJZ4fRRRVCD1+lfpn+zd/yQ3wb/ANg9f5tX5mev0r9M/wBm7/khvg3/ALB6/wA2qZDR6VRRRUFBRRRQAUUUUAFFFFABRRRQAUUUUAFIc7DkZAGSMZ3D0paMgdScd8UAfln8Y/DB8GfFTxVpH2VLWC31GdraKNdqLblmaIKOmAhUcccMO1caOmcg9Onr3r7m/bH+CieJ/D8njTSoHk1jTowt1DEARLb/AN4DrlPXpyRjmvhrqSRjn0HFaRZLCiijOOfSmI/R79krUzqPwA8Ll2LSW/2i3bJycLcSBR/3yR+Fev8A9K+Rv2EvH7SRaz4OuXQeVi+sx0ZgTtcDPpwfxr656gd+9ZyKQUUUUhhRRRQAUUUUAFHAfGff6UdOa+ff2tPjxL8NNDg8PaFcpF4k1JSzOBua1g6eYB2ZicLn0J6UAfQZBzjA6DOQR+PPakrxb9kmXxXf/CiO98U31xevdTvLY/ahmRLcDaoLcbskFhnsfpXtOCOtABnHPpXlH7T3gEfEH4P6zBDF5moacBf2pC5bfHjco75ZCw9M49K9XpHAdWVxuVgQ2Rng9c0AfkEuCMjnHBx2NLXpf7RXw7j+GnxX1fTLWGSLTJyt3ZluQUdQWVWwBhXLKB1wB1615p6e9bJ6EsKvaFqj6JrdhqKMyvaXEc6lTg5Vgf6VRo5JAxnJwPypCP1x0fVE1zSLLUYiDHdwpOGByDuUH/GrleHfsgePT4y+EFpaTyK93oshsZMddo5jJHup6/WvciB1B6AfnWTKQlFFFAwooooAKKKMgDkZNABkZA4ycnHNeLeFv2sfBni34kHwfZRX4leaSCDUXjX7PcSKSNq4bcFO04YqAfXkVs/tI/EmL4afC3V51l8vU9RhexsQGO8SOrDzAB/cHzfhzXzn+xH8JF1rXJ/Gl+kn2TSm8ixUj5XmwQzZxyFXbgDHJOc1VtAPtzpkE8g4PH50UAk5OCAfeipAKG7/AENFB6GkwPhD9vP/AJLBpP8A2AYP/Si4r5xr6O/bz/5LBpP/AGAYP/Si4r5xraOxLCk7j6j+dLQe31FAj72/YT/5Ivd/9hq5/wDRcNfQ9fPP7Cn/ACRe7/7DVx/6Lhr6GrORSCiiikMDnBx6V8Jftu+PZ9b+Itv4cgnkFhpdurSwhzsaV+clehYDjJr7uBAOSM1+XfxzvpNU+Mni+eY5c30ie20BQP5frTiSzhTkE89eaKOtFaCAIzttQ5Y8KPev1z0vT4NH0y0sLaJILe1iWJI0UBV2qBxX5LaOEXV7EufkFzFu+m4Zr9dZOJGXOeScgVEhobRRRUlBRg9M9TiijnsCx6hfU9hQB82ft5z+X8J9Ej6F9eiz9Bbz/wBcV8K9/wCdfXn7fHjWLb4a8KxOkkg3alPn7y5DJF9MgycHngHuK+QyMt+X8quJLCkPRvpS0h6VQj6C/Yi/5LQ3/YLl/wDQkr78r4D/AGI/+S0v/wBguT/0Ja+/KiW5SAcnHr60yWZLfb5rrGXYKodgpLHkAZ6kgE4FPBwc9Of0r44/a+8WXXib4qeDvAVhK8SwXNvO7QsVKzyybVPHQhQx/EUMZ9jlSDgnkZB7cj2PIopsMXkwJEXaRo1CmRhksQApyfU4zTqkAr88/wBtEf8AF+78Ef8AMPtP/QWr9DOpx+Nfn/8AtvWDWvxvE+GAu9Lt2XPfaXU4/L9aqJLPAqKP1oqxB6/Sv0z/AGbv+SG+Df8AsHr/ADavzM7H6V+l37MVyl38BvB8qlcJaGIrnnId1/p+tTIaPT6KKKgoKDx14oplxcRWkEk87bIYlLuxHRQMn9AaAH9DkgjPOMZwO2fTPUfjR/WvjP8AZr8c+I/Hv7SHiG9Gr3kuizfaruW2MpeBYmYiJVU8AKWAB619mfhx2PtTegBRRRSAKKKKACiiigAoyR0oooAR41nRonRZI5BtZHXcrDGCCD144r89f2oPgKfhb4mfVdGtpX8MaiWlRkjZkspARuidhkKGLAqScEeu01+hdUtY0Wx8R6Zc6dqVrFe2VwjRywSLkOD/AC9fqKpEs/I4HIByKX8xXu/7QH7Lup/CueXWNESbVPChJbzdu57PvtkA5KgH5WA5A5rwcEHBBHr1z/ntVXEdX8K/HU/w18f6N4hi3FbSbE8aH/WQn5ZFx3+XJA9VFfqNomuWXiTS7bU9Nuob6xuYxJDPA6ujg9SCP9oEEdiCDzwPyP464xye1fUf7FXxkbQdYuvBGr3kcGj3StcacZ2+5cZXdGp7Bly31B7mkxo+2qKU55BGMHnrx7f/AF6Tp14+tQ0UFFGKMUAFHGelHXI/lXA/Fn41eG/hBoz3er3AkvHUiDTrdh59w3ZVU/dHYsTjFOwF/wCKXxN0j4UeFLjWdXnjUqpW2tGfa9xLg4RRjPPU9cAHJr4D8NeGvFP7TXxVmvXjuJxd3KyX98qMYbOHPClhwuFyqjPUcd61jP4z/a++KaoWjtI0XcY13G2023DAEnnLNlgM5yxPYdPur4afDXRPhR4TttA0SAxwId880mDJcSlQGkcgcs2PYAYACjAp9CdTprWzt7K0itreIQW8KLHHEowEVQAF/ID8qlHAwOlFFSUFKudwIBJByMdc0lHXrQB5F+0p8FoPi/4Hf7Iir4i0xTPYSHAMhwMwn/exx7ge9fnTq2kX+g6hLYanZXGnX0J2y213E0ciHnhlOCOnXvxjNfroOOckduOv4V4X+07+z8vxa0BNR0S3gi8V2RDJI5CfaYQG/cs3QsCRtPbkHrVxYH56n6HmgEg5HXOat6xo994f1GfTtTtZrG+t22yQzrsZD06Hrz3HBzVTIHGee/tVEs+iP2LvifYeBPHOoaPqtxHZWWuxxRx3Vw4RI7iPcUVmOANwdhn1AGCcV97DPAI5+mD+PpX5BAEMp5XcwGV4wP6V9z/ss/tKW/jLTLLwh4luVg8RW6rFaXMh2reqowOv/LQDjH8Q5HOamSsCPpWigg55GDjnn/P86TOehFQULRR07H8aP4c9qAD8vx71X1HULTSLG4vb65is7O3QvLcXDCNI1HVmYnAX8amlmjgiaWVxHEilmd2wAvck+lfDP7WPx5b4jaxb+DvCl013ocDBbkWykm9utzYQEfeVflIxwWJPQLTSA5343/EHUP2jfi7Y6HoAkn0uO4Wx0xFUurFmAaZgB90feLcAKCeOSfurwD4K074deD9L8PaYq/ZbGEIJCFzI5HzOSOrE5615B+yv+z0fhhpLeINbAfxLqMahYTyLOHqF/wB487vTp2r3/JOSTyeCAabYBRRRUgFFG360YOev4UAfCP7eQJ+L2jnjB0GH/wBKLj/GvnCve/22dSS++NskMbqxs9Ot7d8nofmfGO3+s/SvAx0rVaEMWkPX8aWj8SPcU7Afe37Cv/JGLzt/xOrjjIP8EX+FfQ9fMH7BGrJN4B8S2OQJbbUllZQOokj4PtyjV9P5zzWUikFFFFJDAYBBB5BFfmh+0toUugfG7xTHLG0aXNx9qiyuAyMowR+Ir9LyODwOnevlb9uL4WXGsaVYeNLCIzNpqm2vlRcsIiQVc/Rjg+gINVElnxVxxjtS0isGAOQcgZIPfHtS1YgBKEMMgggj2NfrF4K8W2Hjfwxp+s6ZcxXdrdQq5aFg21j1U4PUdwe9fk6OoGM8ivZP2dv2iLn4L6jJZ3sMuoeGbx909vG3z275wZYgeOOdy9+MYOTSkho/Rnn04orA8G+PNA+IOkR6noGpwajasSP3bYZCOqsrcqwBHBANb/ABO4Ad91Z2ZQYyOOeKyfFXivSPBWiXGra3ew2NhApYySsqljg7VUE/MxIwFAyTisTx78YPCPw0sWu9f1mC2IA2W6MGll9lRcljn2x64r4R+MPxc8Q/tD+ObSw0q1ujphmWHTNGDZcsRjc+MgseSecKp74JLSuK51nw00wftKfFrx34l17THvLBdNuJ4IcsEgcbEtotykfMEDNjPO1jivnZ4zFI6tkMrEYPUYOD+oIr9OPgT8JLb4O+ALTRXdJtRmUzX86AAPKy4K57Kowq/TPUk18AfHDwRP8AD74p69pEqbYPPae2OeGicllI9epB9weapaMk4WjpzSZ59s4oPf1H86oD379iadYvjdHGW+eXTbhV99uw/wAgTX6AY7/oa/LX4OePl+GHxI0bxLJDJcQWjus8SH5midGQkeuN27H+yBX6CaR+0V8N9ZsEu4vGGmQowy0dxcLFIhI+6VbBBHPXv69KmQ7nd61rFl4d0m71PU7yOx0+0jMs1xKwVUUDPUkDJ4A75PHPFfDn7P5k+Nf7UF74rvo5DDbtJq21h8qAFUgjz03BWXjPO1jjin/tUftHRfESUeFPCk3n+HYnVpryLcTeyjBCr0+RfUnJI9Onvv7Kfwbf4W+A/teowCLXdXCzTpjmKMfcTPc85b3NJ6IR7dgd/vdz6nHf86Mn1o/h70VJYYBGDkDPOK+Sf29fBctzaeHvFUEDOlvus7lwOI1Y5Qn0BORX1tXH/GDwG3xO+G2u+Gkl8qa+iHkvjOJEZXTPtuUAn0Jpoln5Yk/Mc++Pwpat6vpN3oWrXmnX8LW1/aymGeF1wY3H3l9fTHsepqmM960TEBOAa+9/2IvE9vrHwmk0lZlN5pV26tFkZEb/ADKQM5659q+Cee1ekfAT4vT/AAc8dQ6q0Zn0ucC3v4VBy8fGGUdypO4YPP3eOyauNH6a9ec4oqppGrWOvWUV5p93DfWMy747iGQOrqQCCCOD19atk44GB6ZNZ2ZQowSME8+gzivBf2vPirD4I+HFzottexx63rA8lYkceYkJzuk25yFwCobGCT1yK9A+L3xd0b4P+FrrVdSeOa7jX/RdPWUJJcSEgBRnGAM5Y9QBkdgfgjQNH8T/ALTfxZkN1MZLu8cPdzqpWK1tx2VTnaFGQoJySckkkmmu4mfTn7D3w7m8M+BL/wAS39pJbXWuSqLZJFKt9kQZU9OQzMzDsVVWHBFfSlUdB0W28N6Hp2k2SlLOwto7SFc9ERQqj6YA/Or1DdwQUUUUhhRRRQAUUUUAFFFFABRRRQBHdWkV/BJBcRxy28qGOSKRQyOrcFWU8MDnoa+fvix+xr4W8bGW98OFfC2rFSVhhjH2R2HYxjlc+o6fTivoWjsRRcD8sPiF8KPFfwv1GW18R6TLbqrALewjfbSjrlZBwfp1FcijsjpJG5R1YMjq2CrdQQf1yD1Ar9eLuzgv7Vre6ijuYXG1opVDIw9CCDXj3jf9kv4eeMy80emHQ7x8Ezaa2wd+q42nt2q1JEs+VPhd+1p42+HmLa9nPibTeP3GpSM8qD/ZkOWH0PHvX0v4e/bV+G2swL9vuL7QZiBuS7tWkRTx0ZM5H4d64PUP+Cf1nK7Gx8bzwqeiXOmrMfoSsigflVH/AId+TnJ/4TyM/wDcJb+k1F0Gp7Y37V3wmVSw8Z27YHKLZXRb6/6r+tcl4i/be+H2l27jTE1TWrpQSiJB5UbntlmIOP8AgOa4WL/gn6xdTL47wAeduknP5mf+ldR4c/YT8JadcRvqutajrEYYF4iFgRzn0XJ/8epaBqeReNP2zPHfjV/7M0C0XQvPO2NbCNpbpgQflBOcHOB8o/nW78Mv2SPEvxNuU8TfEnVNRtFnO4200pe/nAJA8xm3bFwBhfvBSPu8gfV3g34YeFPAEYTw/olppz4+aWKPMjf7zHk84711OAMY7etK5RheEPAnh/wDpwsfD2j2ulw7QG8iJUeQjA3O3Vm46nNbvPejp04opAFFFFABRRRQAjdKcM84zk9efbH8qSigDkPH3wk8J/Emyli1/RLW7mZdq3yxqtynYFZAM8emce1fF/xR/Y08Y+CpJrrw9H/wlOkDkG3IS6QYJwyHG7GOq8+1ff8AQOOmAeO3p0p3YH5EXtncadcPbXtvNZ3CcNDcIUdfqrYIptrdz2FzDc2s0lvdQSCWKWFvLdHU5VlYcggjII6dq/VPxh8M/C3j6IJr+h2moMoO2SSLEi57hhg/rXjniD9hvwJqZZtNutS0eVssBHKJUB/3WHSqvfcmx4n8Mf20/E/g+3gsPEkI8T2KMM3MshW6A6feP3z7sMn1r6A0P9tL4ZatDG91eX2kTspLQ3No7BT6ZTcDx3xXnVx/wT9g62/juVAWyBLpIcgYxjImX+VQf8O+5CMHx6pHvoxP/txRZBqes3v7YXwqtI941+4uyOQkFjKX/JgAa4HxV+3roFskq+HPD99qEvRZr9hAg+q8n9az7L/gn9ZxuDd+N7iaPulvpixsPxMrCu+8K/sY/Dvw+6vd293rkqkZN5NhMj/YXAosg1Pmj/hJ/jD+0vq72lhNey6bKxjlgtna20+FT/z0bIVuOx3H0B6j6q+BP7NGhfCPTUuNQgt9a8SO29tRkgDC3+VQEhDAbRwx3Z3Hce3FevWNhbaXbpbWVvFaW0Y2xwwIERR7AcCpwADkAA+tK5QEksSc5P8An1P86KKKkAPSuH+MfxYsPgz4OPiDULKfUFa5S0htbchWeVgzAbj0AVWP4V3FYPjbwNoXxF0GXRvENimoWLssojYlSrr0YEcggE/maAPmlf8AgoBYYz/wht0c9CbxRj68VzXib9vLXb2xlg0Tw3Z6dI+VE9zMZ3QdmAGB+ZP0r3W3/ZG+GFuxP9gyS8YHmXDN+XpWnbfsw/C+12Y8I2TMB1csxz7kt/SqVhWPzg1rXb/xJqt1qeqXcl9f3T+bNPMxZ3Y9ck9vbpwKol1zjI/E1+odp8Cfh9ZqVi8I6Tg/wtb7z+ZrSh+FXgy3jVY/CejgL62Eefz25ouKx+VTMFUEkD3JwKTehGQ64PQk8V+rj/DjwpIAG8M6Oyj+E2MZH/oNVrj4SeCLpleTwnoxI7LZov8AIU7hY/OX4R/GDWvg54in1bRjFMlwnkXNrcMfKmUNuBI7Mp4DdcEjvX0Lpv7fzCMHUvB4LED/AI9brbk+vzDivoK6+Afw6vfnm8IaYWPXbGFP6YrKuf2XvhdcKR/wiVnEzHG6OR1OP++qLoo8o0z9vrRLi/gi1Dwte2Vm7qstwtwjmME8tgdcDnivqpSCOOowTz/L25FeS2X7KvwysNThvYvDoeWJgypJMzJuHQlScGvXD6DOAMDNSwEOMcjNMuLWG+gltriJLiCZSksMqhkkU8FWB4IweQeD0p9HXrS2A+If2i/2T9V0XVLrxH4KsBfaHKBLJpVqu2S1+XDNGp5ZCQWCgZAJHIFfMLo0MrxShklQ4ZWG0r25HUGv18yRk5IOc5HXPrXnvxF+Angv4oKz6vo0aXm7cL2zURSg+hZcFvU5zVpk2PzEIpPYnjpX2nqv7AmiTySNp3i2/swfupParOB+TJ/Osj/h37ICCPHqEY76OR/7Xp8wWZ8paXrep6GzvpuoXWnl/vG1naIt9SpGe35Vpy/EfxbNFtfxXrjx9GD6nMyfTBfpX1HZ/wDBP233ZuvHUso7rb6UEP5mZh+ld94N/Yw8BeGLuK5vlu9flj5xfSKIicd0UAH8aLoNT4p8EfDfxZ8Wdc8jQtMutUnkfbNeTfLFH6NJK2R+AyT0AJ6ffPwL/Z70T4PaPbu8Fvf+JWU/adVMQLAknKRk52qMDp97v3r03TtLstHtEtNPtILK0UbVht0VFA+gAq3/AEqXLsNITOEySR8pyW5B4OSfavKvj58ANI+NejLvK2HiO3Qiz1LaN2OvluerJuOcfwnn1z6tQOAefU0kwsfkx4n8Kaz4N1STT9e0u50m8jbDQ3CFfxU9GHuDyOe+KycZJGeTz6V+tWveGdI8T2httW0u11O3IwsV1CrhfpkZH4V5rqP7KHww1Jt58Nx2jdMW8zoD+GadxWPzebI+YjAPGc8ZrY8M+D9b8aaklnoWk3er3RODHbQl1GefmYnaoPua/RTR/wBmH4Z6NLHLH4WtZpY+A10WkB98E4r0fS9HsNDtlt9OsrWwgXlYrWJUUe+ABzQ2FjwP9nn9lXTfAFnb614qtLfUvFZy6xSqskFkQ2V25GGkxtO7sT8uMGvog84O0AbR0PQ/5/maTA6Y/wA/5z+ZoqSgooooAKHC4O7JXuB6UUUAeRfHH9nLQfjDYSXKJFpPiRSTHqUSAGQgYVZQBllx3OSO1fAHjzwHrfw38Q3Gja9Zm2vIjkOATFMnGGRh94HPXH1AOa/Vzr1J9KyfE3hLRvGmnmx1zTbfVLQk5juYw+04HIPUHgciqTJsfkxkEkDGc565x7UYODx09q+8PF/7DngzW5GfRb698Ov1CpieMD0Ctg4+jCuLk/4J9y7iE8eBu/zaSQVHvic1XMFj5b0bxr4i8MwiDSNf1XSowxIjsb6SFM467VYCtqb40/ECWLY3jnxBtBAIGozJ1/2lb6d6+iF/4J+TZ+bx5GF/vf2Sd3/o+uz8GfsOeENAnSbW7+78SOrA+W6fZ4m4xyoJJHsW/PHKuGp8q/Dj4eeKvj34wgtBcX1zExP2vWLotOlqgBJ3OSSzHGFXOSSM8Zr9Cfhh8I/D3wj0OPTtDs0WTaPPv5FBnuWBHzO2B3x8o+UcY6V0Wh6BpvhrT47DSrGDTrOMYWC3UIo7Z46nHGavYHoB9BSGkLRRRUjCiiigAooooAKKKKACiiigAooooAKKKKACiiigAPPXnFB568/WiigAowPSiigAooooAKKKKACiiigAooooAKKKKACiiigAwPSiiigA/r196KKKACg89aKKADNFFFABRRRQAUdOBxRRQAUc9M8UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAB560UUUAFFFFABmiiigAooooADzR06UUUAHTpRz6miigAooooAKKKKACiiigAooooAKPTPY5HtRRQAZowM5wOfaiigA/pRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//Z" alt="éclat"><span>DENTAL CLINIC</span></div>
 <h1>子どもの矯正相談<br>事前問診・予約</h1>
-<p>気になることをまとめて選んで、空いている日時で予約を確定できます。</p>
-<p id="modeBanner" class="note" style="font-weight:bold"></p>
+<p class="lead">相談したからといって、その場で治療を決める必要はありません。</p>
 </header>
 
-<div class="tabs">
-<button id="tabPatient" class="active" type="button">予約する</button>
-<button id="tabAdmin" type="button">院長用・予約一覧</button>
+<div class="progress" id="progressBox">
+<div class="meta"><span id="stepMeta">STEP 1 / 5</span><span>小児矯正のご相談</span></div>
+<div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 
-<main id="patientView">
-<section class="card">
-<h2>1. 事前問診</h2>
-<p class="note">当てはまるものをまとめて選んでください。相談したからといって、その場で治療を決める必要はありません。</p>
+<div id="errorBox" class="error" role="alert"></div>
 
-<fieldset>
-<legend>お子さんの年齢<span class="required">必須</span></legend>
-<div class="choices" id="ageChoices">
-<label class="choice"><input type="radio" name="childAge" value="6歳以下">6歳以下</label>
-<label class="choice"><input type="radio" name="childAge" value="7〜9歳">7〜9歳</label>
-<label class="choice"><input type="radio" name="childAge" value="10〜12歳">10〜12歳</label>
-<label class="choice"><input type="radio" name="childAge" value="13歳以上">13歳以上</label>
+<!-- STEP1 -->
+<section class="card step" data-step="1">
+<h2>基本情報</h2>
+<p class="note">保護者の方の連絡先と、お子さんの情報を入力してください。</p>
+<label class="field" for="parentName">保護者のお名前<span class="required">必須</span></label>
+<input id="parentName" type="text" autocomplete="name" placeholder="例：山田 花子">
+<label class="field" for="childName">お子さんのお名前<span class="required">必須</span></label>
+<input id="childName" type="text" placeholder="例：山田 太郎">
+<label class="field" for="childFurigana">お子さんのお名前（ふりがな）<span class="required">必須</span></label>
+<input id="childFurigana" type="text" placeholder="例：やまだ たろう">
+<label class="field">お子さんの生年月日<span class="required">必須</span></label>
+<p class="note">数字で入力してください。例：2016年5月8日</p>
+<div class="birthdate">
+<label>年<input id="birthYear" type="number" inputmode="numeric" min="2000" max="2100" placeholder="2016" aria-label="生まれた年"></label>
+<label>月<input id="birthMonth" type="number" inputmode="numeric" min="1" max="12" placeholder="5" aria-label="生まれた月"></label>
+<label>日<input id="birthDay" type="number" inputmode="numeric" min="1" max="31" placeholder="8" aria-label="生まれた日"></label>
 </div>
-</fieldset>
+<input id="childBirthdate" type="hidden" value="">
+<p class="note" id="ageDisplay" aria-live="polite"></p>
+<fieldset><legend>お子さんの性別<span class="required">必須</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="childGender" value="女の子">女の子</label>
+<label class="choice"><input type="radio" name="childGender" value="男の子">男の子</label>
+</div></fieldset>
+<label class="field" for="phone">保護者の電話番号<span class="required">必須</span></label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：090-0000-0000">
+<p class="note">先頭の0から入力してください。ハイフンはあってもなくても大丈夫です。</p>
+<label class="field" for="email">保護者のメールアドレス<span class="optional">任意</span></label>
+<input id="email" type="email" autocomplete="email" placeholder="例：example@example.com">
+<div class="nav"><button class="btn primary" type="button" data-next>次へ：気になること</button></div>
+</section>
 
-<fieldset>
-<legend>気になっていること<span class="required">必須・複数選択可</span></legend>
+<!-- STEP2 -->
+<section class="card step hidden" data-step="2">
+<h2>気になることはありますか？</h2>
+<fieldset><legend>当院を何で知りましたか？<span class="required">必須</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="visitSource" value="Instagram">Instagram</label>
+<label class="choice"><input type="radio" name="visitSource" value="ホームページ">ホームページ</label>
+<label class="choice"><input type="radio" name="visitSource" value="家族、知人の紹介">家族、知人の紹介</label>
+<label class="choice"><input type="radio" name="visitSource" value="他の歯科医院からの紹介">他の歯科医院からの紹介</label>
+<label class="choice"><input type="radio" name="visitSource" value="通りがかり">通りがかり</label>
+<label class="choice"><input type="radio" name="visitSource" value="その他">その他</label>
+</div></fieldset>
+<fieldset><legend>お子さんのお口で気になることはありますか？<span class="required">必須・複数選択可</span></legend>
+<p class="note">当てはまるものをお選びください。詳しい内容はご来院時にお伺いします。</p>
 <div class="choices" id="concernChoices">
-<label class="choice"><input type="checkbox" name="concerns" value="出っ歯">出っ歯</label>
-<label class="choice"><input type="checkbox" name="concerns" value="受け口">受け口</label>
-<label class="choice"><input type="checkbox" name="concerns" value="でこぼこ・重なり">でこぼこ・重なり</label>
-<label class="choice"><input type="checkbox" name="concerns" value="すきっ歯">すきっ歯</label>
-<label class="choice"><input type="checkbox" name="concerns" value="前歯が閉じない">前歯が閉じない</label>
-<label class="choice"><input type="checkbox" name="concerns" value="噛み合わせが深い">噛み合わせが深い</label>
-<label class="choice"><input type="checkbox" name="concerns" value="口元の出方">口元の出方</label>
-<label class="choice"><input type="checkbox" name="concerns" value="歯の真ん中のずれ">歯の真ん中のずれ</label>
-<label class="choice"><input type="checkbox" name="concerns" value="分からない">分からない</label>
+<label class="choice"><input type="checkbox" name="concerns" value="歯並び">歯並び</label>
+<label class="choice"><input type="checkbox" name="concerns" value="噛み合わせ">噛み合わせ</label>
+<label class="choice"><input type="checkbox" name="concerns" value="歯の生え変わり">歯の生え変わり</label>
+<label class="choice"><input type="checkbox" name="concerns" value="口呼吸・口の開き">口呼吸・口の開き</label>
+<label class="choice"><input type="checkbox" name="concerns" value="指しゃぶりなどの癖">指しゃぶりなどの癖</label>
+<label class="choice"><input type="checkbox" name="concerns" value="歯が磨きにくい">歯が磨きにくい</label>
+<label class="choice wide"><input type="checkbox" name="concerns" value="その他">その他</label>
 </div>
 </fieldset>
-
-<fieldset>
-<legend>気になる癖・生活習慣<span class="optional">任意・複数選択可</span></legend>
-<div class="choices" id="habitChoices">
-<label class="choice"><input type="checkbox" name="habits" value="口呼吸">口呼吸</label>
-<label class="choice"><input type="checkbox" name="habits" value="下唇を噛む癖">下唇を噛む癖</label>
-<label class="choice"><input type="checkbox" name="habits" value="歯ぎしり・食いしばり">歯ぎしり・食いしばり</label>
-<label class="choice"><input type="checkbox" name="habits" value="舌で歯を押す癖">舌で歯を押す癖</label>
-<label class="choice"><input type="checkbox" name="habits" value="指しゃぶり">指しゃぶり</label>
-<label class="choice"><input type="checkbox" name="habits" value="頬杖・片側噛み">頬杖・片側噛み</label>
-<label class="choice"><input type="checkbox" name="habits" value="飲み込み方">飲み込み方</label>
-<label class="choice"><input type="checkbox" name="habits" value="食事の仕方">食事の仕方</label>
-<label class="choice"><input type="checkbox" name="habits" value="特にない">特にない</label>
-<label class="choice"><input type="checkbox" name="habits" value="分からない">分からない</label>
+<details>
+<summary>＋ お子さんの気持ちについて伝える（任意）</summary>
+<p class="note">保護者の方から見た、お子さんのご様子をお聞かせください。</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="childFeeling" value="本人も歯並びを気にしている">本人も歯並びを気にしている</label>
+<label class="choice"><input type="radio" name="childFeeling" value="矯正に前向き">矯正に前向き</label>
+<label class="choice"><input type="radio" name="childFeeling" value="不安や抵抗がある">不安や抵抗がある</label>
+<label class="choice"><input type="radio" name="childFeeling" value="今は特に気にしていない">今は特に気にしていない</label>
+<label class="choice"><input type="radio" name="childFeeling" value="まだ話していない">まだ話していない</label>
 </div>
-</fieldset>
-
-<fieldset>
-<legend>来院のきっかけ<span class="optional">任意</span></legend>
-<div class="choices" id="sourceChoices">
-<label class="choice"><input type="radio" name="source" value="Instagram">Instagram</label>
-<label class="choice"><input type="radio" name="source" value="ホームページ">ホームページ</label>
-<label class="choice"><input type="radio" name="source" value="Google検索・マップ">Google検索・マップ</label>
-<label class="choice"><input type="radio" name="source" value="ご紹介">ご紹介</label>
-<label class="choice"><input type="radio" name="source" value="その他">その他</label>
-</div>
-</fieldset>
-
-<fieldset>
-<legend>相談で知りたいこと<span class="optional">任意・複数選択可</span></legend>
-<div class="choices" id="wantChoices">
-<label class="choice"><input type="checkbox" name="wants" value="うちの子に合うか">うちの子に合うか</label>
-<label class="choice"><input type="checkbox" name="wants" value="費用の目安">費用の目安</label>
-<label class="choice"><input type="checkbox" name="wants" value="期間・通院">期間・通院</label>
-<label class="choice"><input type="checkbox" name="wants" value="痛み・目立ち方">痛み・目立ち方</label>
-<label class="choice"><input type="checkbox" name="wants" value="トレーニング">トレーニング</label>
-<label class="choice"><input type="checkbox" name="wants" value="始める時期">始める時期</label>
-</div>
-</fieldset>
-
-<label for="freeText">その他、気になっていること<span class="optional">任意</span></label>
-<textarea id="freeText" rows="3" placeholder="例：写真で口元を隠すことが気になっています"></textarea>
+</details>
+<label class="field" for="freeText">先生に伝えておきたいこと（任意）</label>
+<p class="note">学校の歯科健診で指摘されたことや、矯正の必要性・始める時期・治療期間・費用など、気になることがあれば自由にご記入ください。</p>
+<textarea id="freeText" rows="3"></textarea>
+<p class="note">※現在、歯に痛みがある場合は、矯正相談の日を待たず、早めにお近くの歯科医院へご相談ください。</p>
+<p class="note">詳しいことは、ご来院の際に院長がお伺いします。</p>
+<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>次へ：健康状態</button></div>
 </section>
 
-<section class="card">
-<h2>2. お名前と連絡先</h2>
-<label for="parentName">保護者のお名前<span class="required">必須</span></label>
-<input id="parentName" autocomplete="name" placeholder="例：山田 花子">
-<label for="childName">お子さんのお名前<span class="optional">任意</span></label>
-<input id="childName" placeholder="例：山田 太郎">
-<label for="phone">電話番号<span class="required">必須</span></label>
-<input id="phone" inputmode="tel" autocomplete="tel" placeholder="例：090-0000-0000">
-</section>
+<!-- STEP3 -->
+<section class="card step hidden" data-step="3">
+<h2>健康状態について</h2>
+<p class="note">安全に診療するための確認です。この入力で診断や治療の判断をすることはありません。</p>
 
-<section class="card">
-<h2>3. 空いている日時を選ぶ</h2>
-<div id="slots" class="slots"></div>
-<p class="note">診療時間（月〜土10:00〜18:00）を参考にしたテスト用の予約枠です。予約済みの時間は選べません。</p>
-<button id="bookBtn" class="primary" type="button">この内容で予約を確定する</button>
-<p id="error" class="note" role="alert"></p>
-</section>
-<section id="doneBox" class="card hidden"><div class="done"><h2>予約が確定しました</h2><p id="doneText"></p><p class="note">当日は、医院から案内されたものをお持ちください。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="changeBtn" class="cancel" type="button">変更・キャンセルの連絡文を作る</button><p class="note" id="cancelGuide">変更・キャンセルは、公式LINEのメッセージでご連絡ください。</p></div></div></section>
-</main>
-
-<main id="adminView" class="hidden">
-<section class="card">
-<h2>院長用・予約と問診の一覧</h2>
-<p class="note">予約日時と事前問診（年齢、気になっていること、癖・習慣、きっかけ、知りたいこと、自由記入）を来院前に確認できます。</p>
-<div id="adminAuth"><label for="adminToken">院長用・合言葉</label>
-<input id="adminToken" type="password" placeholder="合言葉を入力してください">
-<button id="adminLoadBtn" class="primary" type="button">予約一覧を表示する</button>
-<p id="adminError" class="note" role="alert"></p></div>
-<div id="adminList"></div>
-</section>
-</main>
+<fieldset><legend>お子さんがこれまでにかかった病気や、現在治療中の病気はありますか？<span class="required">必須</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="medicalHistoryStatus" value="なし">なし</label>
+<label class="choice"><input type="radio" name="medicalHistoryStatus" value="あり">あり</label>
+<label class="choice"><input type="radio" name="medicalHistoryStatus" value="わからない">わからない</label>
+</div></fieldset>
+<div id="medicalDetail" class="hidden">
+<label class="field" for="medicalHistory">病気の内容<span class="required">必須</span></label>
+<textarea id="medicalHistory" rows="2" placeholder="病名や、通院・服薬のことを書いてください"></textarea>
 </div>
+
+<fieldset><legend>お子さんにアレルギーはありますか？<span class="required">必須</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="allergiesStatus" value="なし">なし</label>
+<label class="choice"><input type="radio" name="allergiesStatus" value="あり">あり</label>
+<label class="choice"><input type="radio" name="allergiesStatus" value="わからない">わからない</label>
+</div></fieldset>
+<div id="allergyDetail" class="hidden">
+<label class="field" for="allergies">アレルギーの内容<span class="required">必須</span></label>
+<textarea id="allergies" rows="2" placeholder="薬・食べ物・金属など、何に対するアレルギーか書いてください"></textarea>
+</div>
+
+<fieldset><legend>妊娠・授乳について<span class="required">必須</span></legend>
+<p class="note">受診されるご本人についての質問です。</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="pregnancyNursing" value="妊娠中">妊娠中</label>
+<label class="choice"><input type="radio" name="pregnancyNursing" value="授乳中">授乳中</label>
+<label class="choice"><input type="radio" name="pregnancyNursing" value="該当なし">該当なし</label>
+</div></fieldset>
+<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>次へ：ご希望の日時</button></div>
+</section>
+
+<!-- STEP4 -->
+<section class="card step hidden" data-step="4">
+<h2>ご希望の日時</h2>
+<p class="note">取り消し線の時間は満席です。診療時間（月〜土10:00〜18:00）を参考にしたテスト用の予約枠です。</p>
+<div id="slots"></div>
+<div class="selectedInfo hidden" id="selectedInfo"></div>
+<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>予約内容を確認する</button></div>
+</section>
+
+<!-- STEP5 -->
+<section class="card step hidden" data-step="5">
+<h2>入力内容の確認</h2>
+<p class="note">内容を確認して、予約を確定してください。直したい場合は「戻る」で修正できます。</p>
+<div id="summary"></div>
+<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" id="bookBtn">この内容で予約を確定する</button></div>
+</section>
+
+<!-- 完了 -->
+<section class="card hidden" id="doneBox">
+<div class="doneMark">✓</div>
+<h2 style="text-align:center;font-size:24px">予約が確定しました</h2>
+<p class="doneWhen" id="doneWhen"></p>
+<p id="doneText" style="text-align:center;margin:0"></p>
+<p class="doneNo" id="doneNo"></p>
+<a class="lineBtn" href="https://lin.ee/xhmSOyL">公式LINEに戻る</a>
+<details>
+<summary>変更・キャンセルのご連絡について</summary>
+<p class="note">変更・キャンセルのご連絡は、公式LINEのメッセージからお願いします。</p>
+<div class="nav"><button class="btn ghost" type="button" id="changeBtn" style="flex:1">変更・キャンセルの連絡文を作る</button></div>
+<p class="note" id="cancelGuide"></p>
+</details>
+</section>
+</div>
+
 <script>
-/* GAS WebアプリのURLをここへ貼ると、別端末でも共有される本接続になります。
-   空欄のままなら、このブラウザ内だけ保存するデモ表示です。 */
 const GAS_API_URL='https://script.google.com/macros/s/AKfycbx6qzuTnNS7srm9NLP0COvgWr8qG5WppubGZOMI0pn3NMxXLkeZN6VDS-H-O1cNBEag7g/exec';
-const DEMO= !GAS_API_URL;
+const DEMO=!GAS_API_URL;
 const SLOT_DEFS=[
 {id:'s1',label:'1月7日（木）10:00'},{id:'s2',label:'1月7日（木）11:30'},{id:'s3',label:'1月7日（木）15:00'},
 {id:'s4',label:'1月8日（金）10:00'},{id:'s5',label:'1月8日（金）16:00'},{id:'s6',label:'1月9日（土）11:00'},
-{id:'s7',label:'1月12日（火）10:00'},{id:'s8',label:'1月12日（火）13:30'},{id:'s9',label:'1月12日（火）16:30'}
-];
-const KEY='dentalReservationDemoV1';
+{id:'s7',label:'1月12日（火）10:00'},{id:'s8',label:'1月12日（火）13:30'},{id:'s9',label:'1月12日（火）16:30'}];
 const intakeId=new URLSearchParams(location.search).get('intake')||'';
-let selectedSlot='';let lastBooking=null;let apiSlots=null;let apiReservations=[];let bookingKey='';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(rows){localStorage.setItem(KEY,JSON.stringify(rows))}
-function checkedValues(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value)}
-function radioValue(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||''}
-function displayList(value){return Array.isArray(value)?value.join('、'):(value||'')}
+let step=1,returnToConfirm=false,selectedSlot='',lastBooking=null,apiSlots=null,bookingKey='',submitting=false;
+const demoBooked=new Set(); /* デモでも個人情報は永続保存しない（メモリのみ） */
+const $=id=>document.getElementById(id);
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function api(payload){
- const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
- return res.json();
+function checkedValues(n){return [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value)}
+function radioValue(n){return document.querySelector(`input[name="${n}"]:checked`)?.value||''}
+function calcAge(b){
+ const mm=String(b||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!mm)return null;
+ const d=new Date(Number(mm[1]),Number(mm[2])-1,Number(mm[3])),t=new Date();
+ if(d.getFullYear()!==Number(mm[1])||d.getMonth()!==Number(mm[2])-1||d.getDate()!==Number(mm[3])||d>t)return null;
+ let y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth();
+ if(t.getDate()<d.getDate())m--;if(m<0){y--;m+=12}
+ return{years:y,months:m,label:y+'歳'+(m?m+'か月':'')};
 }
+async function api(payload){
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal});
+  if(!res.ok)throw new Error('通信エラー（'+res.status+'）');
+  return await res.json();
+ }catch(e){
+  if(e.name==='AbortError')throw new Error('通信がタイムアウトしました。');
+  throw new Error('通信できませんでした。');
+ }finally{clearTimeout(timer)}
+}
+async function checkBookingStatus(){
+ if(!bookingKey)return null;
+ try{const r=await api({action:'bookingStatus',idempotencyKey:bookingKey});return r.ok?r:null}catch(e){return null}
+}
+function showError(msg){
+ const box=$('errorBox');
+ if(!msg){box.className='error';box.textContent='';return}
+ box.className='error show';box.textContent=msg;
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function goStep(n){
+ step=n;showError('');
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==n));
+ $('doneBox').classList.add('hidden');
+ $('progressBox').classList.remove('hidden');
+ $('stepMeta').textContent='STEP '+n+' / 5';document.body.classList.toggle('compact',n>=2);
+ [...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i<n));
+ if(n===5)renderSummary();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function validateStep(n){
+ const missing=[];
+ if(n===1){
+  if(!$('parentName').value.trim())missing.push('保護者のお名前');
+  if(!$('childName').value.trim())missing.push('お子さんのお名前');
+  if(!$('childFurigana').value.trim())missing.push('ふりがな');
+  syncBirthdate();if(!calcAge($('childBirthdate').value))missing.push('生年月日（正しい日付を年・月・日で入力）');
+  if(!radioValue('childGender'))missing.push('性別');
+  const phone=$('phone').value.trim();
+  if(!phone)missing.push('保護者の電話番号');
+  else if(!/^0[\d-]{9,}$/.test(phone))missing.push('電話番号（先頭の0から入力）');
+  const email=$('email').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))missing.push('メールアドレスの形式');
+ }
+ if(n===2){
+  if(!radioValue('visitSource'))missing.push('当院を何で知りましたか');
+  if(!checkedValues('concerns').length)missing.push('お子さんのお口で気になること');
+ }
+ if(n===3){
+  const mh=radioValue('medicalHistoryStatus'),al=radioValue('allergiesStatus');
+  if(!mh)missing.push('病気の有無');
+  else if(mh==='あり'&&!$('medicalHistory').value.trim())missing.push('病気の内容');
+  if(!al)missing.push('アレルギーの有無');
+  else if(al==='あり'&&!$('allergies').value.trim())missing.push('アレルギーの内容');
+  if(!['妊娠中','授乳中','該当なし'].includes(radioValue('pregnancyNursing')))missing.push('妊娠・授乳について');
+ }
+ if(n===4&&!selectedSlot)missing.push('ご希望の日時');
+ return missing;
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+ const missing=validateStep(step);
+ if(missing.length){showError('未入力の項目があります：'+missing.join('、'));return}
+ if(returnToConfirm){returnToConfirm=false;goStep(5);}else goStep(step+1);
+}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>goStep(step-1)));
+
+/* 医療情報: ありの時だけ詳細表示。切り替えたら古い詳細は消す */
+function bindMedical(name,detailId,fieldId){
+ document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.addEventListener('change',()=>{
+  const isYes=radioValue(name)==='あり';
+  $(detailId).classList.toggle('hidden',!isYes);
+  if(!isYes)$(fieldId).value='';
+ }));
+}
+bindMedical('medicalHistoryStatus','medicalDetail','medicalHistory');
+bindMedical('allergiesStatus','allergyDetail','allergies');
+
+function syncChoices(){
+ document.querySelectorAll('.choice input').forEach(i=>i.closest('.choice').classList.toggle('selected',i.checked));
+}
+document.querySelectorAll('.choice input').forEach(i=>i.addEventListener('change',syncChoices));
+
 function currentSlots(){
  if(!DEMO&&apiSlots)return apiSlots.map(s=>({id:s.id,label:s.label,booked:s.status!=='open'}));
- const booked=new Set(load().map(r=>r.slotId));
- return SLOT_DEFS.map(s=>({...s,booked:booked.has(s.id)}));
+ return SLOT_DEFS.map(s=>({...s,booked:demoBooked.has(s.id)}));
 }
 async function refreshSlots(){
- if(!DEMO){try{const r=await api({action:'slots'});if(r.ok)apiSlots=r.slots;}catch(e){}}
+ if(!DEMO){
+  try{const r=await api({action:'slots'});if(r.ok)apiSlots=r.slots;else showError('予約枠を取得できませんでした。時間をおいて再度お試しください。')}
+  catch(e){showError('通信できませんでした。電波の良い場所で再度お試しください。')}
+ }
  renderSlots();
 }
 function renderSlots(){
- document.getElementById('slots').innerHTML=currentSlots().map(s=>
-  `<button type="button" class="slot ${selectedSlot===s.id?'selected':''}" data-slot="${s.id}" aria-pressed="${selectedSlot===s.id}" ${s.booked?'disabled':''}>${esc(s.label)}${s.booked?'<br>予約済み':'<br>○ 空き'}</button>`).join('');
- document.querySelectorAll('[data-slot]').forEach(btn=>btn.addEventListener('click',()=>{selectedSlot=btn.dataset.slot;renderSlots();}));
-}
-function adminRows(){return DEMO?load():apiReservations;}
-function renderAdmin(){
- const rows=adminRows();const box=document.getElementById('adminList');
- if(!rows.length){box.innerHTML='<p class="empty">まだ予約はありません。</p>';return;}
- const slots=currentSlots();
- box.innerHTML=`<table><thead><tr><th>予約日時</th><th>保護者</th><th>年齢・悩み</th><th>知りたいこと</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.slotLabel)}<br><span class="note">${esc(r.id)}</span></td><td>${esc(r.parentName)}<br>${esc(r.phone)}${r.childName?'<br>お子さん：'+esc(r.childName):''}</td><td>年齢：${esc(r.childAge||r.age)||'—'}<br>気になっていること：${esc(displayList(r.concerns||r.concern))||'—'}<br><span class="note">癖・習慣：${esc(displayList(r.habits||r.habit))||'—'}</span></td><td>知りたいこと：${esc(displayList(r.wants||r.memo))||'—'}<br><span class="note">きっかけ：${esc(r.source)||'—'}${r.freeText?'<br>自由記入：'+esc(r.freeText):''}</span>
-<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:bold;color:var(--dark)">カルテメモを開く</summary>
-<div style="margin-top:10px">
-${['考えられる治療法','おおよその期間','おおよその費用','精密検査の内容と費用','痛み・違和感','後戻りと保定'].map(x=>`<label style="font-weight:normal;margin:6px 0"><input type="checkbox" data-explained="${r.id}" value="${x}" ${(r.explained||[]).includes(x)?'checked':''} style="width:auto"> ${x}</label>`).join('')}
-<label>カウンセリングメモ・質問</label><textarea data-chartmemo="${r.id}" rows="3" placeholder="説明したこと、患者さんからの質問・反応">${esc(r.chartMemo)}</textarea>
-<label>次の予定</label><select data-nextplan="${r.id}"><option value="">選んでください</option>${['精密検査を予約','検討中','見送り'].map(x=>`<option ${r.nextPlan===x?'selected':''}>${x}</option>`).join('')}</select>
-<button class="cancel" data-savechart="${r.id}" style="margin-top:10px">カルテメモを保存</button>
-</div></details></td><td><select data-newslot="${r.id}" style="min-width:170px;margin-bottom:6px">${slots.filter(x=>x.id===r.slotId||!x.booked).map(x=>`<option value="${x.id}" ${x.id===r.slotId?'selected':''}>${esc(x.label)}</option>`).join('')}</select><br><button class="cancel" data-change="${r.id}">日時変更</button> <button class="cancel" data-cancel="${r.id}">取消</button></td></tr>`).join('')}</tbody></table>`;
- document.querySelectorAll('[data-cancel]').forEach(btn=>btn.addEventListener('click',async()=>{
-   if(!confirm('この予約を取り消しますか？'))return;
-   if(DEMO){save(load().filter(r=>r.id!==btn.dataset.cancel));}
-   else{const r=await api({action:'adminCancel',adminToken:adminToken(),reservationId:btn.dataset.cancel});if(!r.ok){alert(r.error);return;}await loadAdmin();}
-   await refreshSlots();renderAdmin();
+ const groups={};
+ currentSlots().forEach(s=>{
+  const m=s.label.match(/^(.*?）)\s*(.*)$/);
+  const date=m?m[1]:s.label,time=m?m[2]:s.label;
+  (groups[date]=groups[date]||[]).push({...s,time});
+ });
+ $('slots').innerHTML=Object.entries(groups).map(([date,list])=>
+  `<div class="slotgroup"><h3>${esc(date)}</h3><div class="slots">${list.map(s=>
+   `<button type="button" class="slot ${selectedSlot===s.id?'selected':''}" data-slot="${s.id}" aria-pressed="${selectedSlot===s.id}" ${s.booked?'disabled':''}>${esc(s.time)}</button>`).join('')}</div></div>`).join('');
+ document.querySelectorAll('[data-slot]').forEach(btn=>btn.addEventListener('click',()=>{
+  selectedSlot=btn.dataset.slot;renderSlots();showError('');
  }));
- document.querySelectorAll('[data-savechart]').forEach(btn=>btn.addEventListener('click',async()=>{
-   const id=btn.dataset.savechart;
-   const data={explained:[...document.querySelectorAll(`[data-explained="${id}"]:checked`)].map(x=>x.value),
-     chartMemo:document.querySelector(`[data-chartmemo="${id}"]`).value,
-     nextPlan:document.querySelector(`[data-nextplan="${id}"]`).value};
-   if(DEMO){const rows2=load();const row=rows2.find(r=>r.id===id);if(row){Object.assign(row,data);save(rows2);}}
-   else{const r=await api({action:'adminSaveChart',adminToken:adminToken(),reservationId:id,...data});if(!r.ok){alert(r.error);return;}}
-   alert('カルテメモを保存しました');
- }));
- document.querySelectorAll('[data-change]').forEach(btn=>btn.addEventListener('click',async()=>{
-   const id=btn.dataset.change;const newSlotId=document.querySelector(`[data-newslot="${id}"]`).value;
-   if(DEMO){const slot=SLOT_DEFS.find(x=>x.id===newSlotId);const rows2=load();const row=rows2.find(r=>r.id===id);
-     if(row&&slot){row.slotId=slot.id;row.slotLabel=slot.label;save(rows2);}alert('予約日時を変更しました');}
-   else{const r=await api({action:'adminChange',adminToken:adminToken(),reservationId:id,newSlotId});
-     if(!r.ok){alert(r.error);return;}alert('予約日時を変更しました：'+r.slotLabel);await loadAdmin();}
-   await refreshSlots();renderAdmin();
- }));
+ const sel=currentSlots().find(s=>s.id===selectedSlot);
+ $('selectedInfo').className='selectedInfo'+(sel?'':' hidden');
+ $('selectedInfo').textContent=sel?'選択中　'+sel.label:'';
 }
-function adminToken(){return document.getElementById('adminToken').value;}
-async function loadAdmin(){
- if(DEMO){renderAdmin();return;}
- const err=document.getElementById('adminError');
- try{const r=await api({action:'adminList',adminToken:adminToken()});
-   if(!r.ok){err.textContent=r.error||'一覧を取得できませんでした。';return;}
-   err.textContent='';apiReservations=r.reservations;apiSlots=r.slots;renderSlots();renderAdmin();
- }catch(e){err.textContent='通信できませんでした。時間をおいて再度お試しください。';}
+function collect(){
+ const mh=radioValue('medicalHistoryStatus'),al=radioValue('allergiesStatus');
+ syncBirthdate();const concerns=checkedValues('concerns'),habits=[],wants=[];const schoolCheckDetail='';
+ return{slotId:selectedSlot,intakeId,
+  parentName:$('parentName').value.trim(),childName:$('childName').value.trim(),
+  childFurigana:$('childFurigana').value.trim(),childBirthdate:$('childBirthdate').value,
+  childAge:(calcAge($('childBirthdate').value)||{}).label||'',
+  childGender:radioValue('childGender'),phone:$('phone').value.trim(),email:$('email').value.trim(),
+  visitSource:radioValue('visitSource'),concerns,concern:concerns.join('、'),schoolCheckDetail,
+  habits,habit:habits.join('、'),source:'',childFeeling:radioValue('childFeeling'),
+  wants,memo:wants.join('、'),freeText:$('freeText').value.trim(),
+  medicalHistoryStatus:mh,medicalHistory:mh==='あり'?$('medicalHistory').value.trim():(mh||''),
+  allergiesStatus:al,allergies:al==='あり'?$('allergies').value.trim():(al||''),
+  pregnancyNursing:radioValue('pregnancyNursing'),idempotencyKey:bookingKey};
 }
-document.getElementById('adminLoadBtn').addEventListener('click',loadAdmin);
-document.getElementById('bookBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('bookBtn');const error=document.getElementById('error');
+function renderSummary(){
+ const d=collect();const sel=currentSlots().find(s=>s.id===selectedSlot);
+ const rows=[
+  ['ご希望の日時',sel?sel.label:'—'],['保護者のお名前',d.parentName],
+  ['お子さんのお名前',d.childName+'（'+d.childFurigana+'）'],
+  ['生年月日・年齢',d.childBirthdate+'（'+d.childAge+'）'],['性別',d.childGender],
+  ['保護者の電話番号',d.phone],['保護者のメール',d.email||'—'],
+  ['当院を何で知りましたか',d.visitSource],
+  ['気になること',d.concern||'—'],
+  ['お子さんご本人の気持ち',d.childFeeling||'—'],
+  ['先生に伝えておきたいこと',d.freeText||'—'],
+  ['病気について',d.medicalHistory||'—'],['アレルギーについて',d.allergies||'—'],
+  ['妊娠・授乳について',d.pregnancyNursing]];
+ const groups=[['基本情報',1,rows.slice(1,7)],['気になること',2,rows.slice(7,11)],['健康状態',3,rows.slice(11,14)],['ご希望の日時',4,rows.slice(0,1)]];
+ $('summary').innerHTML=groups.map(g=>`<h3 style="color:var(--sage);margin:20px 0 0">${g[0]} <button type="button" class="editBtn" data-edit="${g[1]}" style="float:right;border:1px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer">修正する</button></h3><table>`+g[2].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')+'</table>').join('');
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{returnToConfirm=true;goStep(Number(b.dataset.edit));}));
+}
+$('bookBtn').addEventListener('click',async()=>{
+ if(submitting)return;
+ for(let n=1;n<=4;n++){const m=validateStep(n);if(m.length){goStep(n);showError('未入力の項目があります：'+m.join('、'));return}}
  if(!bookingKey)bookingKey=(crypto.randomUUID?crypto.randomUUID():'key-'+Date.now()+'-'+Math.random());
- const concerns=checkedValues('concerns');const habits=checkedValues('habits');const wants=checkedValues('wants');
- const data={slotId:selectedSlot,intakeId,
-  parentName:document.getElementById('parentName').value.trim(),
-  childName:document.getElementById('childName').value.trim(),
-  childAge:radioValue('childAge'),
-  concerns,concern:concerns.join('、'),
-  habits,habit:habits.join('、'),
-  source:radioValue('source'),
-  wants,memo:wants.join('、'),
-  freeText:document.getElementById('freeText').value.trim(),
-  phone:document.getElementById('phone').value.trim(),
-  idempotencyKey:bookingKey};
- if(!data.childAge||!data.concerns.length||!data.parentName||!data.phone||!data.slotId){
-   error.textContent='年齢、気になっていること、保護者のお名前、電話番号、空いている日時を選んでください。';
-   document.getElementById('patientView').scrollIntoView({behavior:'smooth'});return;}
- btn.disabled=true;btn.textContent='予約を確定しています…';
+ submitting=true;const btn=$('bookBtn');btn.disabled=true;btn.textContent='予約を確定しています…';
+ const data=collect();
  try{
   let slotLabel='';
   if(DEMO){
-   const rows=load();
-   if(rows.some(r=>r.slotId===data.slotId))throw new Error('その時間は予約済みになりました。別の日時を選んでください。');
-   const slot=SLOT_DEFS.find(s=>s.id===data.slotId);slotLabel=slot.label;
+   if(demoBooked.has(data.slotId))throw new Error('その時間は予約済みになりました。別の日時を選んでください。');
+   demoBooked.add(data.slotId);
+   slotLabel=SLOT_DEFS.find(s=>s.id===data.slotId).label;
    lastBooking={id:'demo-'+Date.now(),slotLabel,parentName:data.parentName};
-   rows.push({...data,id:lastBooking.id,slotLabel,explained:[],chartMemo:'',nextPlan:''});save(rows);
   }else{
    const r=await api({action:'book',...data});
    if(!r.ok)throw new Error(r.error||'予約できませんでした。');
    slotLabel=r.slotLabel;lastBooking={id:r.reservationId,slotLabel,parentName:data.parentName};
   }
-  error.textContent='';
-  document.getElementById('doneText').textContent=`${slotLabel}に、${data.parentName}様の相談予約を受け付けました。予約番号：${lastBooking.id}`;
-  document.getElementById('doneBox').classList.remove('hidden');
+  showError('');
+  document.querySelectorAll('.step').forEach(s=>s.classList.add('hidden'));
+  $('progressBox').classList.add('hidden');
+  document.body.classList.add('compact');$('doneWhen').textContent=slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+lastBooking.id;
+  $('doneBox').classList.remove('hidden');
   selectedSlot='';bookingKey='';await refreshSlots();
-  document.getElementById('doneBox').scrollIntoView({behavior:'smooth'});
- }catch(e){error.textContent=e.message;await refreshSlots();}
- btn.disabled=false;btn.textContent='この内容で予約を確定する';
+  window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){
+  if(/予約済み|選べません/.test(e.message)){
+   await refreshSlots();selectedSlot='';renderSlots();goStep(4);
+   showError(e.message+' 入力内容はそのまま残っています。');
+  }else if(/未入力/.test(e.message)){
+   showError(e.message);
+  }else{
+   /* 通信不明: 同じ冪等キーで登録状況を確認し、二重予約を防ぐ */
+   const st=await checkBookingStatus();
+   if(st&&st.found){
+    lastBooking={id:st.reservationId,slotLabel:st.slotLabel,parentName:data.parentName};
+    document.querySelectorAll('.step').forEach(x=>x.classList.add('hidden'));
+    $('progressBox').classList.add('hidden');
+    document.body.classList.add('compact');$('doneWhen').textContent=st.slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+st.reservationId;
+    $('doneBox').classList.remove('hidden');selectedSlot='';bookingKey='';refreshSlots();
+    window.scrollTo({top:0,behavior:'smooth'});
+   }else{
+    showError('通信の途中で結果を確認できませんでした。入力内容は残っています。もう一度「予約を確定する」を押してください（同じ内容で二重に予約されることはありません）。何度も失敗する場合は、公式LINEのメッセージでご連絡ください。');
+   }
+  }
+ }
+ submitting=false;btn.disabled=false;btn.textContent='この内容で予約を確定する';
 });
-document.getElementById('changeBtn').addEventListener('click',()=>{
+$('changeBtn').addEventListener('click',()=>{
  const text=lastBooking?`予約の変更・キャンセルをお願いします。\n予約番号：${lastBooking.id}\nお名前：${lastBooking.parentName}\n現在の予約日時：${lastBooking.slotLabel}\n変更希望日時：`:'予約の変更・キャンセルをお願いします。';
- document.getElementById('cancelGuide').textContent='公式LINEへ送る文：'+text;
+ $('cancelGuide').textContent='公式LINEへ送る文：'+text;
  if(navigator.clipboard)navigator.clipboard.writeText(text);
 });
-function show(admin){
- document.getElementById('patientView').classList.toggle('hidden',admin);
- document.getElementById('adminView').classList.toggle('hidden',!admin);
- document.getElementById('tabPatient').classList.toggle('active',!admin);
- document.getElementById('tabAdmin').classList.toggle('active',admin);
- if(admin&&DEMO)renderAdmin();
-}
-document.getElementById('tabPatient').addEventListener('click',()=>show(false));
-document.getElementById('tabAdmin').addEventListener('click',()=>show(true));
-document.getElementById('modeBanner').textContent=DEMO
- ?'🟡 デモ表示：このブラウザ内だけで保存されます（GAS API未接続）'
- :'🟢 予約システムに接続しています';
-if(DEMO)document.getElementById('adminAuth').classList.add('hidden');
-function syncChoiceStyles(){
- document.querySelectorAll('.choice input').forEach(input=>{
-  input.closest('.choice').classList.toggle('selected',input.checked);
- });
-}
-document.querySelectorAll('.choice input').forEach(input=>input.addEventListener('change',syncChoiceStyles));
-function setRadio(name,value){
- document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{input.checked=input.value===value;});
-}
+function setRadio(name,value){document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.checked=i.value===value)}
 function setChecks(name,value){
  const values=Array.isArray(value)?value:String(value||'').split('、').map(x=>x.trim()).filter(Boolean);
- document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{input.checked=values.includes(input.value);});
+ document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.checked=values.includes(i.value));
 }
 async function prefillIntake(){
  if(DEMO||!intakeId)return;
- try{const r=await fetch(GAS_API_URL+'?action=intake&intake_id='+encodeURIComponent(intakeId)).then(x=>x.json());
+ try{
+  const r=await fetch(GAS_API_URL+'?action=intake&intake_id='+encodeURIComponent(intakeId)).then(x=>x.json());
   if(!r.ok)return;const i=r.intake;
-  setRadio('childAge',i.age);setChecks('concerns',i.concerns);setChecks('habits',i.habits);
-  setRadio('source',i.source);setChecks('wants',i.wants);
-  document.getElementById('freeText').value=i.freeText||'';
-  syncChoiceStyles();
+  setChecks('concerns',i.concerns);
+  setRadio('visitSource',i.visitSource);setRadio('childFeeling',i.childFeeling);
+  $('freeText').value=i.freeText||'';$('childFurigana').value=i.childFurigana||'';
+  setBirthdate(i.childBirthdate||'');setRadio('childGender',i.childGender);
+  $('email').value=i.email||'';
+  const mh=['なし','わからない'].includes(i.medicalHistory)?i.medicalHistory:(i.medicalHistory?'あり':'');
+  const al=['なし','わからない'].includes(i.allergies)?i.allergies:(i.allergies?'あり':'');
+  setRadio('medicalHistoryStatus',mh);setRadio('allergiesStatus',al);
+  $('medicalDetail').classList.toggle('hidden',mh!=='あり');
+  $('allergyDetail').classList.toggle('hidden',al!=='あり');
+  $('medicalHistory').value=mh==='あり'?i.medicalHistory:'';
+  $('allergies').value=al==='あり'?i.allergies:'';
+  setRadio('pregnancyNursing',i.pregnancyNursing);
+  syncChoices();updateAge();
  }catch(e){}
 }
-refreshSlots();prefillIntake();
+function syncBirthdate(){
+ const y=$('birthYear').value.trim(),m=$('birthMonth').value.trim(),d=$('birthDay').value.trim();
+ $('childBirthdate').value=(y&&m&&d)?y.padStart(4,'0')+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0'):'';
+ return $('childBirthdate').value;
+}
+function setBirthdate(v){
+ const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ $('birthYear').value=m?Number(m[1]):'';$('birthMonth').value=m?Number(m[2]):'';$('birthDay').value=m?Number(m[3]):'';
+ syncBirthdate();
+}
+function updateAge(){
+ syncBirthdate();
+ const a=calcAge($('childBirthdate').value);
+ const entered=$('birthYear').value||$('birthMonth').value||$('birthDay').value;
+ $('ageDisplay').textContent=a?'現在の年齢：'+a.label+'（生年月日から自動計算）':(entered?'生年月日を確認してください。未来の日付や、存在しない日付は入力できません。':'');
+}
+['birthYear','birthMonth','birthDay'].forEach(id=>$(id).addEventListener('input',updateAge));
+goStep(1);refreshSlots();prefillIntake();
 </script>
 </body>
 </html>
+
+チャット — 茶々丸

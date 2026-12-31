@@ -4,107 +4,476 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>院長用・予約と問診の一覧｜éclat DENTAL CLINIC</title>
+<title>院長用・予約管理｜éclat DENTAL CLINIC</title>
 <style>
-:root{--ivory:#f8f5ee;--sage:#456b59;--pale:#e8efe8;--brown:#7a5c42;--text:#343b37;--sub:#6f7772;--border:#e3d9c8}
+:root{--ivory:#f8f5ee;--sage:#456b59;--sage2:#5d826e;--pale:#e8efe8;--gold:#b99a5f;--brown:#7a5c42;--text:#343b37;--sub:#6f7772;--border:#e3d9c8;--red:#b03a3a;--redbg:#fdeeee;--orangebg:#fdf0e2;--yellowbg:#fdf6d8}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:var(--ivory);line-height:1.7;font-size:16px}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:var(--ivory);line-height:1.65;font-size:16px}
 .testbar{background:var(--sage);color:#fff;text-align:center;font-size:13px;padding:8px 12px}
-.wrap{max-width:900px;margin:0 auto;padding:22px 16px 48px}
-header{text-align:center}header img{width:130px;border-radius:12px}
-h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;color:var(--sage);font-size:23px}
-.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px 18px;margin-top:16px}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 48px}
+header{text-align:center}header img{width:120px;border-radius:12px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;color:var(--sage);font-size:22px;margin:8px 0 4px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px 16px;margin-top:14px}
 .note{font-size:14px;color:var(--sub)}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,select,textarea{width:100%;min-height:48px;padding:11px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:#fff}
-.primary{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:999px;background:var(--sage);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
-th{color:var(--sage)}
-.hopeBox{background:var(--pale);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.feelBox{background:#fdf6e3;border:1px solid #ead9a8;border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.hopeBox b,.feelBox b{display:block}
-.small{border:1px solid #d99;background:#fff;color:#a33;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;margin:4px 4px 0 0}
-.empty{color:var(--sub);text-align:center;padding:24px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:11px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:#fff;font-family:inherit}
+.primary{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:999px;background:var(--sage);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
 .hidden{display:none}
-@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}td{border:0;padding:4px 0}}
+#error{color:var(--red);font-weight:bold}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.countBox{flex:1;min-width:140px;background:var(--pale);border-radius:14px;padding:10px 14px;text-align:center}
+.countBox b{font-size:24px;color:var(--sage)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.seg{display:flex;border:1px solid var(--sage);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--sage);padding:10px 20px;font-size:15px;font-weight:bold;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--sage);color:#fff}
+.tbtn{border:1px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:bold;cursor:pointer;min-height:44px}
+.period{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:20px;color:var(--sage);font-weight:600;margin:8px 0}
+.legend{font-size:13px;color:var(--sub);margin:6px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calHead{text-align:center;font-size:13px;font-weight:bold;color:var(--sub);padding:4px 0}
+.calCell{border:1px solid var(--border);border-radius:12px;background:#fff;min-height:74px;padding:6px 4px;text-align:center;cursor:pointer;font-family:inherit}
+.calCell .d{font-size:16px;font-weight:bold}
+.calCell .n{font-size:13px;color:var(--sub)}
+.calCell .sym{font-size:15px;font-weight:bold}
+.calCell.open .sym{color:var(--sage)}
+.calCell.few{background:#fdf6d8}.calCell.few .sym{color:#8a6d1a}
+.calCell.full{background:#f3ece2}.calCell.full .sym{color:var(--brown)}
+.calCell.closed{background:#f0f0ee;color:#999}
+.calCell.noslot{color:#aaa}
+.calCell.today{outline:3px solid var(--gold);outline-offset:-3px}
+.calCell.sel{border-color:var(--sage);box-shadow:inset 0 0 0 2px var(--sage)}
+.calCell.other{opacity:.35}
+.slotCard{border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.slotCard.openSlot{background:#fbfaf6;border-style:dashed;color:var(--sub)}
+.slotTop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.slotTime{font-size:20px;font-weight:bold;color:var(--sage)}
+.slotName{font-size:17px;font-weight:bold;color:var(--text)}
+.slotMeta{font-size:14px;color:var(--sub)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:bold}
+.badge.warn{background:var(--redbg);color:var(--red);border:1px solid #e5b4b4}
+.badge.openB{background:var(--pale);color:var(--sage)}
+.tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--pale);color:var(--sage);border-radius:999px;padding:3px 12px;font-size:14px}
+.detailBtn{margin-top:10px;border:1px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:9px 20px;font-weight:bold;cursor:pointer;min-height:44px;font-size:15px}
+.detail{margin-top:14px;border-top:1px dashed var(--border);padding-top:6px}
+.sec{margin-top:16px}
+.sec>h3{font-size:16px;color:var(--sage);border-bottom:2px solid var(--pale);padding-bottom:4px;margin:0 0 10px}
+.sec p{margin:6px 0}
+.bigName{font-size:22px;font-weight:bold}
+.medCard{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.medCard .medTitle{font-weight:bold}
+.medCard .medBody{white-space:pre-wrap;word-break:break-word;margin-top:4px}
+.med-red{background:var(--redbg);border-color:#e5b4b4}.med-red .medTitle{color:var(--red)}
+.med-orange{background:var(--orangebg);border-color:#e8c9a3}.med-orange .medTitle{color:#9a5a12}
+.med-yellow{background:var(--yellowbg);border-color:#e3d18a}.med-yellow .medTitle{color:#7a6210}
+.feelBox{background:#fdf6e3;border:1px solid #ead9a8;border-radius:12px;padding:10px 12px;margin:8px 0}
+.feelBox b{display:block}
+.freeText{white-space:pre-wrap;word-break:break-word;background:#fbfaf6;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+details.fold{margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:6px 14px 14px}
+details.fold>summary{cursor:pointer;font-weight:bold;color:var(--sage);min-height:44px;display:flex;align-items:center;font-size:16px}
+.checkItem{display:flex;gap:10px;align-items:center;font-weight:normal;margin:8px 0;min-height:40px}
+.checkItem input{width:22px;height:22px;min-height:auto;flex:none}
+.saveBtn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:999px;background:var(--sage);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.changeBtn{border:2px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:10px 22px;font-weight:bold;cursor:pointer;min-height:48px;margin:10px 8px 0 0;font-size:15px}
+.cancelBtn{border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:10px 22px;font-weight:bold;cursor:pointer;min-height:48px;margin:10px 8px 0 0;font-size:15px}
+.saveMsg{margin-top:10px;font-weight:bold}
+.saveMsg.ok{color:var(--sage)}.saveMsg.ng{color:var(--red)}
+.empty{color:var(--sub);text-align:center;padding:24px}
+.weekDay{margin-top:18px}
+.weekDay h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--sage);font-size:18px;margin:0 0 8px;border-bottom:2px solid var(--pale);padding-bottom:4px}
+@media(max-width:560px){.calCell{min-height:64px;padding:4px 2px}.calCell .n{font-size:11px}.seg button{padding:10px 16px}}
 </style>
 </head>
 <body>
 <div class="testbar">院長用ページ（テスト制作）｜合言葉を知っている方だけが閲覧できます</div>
 <div class="wrap">
 <header><img src="data:image/jpeg;base64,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" alt="éclat DENTAL CLINIC">
-<h1>院長用・予約と問診の一覧</h1></header>
+<h1>院長用・予約管理</h1></header>
 <section class="card">
-<p class="note">予約日時・年齢・気になっていること・子ども本人の気持ち（保護者回答）・健康状態を、来院前に確認できます。<br>※表示は保護者の回答の整理です。診断や治療の必要性の判断ではありません。</p>
+<p class="note">予約の確認・問診の確認・カウンセリング記録・日時変更／取消ができます。<br>※表示は保護者の回答の整理です。診断や治療の必要性の判断ではありません。</p>
 <div id="authBox">
 <label for="adminToken">院長用・合言葉</label>
 <input id="adminToken" type="password" autocomplete="off" placeholder="合言葉を入力してください">
-<button id="loadBtn" class="primary" type="button">予約一覧を表示する</button>
-<p id="error" class="note" role="alert"></p>
+<button id="loadBtn" class="primary" type="button">予約を表示する</button>
+<p id="error" role="alert"></p>
 </div>
-<div id="list"></div>
+<div id="main" class="hidden">
+<div class="counts">
+<div class="countBox">本日の予約<br><b id="todayCount">—</b> 件</div>
+<div class="countBox">今週の予約<br><b id="weekCount">—</b> 件</div>
+</div>
+<div class="toolbar">
+<div class="seg" role="tablist">
+<button type="button" data-view="day">日</button>
+<button type="button" data-view="week">週</button>
+<button type="button" data-view="month">月</button>
+</div>
+<button type="button" class="tbtn" id="prevBtn">← 前へ</button>
+<button type="button" class="tbtn" id="todayBtn">今日に戻る</button>
+<button type="button" class="tbtn" id="nextBtn">次へ →</button>
+<button type="button" class="tbtn" id="refreshBtn">⟳ データ更新</button>
+</div>
+<div class="period" id="periodLabel"></div>
+<div id="viewBox"></div>
+</div>
 </section>
 </div>
 <script>
 const GAS_API_URL='https://script.google.com/macros/s/AKfycbx6qzuTnNS7srm9NLP0COvgWr8qG5WppubGZOMI0pn3NMxXLkeZN6VDS-H-O1cNBEag7g/exec';
-let reservations=[],slots=[];
+const EXPLAIN_ITEMS=['矯正の必要性・開始時期','考えられる治療方法','治療期間・通院頻度','治療費用','精密検査の内容と費用','リスク・副作用','自宅でのトレーニング・装着時間','後戻りと保定'];
+const EXPLAIN_OLD={'考えられる治療法':'考えられる治療方法','おおよその期間':'治療期間・通院頻度','おおよその費用':'治療費用','痛み・違和感':'リスク・副作用','後戻りと保定':'後戻りと保定','精密検査の内容と費用':'精密検査の内容と費用'};
+let reservations=[],slots=[],loaded=false;
+let view='day';
+let cursor=jstToday();
+let openDetailId='';
+const dirty=new Set();
 const $=id=>document.getElementById(id);
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function list(v){return Array.isArray(v)?v.join('、'):(v||'')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function token(){return $('adminToken').value}
 async function api(payload){
  const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ if(!res.ok)throw new Error('http '+res.status);
  return res.json();
 }
-function token(){return $('adminToken').value}
-async function load(){
+/* ---- 日付（日本時間） ---- */
+function jstParts(d){
+ const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
+ const g=t=>+p.find(x=>x.type===t).value;
+ return {y:g('year'),m:g('month'),d:g('day')};
+}
+function jstToday(){const p=jstParts(new Date());return new Date(Date.UTC(p.y,p.m-1,p.d))}
+function keyOf(date){return date.getUTCFullYear()+'-'+String(date.getUTCMonth()+1).padStart(2,'0')+'-'+String(date.getUTCDate()).padStart(2,'0')}
+function addDays(date,n){const d=new Date(date);d.setUTCDate(d.getUTCDate()+n);return d}
+const WD=['日','月','火','水','木','金','土'];
+function fmtDate(date){return (date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日（'+WD[date.getUTCDay()]+'）'}
+function fmtDateFull(date){return date.getUTCFullYear()+'年'+fmtDate(date)}
+function slotDate(s){
+ if(!s||!s.startAt)return null;
+ const d=new Date(s.startAt);if(isNaN(d))return null;
+ const p=jstParts(d);return new Date(Date.UTC(p.y,p.m-1,p.d));
+}
+function slotTime(s){
+ if(s&&s.startAt){const d=new Date(s.startAt);if(!isNaN(d))
+  return new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);}
+ const m=String((s&&s.label)||'').match(/(\d{1,2}:\d{2})/);return m?m[1]:'';
+}
+function slotOf(r){return slots.find(x=>x.id===r.slotId)||null}
+function resOfSlot(s){return reservations.find(r=>r.slotId===s.id)||null}
+function slotsOn(date){const k=keyOf(date);return slots.filter(s=>{const d=slotDate(s);return d&&keyOf(d)===k})
+ .sort((a,b)=>slotTime(a)<slotTime(b)?-1:1)}
+function resOn(date){const k=keyOf(date);return reservations.filter(r=>{const d=slotDate(slotOf(r));return d&&keyOf(d)===k})}
+function mondayOf(date){const dow=(date.getUTCDay()+6)%7;return addDays(date,-dow)}
+/* ---- 生年月日・年齢・電話 ---- */
+function parseBirth(v){
+ if(!v)return null;
+ const s=String(v).trim();
+ let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+ if(m)return new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+ const d=new Date(s);
+ if(!isNaN(d)){const p=jstParts(d);return new Date(Date.UTC(p.y,p.m-1,p.d));}
+ return null;
+}
+function fmtBirth(v){const d=parseBirth(v);return d?d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日':String(v||'')}
+function ageAt(birthVal,baseDate){
+ const b=parseBirth(birthVal);if(!b||!baseDate)return '';
+ let months=(baseDate.getUTCFullYear()-b.getUTCFullYear())*12+(baseDate.getUTCMonth()-b.getUTCMonth());
+ if(baseDate.getUTCDate()<b.getUTCDate())months--;
+ if(months<0)return '';
+ return Math.floor(months/12)+'歳'+(months%12)+'か月';
+}
+function fmtPhone(v){
+ let s=String(v||'').replace(/[^\d]/g,'');
+ if(!s)return String(v||'');
+ if(s.length===11&&/^(090|080|070|050)/.test(s))return s.slice(0,3)+'-'+s.slice(3,7)+'-'+s.slice(7);
+ if(s.length===10)return s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6);
+ if(s.length===11)return s.slice(0,4)+'-'+s.slice(4,7)+'-'+s.slice(7);
+ return String(v||'');
+}
+/* ---- 医療情報の判定（表示のみ・判断はしない） ---- */
+function medInfo(kind,value){
+ const v=String(value||'').trim();
+ if(!v)return{level:'unknown',title:'未回答・要確認',body:'未回答です。来院時にご確認ください。',warn:true};
+ if(v==='なし'||v==='該当なし')return{level:'none',title:v,body:'',warn:false};
+ if(v==='わからない')return{level:'yellow',title:'不明・要確認',body:'「わからない」と回答されています。来院時にご確認ください。',warn:true};
+ if(kind==='allergy')return{level:'red',title:'アレルギーあり・要確認',body:v,warn:true};
+ if(kind==='pregnancy')return{level:'orange',title:v+'・要確認',body:'',warn:true};
+ return{level:'orange',title:'あり・要確認',body:v,warn:true};
+}
+function medList(r){
+ return [
+  {label:'既往歴・現在治療中の病気',info:medInfo('history',r.medicalHistory)},
+  {label:'アレルギー',info:medInfo('allergy',r.allergies)},
+  {label:'妊娠・授乳',info:medInfo('pregnancy',r.pregnancyNursing)}
+ ];
+}
+function needsCheck(r){return medList(r).some(x=>x.info.warn)}
+function concernsList(r){
+ const v=r.concerns||r.concern||'';
+ const arr=Array.isArray(v)?v:String(v).split('、');
+ return arr.map(x=>String(x).trim()).filter(Boolean);
+}
+function explainedSet(r){
+ const set=new Set();
+ (r.explained||[]).forEach(x=>{const t=String(x).trim();if(EXPLAIN_ITEMS.includes(t))set.add(t);else if(EXPLAIN_OLD[t])set.add(EXPLAIN_OLD[t]);});
+ return set;
+}
+/* ---- 読み込み ---- */
+async function load(isRefresh){
  $('error').textContent='';
+ if(isRefresh&&dirty.size&&!confirm('保存していないカウンセリング記録があります。更新すると入力内容が消えます。よろしいですか？'))return;
  try{
   const r=await api({action:'adminList',adminToken:token()});
-  if(!r.ok){$('error').textContent=r.error||'一覧を取得できませんでした。';$('list').innerHTML='';return}
-  reservations=r.reservations;slots=r.slots;render();
- }catch(e){$('error').textContent='通信できませんでした。時間をおいて再度お試しください。'}
+  if(!r||!r.ok){$('error').textContent=(r&&r.error)||'予約データを取得できませんでした。表示は更新していません。';return}
+  reservations=Array.isArray(r.reservations)?r.reservations:[];
+  slots=Array.isArray(r.slots)?r.slots:[];
+  loaded=true;dirty.clear();
+  $('main').classList.remove('hidden');
+  render();
+ }catch(e){
+  $('error').textContent='通信できませんでした。予約データは取得できていません（0件という意味ではありません）。時間をおいて再度お試しください。';
+ }
 }
+/* ---- 表示 ---- */
 function render(){
- const box=$('list');
- if(!reservations.length){box.innerHTML='<p class="empty">まだ予約はありません。</p>';return}
- box.innerHTML=`<table><thead><tr><th>予約日時</th><th>保護者・お子さん</th><th>来院前に把握すること</th><th>保護者の希望／子どもの気持ち</th><th>操作</th></tr></thead><tbody>${reservations.map(r=>`<tr>
-<td>${esc(r.slotLabel)}<br><span class="note">${esc(r.id)}</span></td>
-<td>${esc(r.parentName)}<br>${esc(String(r.phone||''))}${r.childName?'<br>お子さん：'+esc(r.childName)+(r.childFurigana?'（'+esc(r.childFurigana)+'）':''):''}${r.childBirthdate?'<br>生年月日：'+esc(r.childBirthdate):''}${r.childGender?'<br>性別：'+esc(r.childGender):''}${r.email?'<br>'+esc(r.email):''}</td>
-<td>年齢：${esc(r.childAge||r.age)||'—'}<br>来院のきっかけ：${esc(r.visitSource)||'—'}<br>気になること：${esc(list(r.concerns||r.concern))||'—'}${r.schoolCheckDetail?'<br>学校健診の指摘内容：'+esc(r.schoolCheckDetail):''}<br>病気について：${esc(r.medicalHistory)||'—'}<br>アレルギー：${esc(r.allergies)||'—'}<br>妊娠・授乳：${esc(r.pregnancyNursing)||'—'}</td>
-<td><div class="feelBox"><b>子ども本人の気持ち（保護者回答）</b>${esc(r.childFeeling)||'—（未回答）'}</div>
-${r.freeText?'<b>先生に伝えておきたいこと</b><br>'+esc(r.freeText):'<span class="note">先生に伝えておきたいこと：—</span>'}
-<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:bold;color:var(--sage)">カルテメモを開く</summary>
-<div style="margin-top:10px">
-${['考えられる治療法','おおよその期間','おおよその費用','精密検査の内容と費用','痛み・違和感','後戻りと保定'].map(x=>`<label style="font-weight:normal;margin:6px 0"><input type="checkbox" data-explained="${r.id}" value="${x}" ${(r.explained||[]).includes(x)?'checked':''} style="width:auto;min-height:auto"> ${x}</label>`).join('')}
-<label>カウンセリングメモ・質問</label><textarea data-chartmemo="${r.id}" rows="3">${esc(r.chartMemo)}</textarea>
-<label>次の予定</label><select data-nextplan="${r.id}"><option value="">選んでください</option>${['精密検査を予約','検討中','見送り'].map(x=>`<option ${r.nextPlan===x?'selected':''}>${x}</option>`).join('')}</select>
-<button class="small" data-savechart="${r.id}">カルテメモを保存</button>
-</div></details></td>
-<td><select data-newslot="${r.id}">${slots.filter(x=>x.id===r.slotId||x.status==='open').map(x=>`<option value="${x.id}" ${x.id===r.slotId?'selected':''}>${esc(x.label)}</option>`).join('')}</select><br>
-<button class="small" data-change="${r.id}">日時変更</button><button class="small" data-cancel="${r.id}">取消</button></td>
-</tr>`).join('')}</tbody></table>`;
- document.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',async()=>{
-  if(!confirm('この予約を取り消しますか？'))return;
-  const r=await api({action:'adminCancel',adminToken:token(),reservationId:b.dataset.cancel});
-  if(!r.ok){alert(r.error);return}load();
+ if(!loaded)return;
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+ const today=jstToday();
+ $('todayCount').textContent=resOn(today).length;
+ const mon=mondayOf(today);let week=0;
+ for(let i=0;i<7;i++)week+=resOn(addDays(mon,i)).length;
+ $('weekCount').textContent=week;
+ if(view==='day')renderDay();
+ else if(view==='week')renderWeek();
+ else renderMonth();
+ bindDetailEvents();
+}
+function slotCardHtml(s){
+ const r=resOfSlot(s);
+ if(!r){
+  const open=s.status==='open';
+  return `<div class="slotCard openSlot"><div class="slotTop"><span class="slotTime">${esc(slotTime(s))}</span><span class="badge openB">${open?'○ 空き枠':'× 予約済み（詳細データなし）'}</span></div></div>`;
+ }
+ const d=slotDate(s);
+ const age=ageAt(r.childBirthdate,d)||r.childAge||r.age||'';
+ const tags=concernsList(r).map(c=>`<span class="tag">${esc(c)}</span>`).join('');
+ return `<div class="slotCard">
+  <div class="slotTop"><span class="slotTime">${esc(slotTime(s))}</span>
+  <span class="slotName">${esc(r.childName||r.parentName||'—')}${r.childName?'さん':''}</span>
+  <span class="slotMeta">${esc(age)}</span>
+  ${needsCheck(r)?'<span class="badge warn">⚠ 医療情報・要確認</span>':''}</div>
+  ${tags?`<div class="tags">${tags}</div>`:'<div class="note" style="margin-top:6px">気になること：未回答</div>'}
+  <button type="button" class="detailBtn" data-detail="${esc(r.id)}">${openDetailId===r.id?'患者詳細を閉じる':'患者詳細を開く'}</button>
+  ${openDetailId===r.id?detailHtml(r,s):''}
+ </div>`;
+}
+function renderDay(){
+ $('periodLabel').textContent=fmtDateFull(cursor);
+ const list=slotsOn(cursor);
+ const orphan=resOn(cursor).filter(r=>!list.some(s=>s.id===r.slotId));
+ let html='';
+ if(!list.length&&!orphan.length){
+  html=cursor.getUTCDay()===0?'<p class="empty">休診日です。</p>':'<p class="empty">この日の予約枠はありません。</p>';
+ }else{
+  html=list.map(slotCardHtml).join('');
+  orphan.forEach(r=>{html+=slotCardHtml({id:r.slotId,label:r.slotLabel,startAt:(slotOf(r)||{}).startAt,status:'booked'});});
+ }
+ $('viewBox').innerHTML=html;
+}
+function renderWeek(){
+ const mon=mondayOf(cursor);
+ $('periodLabel').textContent=fmtDate(mon)+' 〜 '+fmtDate(addDays(mon,6));
+ let html='';
+ for(let i=0;i<7;i++){
+  const date=addDays(mon,i);const list=slotsOn(date);
+  const booked=list.filter(s=>resOfSlot(s)).length;
+  html+=`<div class="weekDay"><h3>${esc(fmtDate(date))}　<span class="note">予約 ${booked}件／枠 ${list.length}件</span></h3>`;
+  if(!list.length)html+=date.getUTCDay()===0?'<p class="note">休診日</p>':'<p class="note">予約枠なし</p>';
+  else html+=list.map(slotCardHtml).join('');
+  html+='</div>';
+ }
+ $('viewBox').innerHTML=html;
+}
+function renderMonth(){
+ const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth();
+ $('periodLabel').textContent=y+'年'+(m+1)+'月';
+ const first=new Date(Date.UTC(y,m,1));
+ const start=mondayOf(first);
+ const todayKey=keyOf(jstToday()),selKey=keyOf(cursor);
+ let html='<div class="legend">○ 空きあり　△ 残りわずか（空き1枠）　× 満枠　休 休診日　－ 予約枠なし　数字は「予約件数／全枠数」です。日付を押すとその日の表示へ移動します。</div>';
+ html+='<div class="cal">'+['月','火','水','木','金','土','日'].map(w=>`<div class="calHead">${w}</div>`).join('');
+ for(let i=0;i<42;i++){
+  const date=addDays(start,i);const k=keyOf(date);
+  const list=slotsOn(date);
+  const booked=list.filter(s=>resOfSlot(s)).length;
+  const open=list.length-booked;
+  let cls='calCell',sym='',num='';
+  if(date.getUTCMonth()!==m)cls+=' other';
+  if(list.length){
+   num=booked+'／'+list.length;
+   if(open===0){cls+=' full';sym='× 満枠';}
+   else if(open===1){cls+=' few';sym='△ 残り1';}
+   else{cls+=' open';sym='○ 空き';}
+  }else if(date.getUTCDay()===0){cls+=' closed';sym='休';}
+  else{cls+=' noslot';sym='－';}
+  if(k===todayKey)cls+=' today';
+  if(k===selKey)cls+=' sel';
+  html+=`<button type="button" class="${cls}" data-caldate="${k}"><div class="d">${date.getUTCDate()}</div><div class="sym">${sym}</div><div class="n">${num}</div></button>`;
+ }
+ html+='</div>';
+ $('viewBox').innerHTML=html;
+ document.querySelectorAll('[data-caldate]').forEach(b=>b.addEventListener('click',()=>{
+  if(!confirmLeave())return;
+  const p=b.dataset.caldate.split('-');
+  cursor=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  view='day';openDetailId='';render();
+ }));
+}
+function detailHtml(r,s){
+ const d=slotDate(s);
+ const age=ageAt(r.childBirthdate,d);
+ const med=medList(r).map(x=>`
+  <div class="medCard med-${x.info.level}">
+   <div class="medTitle">${esc(x.label)}：${esc(x.info.title)}</div>
+   ${x.info.body?`<div class="medBody">${esc(x.info.body)}</div>`:''}
+  </div>`).join('');
+ const tags=concernsList(r).map(c=>`<span class="tag">${esc(c)}</span>`).join('');
+ const exSet=explainedSet(r);
+ const openSlots=slots.filter(x=>x.id===r.slotId||x.status==='open')
+  .sort((a,b)=>String(a.startAt)<String(b.startAt)?-1:1);
+ return `<div class="detail" data-detailbox="${esc(r.id)}">
+ <div class="sec"><h3>1. 予約情報</h3>
+  <p><b>${esc(r.slotLabel||fmtDate(d||cursor)+' '+slotTime(s))}</b>　<span class="badge openB">予約確定</span></p></div>
+ <div class="sec"><h3>2. 患者基本情報</h3>
+  <p class="bigName">${esc(r.childName||'—')}${r.childName?'さん':''}</p>
+  ${r.childFurigana?`<p>ふりがな：${esc(r.childFurigana)}</p>`:''}
+  <p>年齢：${esc(age||r.childAge||r.age||'—')}${age?'（予約日時点）':''}</p>
+  <p>生年月日：${esc(fmtBirth(r.childBirthdate))||'—'}</p>
+  <p>性別：${esc(r.childGender)||'—'}</p>
+  <p>保護者：${esc(r.parentName)||'—'}<br>保護者電話番号：${esc(fmtPhone(r.phone))||'—'}</p></div>
+ <div class="sec"><h3>3. 重要な医療情報</h3>${med}</div>
+ <div class="sec"><h3>4. 相談内容</h3>
+  <p><b>気になること</b></p>
+  ${tags?`<div class="tags">${tags}</div>`:'<p class="note">未回答</p>'}
+  <div class="feelBox"><b>保護者から見たお子さんの様子</b>${esc(r.childFeeling)||'—（未回答）'}</div>
+  <p><b>先生に伝えておきたいこと</b></p>
+  ${r.freeText?`<div class="freeText">${esc(r.freeText)}</div>`:'<p class="note">—（未回答）</p>'}
+ </div>
+ <details class="fold" data-counsel="${esc(r.id)}"><summary>5. カウンセリング記録</summary>
+  <p class="note" style="margin-top:10px">説明済みチェックリスト（説明した項目だけにチェックしてください）</p>
+  ${EXPLAIN_ITEMS.map(x=>`<label class="checkItem"><input type="checkbox" data-explained="${esc(r.id)}" value="${esc(x)}" ${exSet.has(x)?'checked':''}>${esc(x)}</label>`).join('')}
+  <label>カウンセリングメモ</label>
+  <textarea data-chartmemo="${esc(r.id)}" rows="4">${esc(r.chartMemo)}</textarea>
+  <label>今後の方針</label>
+  <select data-nextplan="${esc(r.id)}"><option value="">選んでください</option>${['精密検査を予約','検討中','見送り'].map(x=>`<option ${r.nextPlan===x?'selected':''}>${x}</option>`).join('')}</select>
+  <button type="button" class="saveBtn" data-savechart="${esc(r.id)}">カウンセリング記録を保存</button>
+  <p class="saveMsg" data-savemsg="${esc(r.id)}" role="alert"></p>
+ </details>
+ <details class="fold"><summary>6. 予約日時変更・取消</summary>
+  <label>変更先の日時</label>
+  <select data-newslot="${esc(r.id)}">${openSlots.map(x=>`<option value="${esc(x.id)}" ${x.id===r.slotId?'selected':''}>${esc(x.label)}</option>`).join('')}</select>
+  <div><button type="button" class="changeBtn" data-change="${esc(r.id)}">日時を変更する</button>
+  <button type="button" class="cancelBtn" data-cancel="${esc(r.id)}">予約を取り消す</button></div>
+ </details>
+ <details class="fold"><summary>7. その他の登録情報</summary>
+  <p>予約番号：${esc(r.id)}</p>
+  <p>メールアドレス：${esc(r.email)||'—'}</p>
+  <p>当院を知ったきっかけ：${esc(r.visitSource)||'—'}</p>
+  ${r.schoolCheckDetail?`<p>学校健診の指摘内容：${esc(r.schoolCheckDetail)}</p>`:''}
+ </details>
+ </div>`;
+}
+function confirmLeave(){
+ if(!dirty.size)return true;
+ return confirm('保存していないカウンセリング記録があります。移動すると入力内容が消えます。よろしいですか？');
+}
+function bindDetailEvents(){
+ document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.detail;
+  if(openDetailId===id&&dirty.has(id)&&!confirm('保存していないカウンセリング記録があります。閉じると入力内容が消えます。よろしいですか？'))return;
+  if(openDetailId!==id&&dirty.size&&!confirmLeave())return;
+  dirty.clear();
+  openDetailId=openDetailId===id?'':id;
+  render();
+ }));
+ document.querySelectorAll('[data-explained],[data-chartmemo],[data-nextplan]').forEach(el=>{
+  const id=el.dataset.explained||el.dataset.chartmemo||el.dataset.nextplan;
+  el.addEventListener('input',()=>dirty.add(id));
+  el.addEventListener('change',()=>dirty.add(id));
+ });
+ document.querySelectorAll('[data-savechart]').forEach(b=>b.addEventListener('click',async()=>{
+  const id=b.dataset.savechart;
+  const msg=document.querySelector(`[data-savemsg="${id}"]`);
+  const explained=[...document.querySelectorAll(`[data-explained="${id}"]:checked`)].map(x=>x.value);
+  const chartMemo=document.querySelector(`[data-chartmemo="${id}"]`).value;
+  const nextPlan=document.querySelector(`[data-nextplan="${id}"]`).value;
+  b.disabled=true;
+  try{
+   const r=await api({action:'adminSaveChart',adminToken:token(),reservationId:id,explained,chartMemo,nextPlan});
+   if(!r||!r.ok)throw new Error((r&&r.error)||'保存できませんでした');
+   const res=reservations.find(x=>x.id===id);
+   if(res){res.explained=explained;res.chartMemo=chartMemo;res.nextPlan=nextPlan;}
+   dirty.delete(id);
+   msg.textContent='保存しました。';msg.className='saveMsg ok';
+  }catch(e){
+   msg.textContent='保存できませんでした。入力内容はそのまま残っています。通信を確認して、もう一度保存してください。';
+   msg.className='saveMsg ng';
+  }finally{b.disabled=false;}
  }));
  document.querySelectorAll('[data-change]').forEach(b=>b.addEventListener('click',async()=>{
   const id=b.dataset.change;
-  const r=await api({action:'adminChange',adminToken:token(),reservationId:id,newSlotId:document.querySelector(`[data-newslot="${id}"]`).value});
-  if(!r.ok){alert(r.error);return}alert('予約日時を変更しました：'+r.slotLabel);load();
+  const res=reservations.find(x=>x.id===id);if(!res)return;
+  const newSlotId=document.querySelector(`[data-newslot="${id}"]`).value;
+  const newSlot=slots.find(x=>x.id===newSlotId);
+  if(!newSlot||newSlotId===res.slotId){alert('変更先の日時を選んでください。');return}
+  const name=(res.childName||res.parentName||'')+'さん';
+  if(!confirm(name+'の予約日時を変更しますか？\n\n変更前：'+res.slotLabel+'\n変更後：'+newSlot.label))return;
+  try{
+   const r=await api({action:'adminChange',adminToken:token(),reservationId:id,newSlotId});
+   if(!r||!r.ok){alert((r&&r.error)||'変更できませんでした。');return}
+   alert('予約日時を変更しました：'+r.slotLabel);
+   openDetailId='';load(false);
+  }catch(e){alert('通信できませんでした。変更されたかどうか分からないため、データ更新で確認してください。');}
  }));
- document.querySelectorAll('[data-savechart]').forEach(b=>b.addEventListener('click',async()=>{
-  const id=b.dataset.savechart;
-  const r=await api({action:'adminSaveChart',adminToken:token(),reservationId:id,
-   explained:[...document.querySelectorAll(`[data-explained="${id}"]:checked`)].map(x=>x.value),
-   chartMemo:document.querySelector(`[data-chartmemo="${id}"]`).value,
-   nextPlan:document.querySelector(`[data-nextplan="${id}"]`).value});
-  if(!r.ok){alert(r.error);return}alert('カルテメモを保存しました');
+ document.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',async()=>{
+  const id=b.dataset.cancel;
+  const res=reservations.find(x=>x.id===id);if(!res)return;
+  const name=(res.childName||res.parentName||'')+'さん';
+  if(!confirm(name+'の'+res.slotLabel+'の予約を取り消しますか？\n取り消すと、その時間は空き枠に戻ります。'))return;
+  try{
+   const r=await api({action:'adminCancel',adminToken:token(),reservationId:id});
+   if(!r||!r.ok){alert((r&&r.error)||'取り消しできませんでした。');return}
+   alert('予約を取り消しました。');
+   openDetailId='';load(false);
+  }catch(e){alert('通信できませんでした。取り消されたかどうか分からないため、データ更新で確認してください。');}
  }));
 }
-$('loadBtn').addEventListener('click',load);
-$('adminToken').addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+/* ---- 操作 ---- */
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+ if(view===b.dataset.view)return;
+ if(!confirmLeave())return;
+ dirty.clear();view=b.dataset.view;render();
+}));
+function move(n){
+ if(!confirmLeave())return;
+ dirty.clear();openDetailId='';
+ if(view==='day')cursor=addDays(cursor,n);
+ else if(view==='week')cursor=addDays(cursor,n*7);
+ else{const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth()+n;const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();cursor=new Date(Date.UTC(y,m,Math.min(cursor.getUTCDate(),last)));}
+ render();
+}
+$('prevBtn').addEventListener('click',()=>move(-1));
+$('nextBtn').addEventListener('click',()=>move(1));
+$('todayBtn').addEventListener('click',()=>{
+ if(!confirmLeave())return;
+ dirty.clear();openDetailId='';cursor=jstToday();render();
+});
+$('refreshBtn').addEventListener('click',()=>load(true));
+$('loadBtn').addEventListener('click',()=>load(false));
+$('adminToken').addEventListener('keydown',e=>{if(e.key==='Enter')load(false)});
+window.addEventListener('beforeunload',e=>{
+ if(dirty.size){e.preventDefault();e.returnValue='';}
+});
 </script>
 </body>
 </html>

@@ -133,20 +133,9 @@ th{color:var(--sage);width:38%;font-weight:bold}
 <label class="choice wide"><input type="checkbox" name="concerns" value="その他">その他</label>
 </div>
 </fieldset>
-<details>
-<summary>＋ お子さんの気持ちについて伝える（任意）</summary>
-<p class="note">保護者の方から見た、お子さんのご様子をお聞かせください。</p>
-<div class="choices">
-<label class="choice"><input type="radio" name="childFeeling" value="本人も歯並びを気にしている">本人も歯並びを気にしている</label>
-<label class="choice"><input type="radio" name="childFeeling" value="矯正に前向き">矯正に前向き</label>
-<label class="choice"><input type="radio" name="childFeeling" value="不安や抵抗がある">不安や抵抗がある</label>
-<label class="choice"><input type="radio" name="childFeeling" value="今は特に気にしていない">今は特に気にしていない</label>
-<label class="choice"><input type="radio" name="childFeeling" value="まだ話していない">まだ話していない</label>
-</div>
-</details>
 <label class="field" for="freeText">先生に伝えておきたいこと（任意）</label>
 <p class="note">学校の歯科健診で指摘されたことや、矯正の必要性・始める時期・治療期間・費用など、気になることがあれば自由にご記入ください。</p>
-<textarea id="freeText" rows="3"></textarea>
+<textarea id="freeText" rows="3" placeholder="お子さんの気持ちなども、よければご記入ください"></textarea>
 <p class="note">※現在、歯に痛みがある場合は、矯正相談の日を待たず、早めにお近くの歯科医院へご相談ください。</p>
 <p class="note">詳しいことは、ご来院の際に院長がお伺いします。</p>
 <div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>次へ：健康状態</button></div>
@@ -367,7 +356,7 @@ function collect(){
   childAge:(calcAge($('childBirthdate').value)||{}).label||'',
   childGender:radioValue('childGender'),phone:$('phone').value.trim(),email:$('email').value.trim(),
   visitSource:radioValue('visitSource'),concerns,concern:concerns.join('、'),schoolCheckDetail,
-  habits,habit:habits.join('、'),source:'',childFeeling:radioValue('childFeeling'),
+  habits,habit:habits.join('、'),source:'',childFeeling:'',
   wants,memo:wants.join('、'),freeText:$('freeText').value.trim(),
   medicalHistoryStatus:mh,medicalHistory:mh==='あり'?$('medicalHistory').value.trim():(mh||''),
   allergiesStatus:al,allergies:al==='あり'?$('allergies').value.trim():(al||''),
@@ -382,11 +371,10 @@ function renderSummary(){
   ['保護者の電話番号',d.phone],['保護者のメール',d.email||'—'],
   ['当院を何で知りましたか',d.visitSource],
   ['気になること',d.concern||'—'],
-  ['お子さんご本人の気持ち',d.childFeeling||'—'],
   ['先生に伝えておきたいこと',d.freeText||'—'],
   ['病気について',d.medicalHistory||'—'],['アレルギーについて',d.allergies||'—'],
   ['妊娠・授乳について',d.pregnancyNursing]];
- const groups=[['基本情報',1,rows.slice(1,7)],['気になること',2,rows.slice(7,11)],['健康状態',3,rows.slice(11,14)],['ご希望の日時',4,rows.slice(0,1)]];
+ const groups=[['基本情報',1,rows.slice(1,7)],['気になること',2,rows.slice(7,10)],['健康状態',3,rows.slice(10,13)],['ご希望の日時',4,rows.slice(0,1)]];
  $('summary').innerHTML=groups.map(g=>`<h3 style="color:var(--sage);margin:20px 0 0">${g[0]} <button type="button" class="editBtn" data-edit="${g[1]}" style="float:right;border:1px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer">修正する</button></h3><table>`+g[2].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')+'</table>').join('');
  document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{returnToConfirm=true;goStep(Number(b.dataset.edit));}));
 }
@@ -466,7 +454,7 @@ async function prefillIntake(){
   const r=await fetch(GAS_API_URL+'?action=intake&intake_id='+encodeURIComponent(intakeId)).then(x=>x.json());
   if(!r.ok)return;const i=r.intake;
   setChecks('concerns',i.concerns);
-  setRadio('visitSource',i.visitSource);setRadio('childFeeling',i.childFeeling);
+  setRadio('visitSource',i.visitSource);
   $('freeText').value=i.freeText||'';$('childFurigana').value=i.childFurigana||'';
   setBirthdate(i.childBirthdate||'');setRadio('childGender',i.childGender);
   $('email').value=i.email||'';

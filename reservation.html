@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:bold;color:var(--sage);min-height:44px;displa
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
 th,td{border-bottom:1px solid var(--border);padding:10px 6px;text-align:left;vertical-align:top}
 th{color:var(--sage);width:38%;font-weight:bold}
-.doneMark{width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin:4px auto 10px}.doneWhen{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:24px;font-weight:700;color:var(--sage);text-align:center;margin:10px 0 4px;line-height:1.5}.doneNo{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 16px}.lineBtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#23734e;color:#fff;font-weight:bold;text-decoration:none;font-size:16px}body.compact header h1,body.compact header .lead{display:none}body.compact header{padding:12px 0 2px}
+.doneMark{width:48px;height:48px;border-radius:50%;background:var(--sage);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin:4px auto 10px}.doneWhen{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:24px;font-weight:700;color:var(--sage);text-align:center;margin:10px 0 4px;line-height:1.5}.cancelText{width:100%;box-sizing:border-box;min-height:132px;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text);font:inherit;font-size:15px;line-height:1.7;resize:vertical}.copyStatus{margin:12px 0 0;padding:12px;border-radius:14px;background:var(--pale);color:var(--sage);font-weight:bold;text-align:center;line-height:1.7}.doneNo{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 16px}.lineBtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#23734e;color:#fff;font-weight:bold;text-decoration:none;font-size:16px}body.compact header h1,body.compact header .lead{display:none}body.compact header{padding:12px 0 2px}
 .hidden{display:none!important}
 .birthdate{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:end}.birthdate label{font-size:13px;color:var(--sub)}.birthdate input{text-align:center}.subbox{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#fdfbf7}
 @media(max-width:380px){.choices{grid-template-columns:1fr 1fr}.choice{font-size:14px;padding:10px 9px}.slots{grid-template-columns:repeat(3,1fr)}}
@@ -218,7 +218,9 @@ th{color:var(--sage);width:38%;font-weight:bold}
 <summary>変更・キャンセルのご連絡について</summary>
 <p class="note">変更・キャンセルのご連絡は、公式LINEのメッセージからお願いします。</p>
 <div class="nav"><button class="btn ghost" type="button" id="changeBtn" style="flex:1">変更・キャンセルの連絡文を作る</button></div>
-<p class="note" id="cancelGuide"></p>
+<p class="copyStatus hidden" id="copyStatus" role="status" aria-live="polite"></p>
+<textarea class="cancelText hidden" id="cancelText" readonly aria-label="公式LINEへ送る連絡文"></textarea>
+<a class="lineBtn hidden" id="cancelLineBtn" href="https://lin.ee/xhmSOyL" style="margin-top:12px">公式LINEを開く</a>
 </details>
 </section>
 </div>
@@ -436,10 +438,22 @@ $('bookBtn').addEventListener('click',async()=>{
  }
  submitting=false;btn.disabled=false;btn.textContent='この内容で予約を確定する';
 });
-$('changeBtn').addEventListener('click',()=>{
+$('changeBtn').addEventListener('click',async()=>{
  const text=lastBooking?`予約の変更・キャンセルをお願いします。\n予約番号：${lastBooking.id}\nお名前：${lastBooking.parentName}\n現在の予約日時：${lastBooking.slotLabel}\n変更希望日時：`:'予約の変更・キャンセルをお願いします。';
- $('cancelGuide').textContent='公式LINEへ送る文：'+text;
- if(navigator.clipboard)navigator.clipboard.writeText(text);
+ const box=$('cancelText'),status=$('copyStatus');
+ box.value=text;box.classList.remove('hidden');$('cancelLineBtn').classList.remove('hidden');
+ let copied=false;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}
+ }catch(e){}
+ if(!copied){
+  box.focus();box.select();box.setSelectionRange(0,box.value.length);
+  try{copied=document.execCommand('copy');}catch(e){}
+ }
+ status.textContent=copied?'コピーしました。公式LINEに貼って送ってください。':'自動でコピーできませんでした。下の文を長押ししてコピーし、公式LINEに貼って送ってください。';
+ status.classList.remove('hidden');
+ if(!copied){box.focus();box.select();}
+ status.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 function setRadio(name,value){document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.checked=i.value===value)}
 function setChecks(name,value){
@@ -488,5 +502,3 @@ goStep(1);refreshSlots();prefillIntake();
 </script>
 </body>
 </html>
-
-チャット — 茶々丸

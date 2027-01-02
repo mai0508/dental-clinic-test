@@ -832,7 +832,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .ad-info{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:18px 0;border-top:1px solid #dcebe7;color:#43596a;line-height:1.7}.ad-info b{color:#123a5c;font-size:18px}.ad-info .lab{color:#087f76;font-weight:800}
 .ad-map{display:flex;justify-content:center;gap:12px;background:#eefaf5;border:1.5px solid #8fc9bd;color:#087f76;font-weight:800;text-decoration:none;border-radius:16px;padding:18px;margin-top:20px}
 @media(max-width:430px){.ad-sec{margin:0 -14px;padding:38px 14px 44px}.ad-head h2,.ad-head h3{font-size:28px}.ad-step{grid-template-columns:46px 1fr 52px;gap:10px}.ad-num{width:46px;height:46px}.ad-step:not(:last-of-type):before{left:22px}.ad-step-ico{width:52px;height:52px;font-size:24px}.ad-info{grid-template-columns:78px 1fr}.ad-clinic{font-size:23px}}
-@media(max-width:340px){.ad-head h2,.ad-head h3{font-size:25px}.ad-lead{font-size:17px}.ad-ico{width:58px;height:58px}.ad-row{gap:12px}.ad-step h4{font-size:17px}.ad-info{grid-template-columns:68px 1fr}}
+@media(max-width:340px){
+ .av-reserve>p{font-size:13px;white-space:nowrap}.ad-head h2,.ad-head h3{font-size:25px}.ad-lead{font-size:17px}.ad-ico{width:58px;height:58px}.ad-row{gap:12px}.ad-step h4{font-size:17px}.ad-info{grid-template-columns:68px 1fr}}
 
 /* AE */
 header{padding:8px 8px 8px 14px!important;gap:6px!important}header img{height:50px!important}header .city{font-size:8.5px!important;padding:2px 7px!important;margin-left:auto!important}header .demo-badge{font-size:9px!important;padding:1px 6px!important;margin-right:2px!important}header .menu-btn{margin-left:auto;padding:4px 0!important}
@@ -1172,6 +1173,49 @@ header .city{font-size:8.3px!important;padding:3px 7px!important;line-height:1.2
 #baby-price{scroll-margin-top:84px}
 #treatment .t-app figure img{object-fit:contain!important;height:auto!important}
 @media(max-width:360px){#director .au-dir-acc summary{font-size:19px;padding:20px 18px}#director .au-career li{grid-template-columns:84px 1fr;gap:10px}}
+
+/* AV: FAQ Q4-Q7 / LINE reservation final design */
+#faq.ad-sec details.av-q .al-qtext{white-space:normal}
+.av-reserve{padding-left:32px;padding-right:32px}.av-reserve .ad-steps{border-radius:28px;padding:8px 22px 22px;box-shadow:0 5px 0 rgba(160,210,200,.35)}
+.av-reserve .ad-step{grid-template-columns:46px 1fr 58px;gap:12px;align-items:start;padding:22px 0}
+.av-reserve .ad-num{width:46px;height:46px;font-size:21px}
+.av-reserve .ad-step:not(:last-of-type):before{left:22px;top:68px;bottom:-22px;border-left:2px solid #9fd8cb}
+.av-reserve .ad-step:nth-child(4){border-bottom:0}.av-reserve .ad-step:nth-child(4):before{display:none}.av-reserve .ad-step h4{font-size:19px;line-height:1.45;margin:7px 0 7px}
+.av-reserve .ad-step p{font-size:14px;text-wrap:pretty;line-height:1.75;color:#43596a}
+.av-reserve .ad-step-ico{width:58px;height:58px;background:#e2f6ec}
+.av-reserve .ad-step:nth-child(even) .ad-step-ico{background:#e3f0fa}
+.av-reserve .ad-step-ico svg{width:34px;height:34px;display:block}
+.av-reserve .ad-note{margin-top:18px;padding:20px 16px;border-radius:18px;background:#e6f7f0;text-align:center}
+.av-reserve .ad-note strong{display:block;color:#087f76;font-size:17px;font-weight:900;margin-bottom:8px}
+.av-reserve .ad-note span{display:block;color:#087f76;font-size:14px;white-space:nowrap;font-weight:700;line-height:1.7}
+.av-reserve .av-line-btn{justify-content:flex-start;gap:14px;min-height:68px;margin-top:22px;padding:12px 22px;border-radius:22px;font-size:17px;box-shadow:0 10px 22px rgba(6,199,85,.30);box-sizing:border-box}
+.av-reserve .av-line-btn .lb{width:42px;height:42px;font-size:12px}
+.av-reserve .av-line-btn .arr{margin-left:auto}
+.av-reserve .flow-note{margin-top:14px;font-size:13.5px;color:#5a7180;text-align:center}
+@media(max-width:380px){
+ .av-reserve .ad-steps{padding:6px 16px 18px}
+ .av-reserve .ad-step{grid-template-columns:42px 1fr 52px;gap:10px;padding:20px 0}
+ .av-reserve .ad-num{width:42px;height:42px;font-size:19px}
+ .av-reserve .ad-step:not(:last-of-type):before{left:20px;top:62px;bottom:-20px}
+ .av-reserve .ad-step h4{font-size:17px;margin-top:5px}
+ .av-reserve .ad-step p{font-size:14px}
+ .av-reserve .ad-step-ico{width:52px;height:52px}
+ .av-reserve .ad-step-ico svg{width:29px;height:29px}
+ .av-reserve .av-line-btn{font-size:15.5px;padding:10px 16px;gap:10px}
+ .av-reserve .av-line-btn .lb{width:38px;height:38px}
+}
+@media(max-width:340px){
+ .av-reserve .ad-step{grid-template-columns:38px 1fr 46px;gap:8px}
+ .av-reserve .ad-num{width:38px;height:38px;font-size:17px}
+ .av-reserve .ad-step:not(:last-of-type):before{left:18px;top:58px}
+ .av-reserve .ad-step h4{font-size:15.5px}
+ .av-reserve .ad-step p{font-size:13.5px}
+ .av-reserve .ad-step-ico{width:46px;height:46px}
+ .av-reserve .ad-step-ico svg{width:26px;height:26px}
+ .av-reserve .ad-note strong{font-size:16px}
+ .av-reserve .ad-note span{font-size:12.5px;white-space:nowrap}
+ .av-reserve .av-line-btn{font-size:14.5px}
+}
 </style>
 </head>
 <body><div class="page">
@@ -1296,25 +1340,25 @@ header .city{font-size:8.3px!important;padding:3px 7px!important;line-height:1.2
 <section class="faq ad-sec" id="faq">
 <div class="ad-head"><div class="ad-en">FAQ</div><h2><span class="ad-u">よくあるご質問</span></h2></div>
 <p style="text-align:center;color:#43596a;margin-bottom:8px">質問をタップすると、回答を開閉できます。</p>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q1</span><span class="al-qtext">相談だけでもいいですか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。歯並びや噛み合わせを確認し、今後の進め方と費用の目安をお伝えします。<div class="al-fee"><b>矯正検診 60分</b><span>5,500円 <small>（税込）</small></span></div>矯正が必要かどうかのご相談だけなら、初診料はかかりません。矯正を始める場合、初診料は矯正料金に含まれます。</div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q2</span><span class="al-qtext">乳歯が残っていても<br>相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。3歳〜12歳のお子さまが対象です。受け口など、3歳ごろから乳歯列期矯正を始めることもあります。<hr class="al-sep">歯の生え変わりや噛み合わせを確認し、今始めるか、もう少し様子を見るかを一緒に考えます。<br><a class="ad-link" href="#baby-price">乳歯列期矯正の料金を見る　↑</a></div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q3</span><span class="al-qtext">本人が気にしていなくても<br>相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。「歯並びのことを私から話すと、かえって気にし始めないかな」という迷いも、そのままお聞かせください。お子さまへの伝え方も一緒に考えます。</div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q4</span><span class="al-qtext">相談した日に治療を<br>決める必要はありますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>その日に決める必要はありません。治療の時期や費用、ご家庭で取り組むことを確認したうえで、お子さまと一緒にご自宅でゆっくりご検討ください。</div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q5</span><span class="al-qtext">痛がったり、<br>嫌がったりしたら？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>痛みがあるときは、ご連絡のうえご来院ください。お口の状態を確認し、痛みの原因に対応します。<hr class="al-sep">練習を続けるのが難しいときは、早めにご相談ください。お子さまやご家族の負担を考え、別のマウスピース矯正への切り替えも一緒に検討します。</div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q6</span><span class="al-qtext">学校や習い事に合わせて、<br>装着時間を相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。装着の目安は日中30分と睡眠時です。「日中の30分は帰宅後でもいい？」など、お子さまの生活に合わせて、つける時間を一緒に考えます。</div></div></div></details>
-<details open><summary><span class="ad-faq-q"><span class="ad-q">Q7</span><span class="al-qtext">きょうだいも一緒に<br>連れて行けますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。1枠1家族の貸切なので、下のお子さまも一緒にお越しいただけます。キッズスペースには絵本やおもちゃがあり、ベビーカーでもご来院いただけます。</div></div></div></details>
+<details><summary><span class="ad-faq-q"><span class="ad-q">Q1</span><span class="al-qtext">相談だけでもいいですか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。歯並びや噛み合わせを確認し、今後の進め方と費用の目安をお伝えします。<div class="al-fee"><b>矯正検診 60分</b><span>5,500円 <small>（税込）</small></span></div>矯正が必要かどうかのご相談だけなら、初診料はかかりません。矯正を始める場合、初診料は矯正料金に含まれます。</div></div></div></details>
+<details><summary><span class="ad-faq-q"><span class="ad-q">Q2</span><span class="al-qtext">乳歯が残っていても<br>相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。3歳〜12歳のお子さまが対象です。受け口など、3歳ごろから乳歯列期矯正を始めることもあります。<hr class="al-sep">歯の生え変わりや噛み合わせを確認し、今始めるか、もう少し様子を見るかを一緒に考えます。<br><a class="ad-link" href="#baby-price">乳歯列期矯正の料金を見る　↑</a></div></div></div></details>
+<details><summary><span class="ad-faq-q"><span class="ad-q">Q3</span><span class="al-qtext">本人が気にしていなくても<br>相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。「歯並びのことを私から話すと、かえって気にし始めないかな」という迷いも、そのままお聞かせください。お子さまへの伝え方も一緒に考えます。</div></div></div></details>
+<details class="av-q"><summary><span class="ad-faq-q"><span class="ad-q">Q4</span><span class="al-qtext">相談した日に治療を<br>決める必要はありますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>その日に決める必要はありません。治療の時期や費用、ご家庭で取り組むことを確認したうえで、お子さまと一緒にご自宅でゆっくりご検討ください。</div></div></div></details>
+<details class="av-q"><summary><span class="ad-faq-q"><span class="ad-q">Q5</span><span class="al-qtext">痛がったり、嫌がったりしたら？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>痛みがあるときは、ご連絡のうえご来院ください。お口の状態を確認し、痛みの原因に対応します。<hr class="al-sep">練習を続けるのが難しいときは、早めにご相談ください。お子さまやご家族の負担を考え、別のマウスピース矯正への切り替えも一緒に検討します。</div></div></div></details>
+<details class="av-q"><summary><span class="ad-faq-q"><span class="ad-q">Q6</span><span class="al-qtext">学校や習い事に合わせて、<br>装着時間を相談できますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。装着の目安は日中30分と睡眠時です。「日中の30分は帰宅後でもいい？」など、お子さまの生活に合わせて、つける時間を一緒に考えます。</div></div></div></details>
+<details class="av-q"><summary><span class="ad-faq-q"><span class="ad-q">Q7</span><span class="al-qtext">きょうだいも一緒に<br>連れて行けますか？</span></span></summary><div class="in"><div class="ad-a"><span class="ad-a-badge">A</span><div>はい。1枠1家族の貸切なので、下のお子さまも一緒にお越しいただけます。キッズスペースには絵本やおもちゃがあり、ベビーカーでもご来院いただけます。</div></div></div></details>
 
-<div class="ad-sec" style="margin:34px -18px 0">
+<div class="ad-sec av-reserve" style="margin:34px -18px 0">
 <div class="ad-head"><div class="ad-en">RESERVATION</div><h3><span class="ad-u">LINEでのご予約</span></h3></div>
 <p style="text-align:center;color:#43596a;margin-bottom:20px">友だち追加から予約確定までの4ステップ</p>
 <div class="ad-card ad-steps">
-<div class="ad-step"><span class="ad-num">1</span><div><h4>LINEで友だち追加</h4><p>当院の公式アカウントを友だちに追加します。</p></div><div class="ad-step-ico">💬</div></div>
-<div class="ad-step"><span class="ad-num">2</span><div><h4>事前問診に回答</h4><p>お子さまの様子や、相談したいことを入力します。</p></div><div class="ad-step-ico">📝</div></div>
-<div class="ad-step"><span class="ad-num">3</span><div><h4>空き日時を選択</h4><p>予約ページで、ご都合のよい日時を選びます。</p></div><div class="ad-step-ico">📅</div></div>
-<div class="ad-step"><span class="ad-num">4</span><div><h4>予約確定</h4><p>予約内容を確認して完了です。</p></div><div class="ad-step-ico">✓</div></div>
-<div class="ad-note">予約の変更・キャンセルは、<br>公式LINEのメッセージでご連絡ください。</div>
+<div class="ad-step"><span class="ad-num">1</span><div><h4>LINEで友だち追加</h4><p>下のボタンから当院の公式LINEを友だち追加します。</p></div><div class="ad-step-ico"><svg viewBox="0 0 48 48" fill="none" stroke="#087f76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h28a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-9 8v-8h-3a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><path d="M24 17v12M18 23h12"/></svg></div></div>
+<div class="ad-step"><span class="ad-num">2</span><div><h4>事前問診に回答</h4><p>お子さまの様子や気になることを入力します。</p></div><div class="ad-step-ico"><svg viewBox="0 0 48 48" fill="none" stroke="#256b8f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="8" width="24" height="34" rx="3"/><path d="M19 8.5V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2.5M17 18h9M17 25h7"/><path d="M29 34l9.5-9.5 4 4L33 38l-5.5 1.5L29 34z"/></svg></div></div>
+<div class="ad-step"><span class="ad-num">3</span><div><h4>空き日時を選択</h4><p>空いている日時から、ご希望の枠を選びます。</p></div><div class="ad-step-ico"><svg viewBox="0 0 48 48" fill="none" stroke="#087f76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="4"/><path d="M8 20h32M16 7v8M32 7v8"/><path d="M17 30l5 5 9-10" stroke="#ff8f7d"/></svg></div></div>
+<div class="ad-step"><span class="ad-num">4</span><div><h4>予約確定</h4><p><span style="display:inline-block">日時と入力内容を</span><span style="display:inline-block">確認し、</span><span style="display:inline-block">予約を</span><span style="display:inline-block">確定します。</span></p></div><div class="ad-step-ico"><svg viewBox="0 0 48 48" fill="none" stroke="#256b8f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M16 24.5l5.5 5.5L33 18" stroke="#087f76"/></svg></div></div>
+<div class="ad-note"><strong>予約の変更・キャンセル</strong><span>公式LINEのメッセージでご連絡ください。</span></div>
 </div>
-<a class="line-btn" href="https://lin.ee/xhmSOyL" style="margin-top:22px"><span class="lb">LINE</span>LINEで矯正相談を予約する<span class="arr">›</span></a>
+<a class="line-btn av-line-btn" href="https://lin.ee/xhmSOyL"><span class="lb">LINE</span><span>LINEで矯正相談を予約する</span><span class="arr">›</span></a>
 <p class="flow-note">その場で治療を決める必要はありません。</p>
 </div>
 
@@ -1351,6 +1395,6 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('site-nav');
 if(b&&n){b.addEventListener('click',function(){var open=n.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','メニューを開く');}});}
 })();
 
-(function(){var f=document.querySelector('.fixed-cta');if(!f||!('IntersectionObserver' in window))return;var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});f.classList.toggle('aq-hide',vis.size>0);},{threshold:.35});document.querySelectorAll('.line-btn').forEach(function(el){io.observe(el);});})();
+(function(){var f=document.querySelector('.fixed-cta');if(!f||!('IntersectionObserver' in window))return;var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});f.classList.toggle('aq-hide',vis.size>0);},{threshold:0});document.querySelectorAll('.line-btn').forEach(function(el){io.observe(el);});})();
 </script>
 </body></html>

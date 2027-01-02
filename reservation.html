@@ -1,9 +1,40 @@
+
+茶々丸
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+reservation-an.txt
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>子どもの矯正相談 事前問診・予約｜éclat DENTAL CLINIC（L案デザイン）</title>
+<title>子どもの矯正相談 事前問診・予約｜éclat DENTAL CLINIC</title>
 <style>
 :root{--navy:#123a5c;--teal:#0b7d8c;--teal2:#12a3a8;--mint:#dff5ec;--mint2:#eaf9f4;--sky:#dff2fb;--coral:#ff8175;--line:#06c755;--ink:#243b4a;--sub:#5a7180;--border:#cfe8df;--err:#c0392b}
 *{box-sizing:border-box}
@@ -11,12 +42,12 @@ body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic
 .testbar{background:#124a49;color:#fff;text-align:center;font-size:12.5px;padding:7px 12px;line-height:1.6}
 .wrap{max-width:480px;margin:0 auto;padding:0 18px 44px;background:#fff;box-shadow:0 0 30px rgba(18,74,73,.12);min-height:100vh;position:relative;overflow:hidden}
 .wrap:before{content:"";position:absolute;top:0;left:0;right:0;height:190px;background:radial-gradient(circle at 88% 18%,rgba(168,216,240,.55),transparent 42%),radial-gradient(circle at 8% 30%,rgba(190,233,220,.8),transparent 45%),linear-gradient(180deg,#e2f5ff,#eaf9f4 72%,#fff);border-radius:0 0 50% 50%/0 0 34px 34px;pointer-events:none}
-header{text-align:center;padding:20px 0 8px;position:relative}
+header{text-align:center;padding:12px 0 4px;position:relative}
 .lockup{display:flex;align-items:center;justify-content:center;gap:12px}
-.lockup img.logo{height:42px;width:auto;object-fit:contain}
+.lockup img.logo{height:34px;width:auto;object-fit:contain;mix-blend-mode:multiply}
 .lockup span{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.22em;color:var(--teal);font-size:13px;white-space:nowrap;font-weight:700}
 header .clinic{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.18em;color:var(--teal);font-size:13px;margin-top:6px}
-h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;color:var(--navy);font-size:27px;line-height:1.45;margin:16px 0 8px}
+h1{margin-top:10px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;color:var(--navy);font-size:27px;line-height:1.45;margin:16px 0 8px}
 .lead{color:var(--sub);font-size:14px;margin:0 auto;max-width:340px;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 14px;display:inline-block}
 .progress{margin:18px 0 4px;position:relative;background:var(--mint2);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
 .progress .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--teal);letter-spacing:.06em;font-weight:800}
@@ -75,6 +106,17 @@ body.compact header{padding:14px 0 2px}
 .birthdate input{text-align:center;margin-top:5px}
 .subbox{margin-top:12px;padding:14px;border:1.5px solid var(--border);border-radius:16px;background:var(--mint2)}
 @media(max-width:380px){.wrap{padding:0 14px 40px}.card{padding:20px 15px}.choice{font-size:14px;padding:10px 9px}.btn.ghost{flex-basis:92px}h1{font-size:25px}}
+
+.slot.selected:before{content:"✓ "}
+.sumHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 0;color:var(--navy);font-size:17px}
+.sumWhen{background:linear-gradient(135deg,var(--mint2),var(--sky));border:1.5px solid var(--border);border-radius:14px;padding:13px;text-align:center;color:var(--navy);font-weight:800;font-size:18px;margin-top:8px}
+input.invalid,textarea.invalid{border-color:var(--err)!important;outline:3px solid #ffd9d4}
+.doneNo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.copyNoBtn{min-height:36px;border-radius:999px;border:1.5px solid var(--teal2);background:#fff;color:var(--teal);font-weight:800;padding:4px 14px;cursor:pointer;font-family:inherit}
+.changeChoices{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.changeChoices .btn{flex:none}
+.changeChoices .btn.on{background:linear-gradient(90deg,var(--teal),#12b5a5);color:#fff}
+@media(max-width:560px){table,tr,th,td{display:block;width:100%}tr{border-bottom:1px solid var(--border);padding:8px 0}th,td{border-bottom:0;padding:3px 7px}th{background:transparent}}
 </style>
 </head>
 <body>
@@ -87,7 +129,7 @@ body.compact header{padding:14px 0 2px}
 </header>
 
 <div class="progress" id="progressBox">
-<div class="meta"><span id="stepMeta">STEP 1 / 5</span><span>小児矯正のご相談</span></div>
+<div class="meta"><span id="stepMeta">STEP 1 / 5</span><span id="stepName">基本情報</span></div>
 <div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 
@@ -96,14 +138,14 @@ body.compact header{padding:14px 0 2px}
 <!-- STEP1 -->
 <section class="card step" data-step="1">
 <h2>基本情報</h2>
-<p class="note">保護者の方の連絡先と、お子さんの情報を入力してください。</p>
+<p class="note">保護者の方の連絡先と、お子さまの情報を入力してください。</p>
 <label class="field" for="parentName">保護者のお名前<span class="required">必須</span></label>
 <input id="parentName" type="text" autocomplete="name" placeholder="例：山田 花子">
-<label class="field" for="childName">お子さんのお名前<span class="required">必須</span></label>
+<label class="field" for="childName">お子さまのお名前<span class="required">必須</span></label>
 <input id="childName" type="text" placeholder="例：山田 太郎">
-<label class="field" for="childFurigana">お子さんのお名前（ふりがな）<span class="required">必須</span></label>
+<label class="field" for="childFurigana">お子さまのお名前（ふりがな）<span class="required">必須</span></label>
 <input id="childFurigana" type="text" placeholder="例：やまだ たろう">
-<label class="field">お子さんの生年月日<span class="required">必須</span></label>
+<label class="field">お子さまの生年月日<span class="required">必須</span></label>
 <p class="note">数字で入力してください。例：2016年5月8日</p>
 <div class="birthdate">
 <label>年<input id="birthYear" type="number" inputmode="numeric" min="2000" max="2100" placeholder="2016" aria-label="生まれた年"></label>
@@ -112,7 +154,7 @@ body.compact header{padding:14px 0 2px}
 </div>
 <input id="childBirthdate" type="hidden" value="">
 <p class="note" id="ageDisplay" aria-live="polite"></p>
-<fieldset><legend>お子さんの性別<span class="required">必須</span></legend>
+<fieldset><legend>お子さまの性別<span class="required">必須</span></legend>
 <div class="choices">
 <label class="choice"><input type="radio" name="childGender" value="女の子">女の子</label>
 <label class="choice"><input type="radio" name="childGender" value="男の子">男の子</label>
@@ -122,22 +164,13 @@ body.compact header{padding:14px 0 2px}
 <p class="note">先頭の0から入力してください。ハイフンはあってもなくても大丈夫です。</p>
 <label class="field" for="email">保護者のメールアドレス<span class="optional">任意</span></label>
 <input id="email" type="email" autocomplete="email" placeholder="例：example@example.com">
-<div class="nav"><button class="btn primary" type="button" data-next>次へ：気になること</button></div>
+<div class="nav"><button class="btn primary" type="button" data-next>次へ：ご相談内容</button></div>
 </section>
 
 <!-- STEP2 -->
 <section class="card step hidden" data-step="2">
-<h2>気になることはありますか？</h2>
-<fieldset><legend>当院を何で知りましたか？<span class="required">必須</span></legend>
-<div class="choices">
-<label class="choice"><input type="radio" name="visitSource" value="Instagram">Instagram</label>
-<label class="choice"><input type="radio" name="visitSource" value="ホームページ">ホームページ</label>
-<label class="choice"><input type="radio" name="visitSource" value="家族、知人の紹介">家族、知人の紹介</label>
-<label class="choice"><input type="radio" name="visitSource" value="他の歯科医院からの紹介">他の歯科医院からの紹介</label>
-<label class="choice"><input type="radio" name="visitSource" value="通りがかり">通りがかり</label>
-<label class="choice"><input type="radio" name="visitSource" value="その他">その他</label>
-</div></fieldset>
-<fieldset><legend>お子さんのお口で気になることはありますか？<span class="required">必須・複数選択可</span></legend>
+<h2>ご相談内容</h2>
+<fieldset><legend>お子さまのお口で気になること<span class="required">必須・複数選択可</span></legend>
 <p class="note">当てはまるものをお選びください。詳しい内容はご来院時にお伺いします。</p>
 <div class="choices" id="concernChoices">
 <label class="choice"><input type="checkbox" name="concerns" value="歯並び">歯並び</label>
@@ -146,13 +179,24 @@ body.compact header{padding:14px 0 2px}
 <label class="choice"><input type="checkbox" name="concerns" value="口呼吸・口の開き">口呼吸・口の開き</label>
 <label class="choice"><input type="checkbox" name="concerns" value="指しゃぶりなどの癖">指しゃぶりなどの癖</label>
 <label class="choice"><input type="checkbox" name="concerns" value="歯が磨きにくい">歯が磨きにくい</label>
+<label class="choice wide"><input type="checkbox" name="concerns" value="矯正が必要か知りたい">矯正が必要か知りたい</label>
+<label class="choice wide"><input type="checkbox" name="concerns" value="矯正を始める時期を相談したい">矯正を始める時期を相談したい</label>
 <label class="choice wide"><input type="checkbox" name="concerns" value="その他">その他</label>
 </div>
 </fieldset>
-<label class="field" for="freeText">先生に伝えておきたいこと（任意）</label>
-<p class="note">学校の歯科健診で指摘されたことや、矯正の必要性・始める時期・治療期間・費用など、気になることがあれば自由にご記入ください。</p>
-<textarea id="freeText" rows="3" placeholder="お子さんの気持ちなども、よければご記入ください"></textarea>
+<label class="field" for="freeText">先生に伝えておきたいこと<span class="optional">任意</span></label>
+<p class="note">学校や園の歯科健診で指摘されたこと、矯正の必要性や始める時期、費用など、気になることをご記入ください。お子さまご本人の気持ちも、よろしければお聞かせください。</p>
+<textarea id="freeText" rows="3" placeholder="お子さまの気持ちなども、よければご記入ください"></textarea>
 <p class="note">※現在、歯に痛みがある場合は、矯正相談の日を待たず、早めにお近くの歯科医院へご相談ください。</p>
+<fieldset><legend>当院を知ったきっかけ<span class="required">必須</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="visitSource" value="Instagram">Instagram</label>
+<label class="choice"><input type="radio" name="visitSource" value="ホームページ">ホームページ</label>
+<label class="choice"><input type="radio" name="visitSource" value="家族、知人の紹介">家族、知人の紹介</label>
+<label class="choice"><input type="radio" name="visitSource" value="他の歯科医院からの紹介">他の歯科医院からの紹介</label>
+<label class="choice"><input type="radio" name="visitSource" value="通りがかり">通りがかり</label>
+<label class="choice"><input type="radio" name="visitSource" value="その他">その他</label>
+</div></fieldset>
 <p class="note">詳しいことは、ご来院の際に院長がお伺いします。</p>
 <div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>次へ：健康状態</button></div>
 </section>
@@ -162,7 +206,7 @@ body.compact header{padding:14px 0 2px}
 <h2>健康状態について</h2>
 <p class="note">安全に診療するための確認です。この入力で診断や治療の判断をすることはありません。</p>
 
-<fieldset><legend>お子さんがこれまでにかかった病気や、現在治療中の病気はありますか？<span class="required">必須</span></legend>
+<fieldset><legend>お子さまがこれまでにかかった病気や、現在治療中の病気はありますか？<span class="required">必須</span></legend>
 <div class="choices">
 <label class="choice"><input type="radio" name="medicalHistoryStatus" value="なし">なし</label>
 <label class="choice"><input type="radio" name="medicalHistoryStatus" value="あり">あり</label>
@@ -173,7 +217,7 @@ body.compact header{padding:14px 0 2px}
 <textarea id="medicalHistory" rows="2" placeholder="病名や、通院・服薬のことを書いてください"></textarea>
 </div>
 
-<fieldset><legend>お子さんにアレルギーはありますか？<span class="required">必須</span></legend>
+<fieldset><legend>お子さまにアレルギーはありますか？<span class="required">必須</span></legend>
 <div class="choices">
 <label class="choice"><input type="radio" name="allergiesStatus" value="なし">なし</label>
 <label class="choice"><input type="radio" name="allergiesStatus" value="あり">あり</label>
@@ -197,7 +241,7 @@ body.compact header{padding:14px 0 2px}
 <!-- STEP4 -->
 <section class="card step hidden" data-step="4">
 <h2>ご希望の日時</h2>
-<p class="note">取り消し線の時間は満席です。診療時間（月〜土10:00〜18:00）を参考にしたテスト用の予約枠です。</p>
+<p class="note">ご希望の日時をお選びください。<br>取り消し線のある時間は満席です。<br>※テスト用の予約枠です（診療時間 月〜土10:00〜18:00）。</p>
 <div id="slots"></div>
 <div class="selectedInfo hidden" id="selectedInfo"></div>
 <div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" data-next>予約内容を確認する</button></div>
@@ -208,24 +252,36 @@ body.compact header{padding:14px 0 2px}
 <h2>入力内容の確認</h2>
 <p class="note">内容を確認して、予約を確定してください。直したい場合は「戻る」で修正できます。</p>
 <div id="summary"></div>
-<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" id="bookBtn">この内容で予約を確定する</button></div>
+<div class="nav"><button class="btn ghost" type="button" data-back>戻る</button><button class="btn primary" type="button" id="bookBtn">予約を確定する</button></div>
 </section>
 
 <!-- 完了 -->
 <section class="card hidden" id="doneBox">
 <div class="doneMark">✓</div>
-<h2 style="text-align:center;font-size:24px">予約が確定しました</h2>
+<h2 style="display:block;text-align:center;font-size:24px">予約が確定しました</h2>
+<p class="note" style="text-align:center">※テスト制作のため、実際の予約受付ではありません。</p>
 <p class="doneWhen" id="doneWhen"></p>
 <p id="doneText" style="text-align:center;margin:0"></p>
-<p class="doneNo" id="doneNo"></p>
+<p class="doneNo"><span id="doneNo"></span><button type="button" class="copyNoBtn" id="copyNoBtn">コピー</button></p><p class="copyStatus hidden" id="copyNoStatus" role="status" aria-live="polite"></p>
 <a class="lineBtn" href="https://lin.ee/xhmSOyL">公式LINEに戻る</a>
 <details>
 <summary>変更・キャンセルのご連絡について</summary>
 <p class="note">変更・キャンセルのご連絡は、公式LINEのメッセージからお願いします。</p>
-<div class="nav"><button class="btn ghost" type="button" id="changeBtn" style="flex:1">変更・キャンセルの連絡文を作る</button></div>
+<div class="changeChoices">
+<button class="btn ghost on" type="button" id="changeTypeBtn" style="flex:none">予約日時を変更したい</button>
+<button class="btn ghost" type="button" id="cancelTypeBtn" style="flex:none">予約をキャンセルしたい</button>
+</div>
+<div id="hopeBox">
+<label class="field" for="hope1">変更希望日時・第1希望</label>
+<input id="hope1" type="text" placeholder="例：1月12日（火）10:00">
+<label class="field" for="hope2">変更希望日時・第2希望</label>
+<input id="hope2" type="text" placeholder="例：1月12日（火）13:30">
+</div>
+<textarea class="cancelText" id="cancelText" readonly aria-label="公式LINEへ送る連絡文"></textarea>
+<div class="nav"><button class="btn primary" type="button" id="copyChangeBtn">連絡文をコピーする</button></div>
 <p class="copyStatus hidden" id="copyStatus" role="status" aria-live="polite"></p>
-<textarea class="cancelText hidden" id="cancelText" readonly aria-label="公式LINEへ送る連絡文"></textarea>
-<a class="lineBtn hidden" id="cancelLineBtn" href="https://lin.ee/xhmSOyL" style="margin-top:12px">公式LINEを開く</a>
+<a class="lineBtn" id="cancelLineBtn" href="https://lin.ee/xhmSOyL" style="margin-top:12px">公式LINEを開く</a>
+<p class="note">メッセージの送信だけでは、予約の変更・キャンセルは完了しません。医院からの返信をお待ちください。</p>
 </details>
 </section>
 </div>
@@ -278,7 +334,7 @@ function goStep(n){
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==n));
  $('doneBox').classList.add('hidden');
  $('progressBox').classList.remove('hidden');
- $('stepMeta').textContent='STEP '+n+' / 5';document.body.classList.toggle('compact',n>=2);
+ $('stepMeta').textContent='STEP '+n+' / 5';$('stepName').textContent=['基本情報','ご相談内容','健康状態','ご希望の日時','入力内容の確認'][n-1];document.body.classList.toggle('compact',n>=2);
  [...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i<n));
  if(n===5)renderSummary();
  window.scrollTo({top:0,behavior:'smooth'});
@@ -287,7 +343,7 @@ function validateStep(n){
  const missing=[];
  if(n===1){
   if(!$('parentName').value.trim())missing.push('保護者のお名前');
-  if(!$('childName').value.trim())missing.push('お子さんのお名前');
+  if(!$('childName').value.trim())missing.push('お子さまのお名前');
   if(!$('childFurigana').value.trim())missing.push('ふりがな');
   syncBirthdate();if(!calcAge($('childBirthdate').value))missing.push('生年月日（正しい日付を年・月・日で入力）');
   if(!radioValue('childGender'))missing.push('性別');
@@ -299,7 +355,7 @@ function validateStep(n){
  }
  if(n===2){
   if(!radioValue('visitSource'))missing.push('当院を何で知りましたか');
-  if(!checkedValues('concerns').length)missing.push('お子さんのお口で気になること');
+  if(!checkedValues('concerns').length)missing.push('お子さまのお口で気になること');
  }
  if(n===3){
   const mh=radioValue('medicalHistoryStatus'),al=radioValue('allergiesStatus');
@@ -314,7 +370,7 @@ function validateStep(n){
 }
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
  const missing=validateStep(step);
- if(missing.length){showError('未入力の項目があります：'+missing.join('、'));return}
+ if(missing.length){document.querySelectorAll('.step:not(.hidden) input,.step:not(.hidden) textarea').forEach(i=>i.classList.toggle('invalid',i.type!=='radio'&&i.type!=='checkbox'&&!i.value.trim()&&(i.id!=='email'||!!i.value.trim())));showError('未入力の項目があります：'+missing.join('、'));return}
  if(returnToConfirm){returnToConfirm=false;goStep(5);}else goStep(step+1);
 }));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>goStep(step-1)));
@@ -336,7 +392,7 @@ function syncChoices(){
 document.querySelectorAll('.choice input').forEach(i=>i.addEventListener('change',syncChoices));
 
 function currentSlots(){
- if(!DEMO&&apiSlots)return apiSlots.map(s=>({id:s.id,label:s.label,booked:s.status!=='open'}));
+ if(!DEMO&&apiSlots)return apiSlots.slice().sort((a,b)=>String(a.startAt||'')<String(b.startAt||'')?-1:1).map(s=>({id:s.id,label:s.label,booked:s.status!=='open'}));
  return SLOT_DEFS.map(s=>({...s,booked:demoBooked.has(s.id)}));
 }
 async function refreshSlots(){
@@ -380,18 +436,18 @@ function collect(){
 }
 function renderSummary(){
  const d=collect();const sel=currentSlots().find(s=>s.id===selectedSlot);
- const rows=[
-  ['ご希望の日時',sel?sel.label:'—'],['保護者のお名前',d.parentName],
-  ['お子さんのお名前',d.childName+'（'+d.childFurigana+'）'],
+ const basic=[['保護者のお名前',d.parentName],['お子さまのお名前',d.childName+'（'+d.childFurigana+'）'],
   ['生年月日・年齢',d.childBirthdate+'（'+d.childAge+'）'],['性別',d.childGender],
-  ['保護者の電話番号',d.phone],['保護者のメール',d.email||'—'],
-  ['当院を何で知りましたか',d.visitSource],
-  ['気になること',d.concern||'—'],
-  ['先生に伝えておきたいこと',d.freeText||'—'],
-  ['病気について',d.medicalHistory||'—'],['アレルギーについて',d.allergies||'—'],
-  ['妊娠・授乳について',d.pregnancyNursing]];
- const groups=[['基本情報',1,rows.slice(1,7)],['気になること',2,rows.slice(7,10)],['健康状態',3,rows.slice(10,13)],['ご希望の日時',4,rows.slice(0,1)]];
- $('summary').innerHTML=groups.map(g=>`<h3 style="color:var(--sage);margin:20px 0 0">${g[0]} <button type="button" class="editBtn" data-edit="${g[1]}" style="float:right;border:1px solid var(--sage);background:#fff;color:var(--sage);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer">修正する</button></h3><table>`+g[2].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')+'</table>').join('');
+  ['保護者の電話番号',d.phone],['保護者のメールアドレス',d.email||'未入力']];
+ const consult=[['お子さまのお口で気になること',d.concern||'未入力'],
+  ['先生に伝えておきたいこと',d.freeText||'未入力'],['当院を知ったきっかけ',d.visitSource||'未入力']];
+ const health=[['病気について',d.medicalHistory||'未入力'],['アレルギーについて',d.allergies||'未入力'],
+  ['妊娠・授乳について',d.pregnancyNursing||'未入力']];
+ const groups=[['基本情報',1,basic],['ご相談内容',2,consult],['健康状態',3,health]];
+ $('summary').innerHTML='<h3 class="sumHead">ご予約日時<button type="button" class="editBtn" data-edit="4">修正する</button></h3>'
+  +'<div class="sumWhen">'+esc(sel?sel.label:'未入力')+'</div>'
+  +groups.map(g=>'<h3 class="sumHead">'+g[0]+'<button type="button" class="editBtn" data-edit="'+g[1]+'">修正する</button></h3><table>'
+   +g[2].map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>').join('');
  document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{returnToConfirm=true;goStep(Number(b.dataset.edit));}));
 }
 $('bookBtn').addEventListener('click',async()=>{
@@ -406,16 +462,16 @@ $('bookBtn').addEventListener('click',async()=>{
    if(demoBooked.has(data.slotId))throw new Error('その時間は予約済みになりました。別の日時を選んでください。');
    demoBooked.add(data.slotId);
    slotLabel=SLOT_DEFS.find(s=>s.id===data.slotId).label;
-   lastBooking={id:'demo-'+Date.now(),slotLabel,parentName:data.parentName};
+   lastBooking={id:'demo-'+Date.now(),slotLabel,parentName:data.parentName,childName:data.childName};
   }else{
    const r=await api({action:'book',...data});
    if(!r.ok)throw new Error(r.error||'予約できませんでした。');
-   slotLabel=r.slotLabel;lastBooking={id:r.reservationId,slotLabel,parentName:data.parentName};
+   slotLabel=r.slotLabel;lastBooking={id:r.reservationId,slotLabel,parentName:data.parentName,childName:data.childName};
   }
   showError('');
   document.querySelectorAll('.step').forEach(s=>s.classList.add('hidden'));
   $('progressBox').classList.add('hidden');
-  document.body.classList.add('compact');$('doneWhen').textContent=slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+lastBooking.id;
+  document.body.classList.add('compact');$('doneWhen').textContent=slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+lastBooking.id;buildChangeText();
   $('doneBox').classList.remove('hidden');
   selectedSlot='';bookingKey='';await refreshSlots();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -429,10 +485,10 @@ $('bookBtn').addEventListener('click',async()=>{
    /* 通信不明: 同じ冪等キーで登録状況を確認し、二重予約を防ぐ */
    const st=await checkBookingStatus();
    if(st&&st.found){
-    lastBooking={id:st.reservationId,slotLabel:st.slotLabel,parentName:data.parentName};
+    lastBooking={id:st.reservationId,slotLabel:st.slotLabel,parentName:data.parentName,childName:data.childName};
     document.querySelectorAll('.step').forEach(x=>x.classList.add('hidden'));
     $('progressBox').classList.add('hidden');
-    document.body.classList.add('compact');$('doneWhen').textContent=st.slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+st.reservationId;
+    document.body.classList.add('compact');$('doneWhen').textContent=st.slotLabel;$('doneText').textContent=data.parentName+'様の相談予約を受け付けました。';$('doneNo').textContent='予約番号：'+st.reservationId;buildChangeText();
     $('doneBox').classList.remove('hidden');selectedSlot='';bookingKey='';refreshSlots();
     window.scrollTo({top:0,behavior:'smooth'});
    }else{
@@ -440,24 +496,49 @@ $('bookBtn').addEventListener('click',async()=>{
    }
   }
  }
- submitting=false;btn.disabled=false;btn.textContent='この内容で予約を確定する';
+ submitting=false;btn.disabled=false;btn.textContent='予約を確定する';
 });
-$('changeBtn').addEventListener('click',async()=>{
- const text=lastBooking?`予約の変更・キャンセルをお願いします。\n予約番号：${lastBooking.id}\nお名前：${lastBooking.parentName}\n現在の予約日時：${lastBooking.slotLabel}\n変更希望日時：`:'予約の変更・キャンセルをお願いします。';
+let changeType='change';
+function buildChangeText(){
+ const b=lastBooking||{id:'',childName:'',slotLabel:''};
+ const text=changeType==='change'
+  ?`予約日時の変更をお願いします。\n\n予約番号：${b.id}\nお子さまのお名前：${b.childName||''}\n現在の予約日時：${b.slotLabel}\n\n変更希望日時\n第1希望：${$('hope1').value.trim()}\n第2希望：${$('hope2').value.trim()}\n\nよろしくお願いいたします。`
+  :`予約のキャンセルをお願いします。\n\n予約番号：${b.id}\nお子さまのお名前：${b.childName||''}\n現在の予約日時：${b.slotLabel}\n\nよろしくお願いいたします。`;
+ const box=$('cancelText');box.value=text;
+ box.style.height='auto';box.style.height=(box.scrollHeight+4)+'px';
+}
+function setChangeType(t){
+ changeType=t;
+ $('changeTypeBtn').classList.toggle('on',t==='change');
+ $('cancelTypeBtn').classList.toggle('on',t==='cancel');
+ $('hopeBox').classList.toggle('hidden',t!=='change');
+ $('copyStatus').classList.add('hidden');
+ buildChangeText();
+}
+$('changeTypeBtn').addEventListener('click',()=>setChangeType('change'));
+$('cancelTypeBtn').addEventListener('click',()=>setChangeType('cancel'));
+['hope1','hope2'].forEach(id=>$(id).addEventListener('input',buildChangeText));
+async function copyText(text,box){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+ if(box){box.focus();box.select();box.setSelectionRange(0,box.value.length);
+  try{return document.execCommand('copy');}catch(e){}}
+ return false;
+}
+$('copyChangeBtn').addEventListener('click',async()=>{
+ buildChangeText();
  const box=$('cancelText'),status=$('copyStatus');
- box.value=text;box.classList.remove('hidden');$('cancelLineBtn').classList.remove('hidden');
- let copied=false;
- try{
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);copied=true;}
- }catch(e){}
- if(!copied){
-  box.focus();box.select();box.setSelectionRange(0,box.value.length);
-  try{copied=document.execCommand('copy');}catch(e){}
- }
- status.textContent=copied?'コピーしました。公式LINEに貼って送ってください。':'自動でコピーできませんでした。下の文を長押ししてコピーし、公式LINEに貼って送ってください。';
+ const copied=await copyText(box.value,box);
+ status.textContent=copied?'コピーしました。公式LINEのトーク画面に貼り付けて送信してください。'
+  :'自動でコピーできませんでした。上の文を長押ししてコピーし、公式LINEのトーク画面に貼り付けて送信してください。';
  status.classList.remove('hidden');
  if(!copied){box.focus();box.select();}
- status.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('copyNoBtn').addEventListener('click',async()=>{
+ if(!lastBooking)return;
+ const copied=await copyText(lastBooking.id,null);
+ const st=$('copyNoStatus');
+ st.textContent=copied?'予約番号をコピーしました。':'自動でコピーできませんでした。予約番号を長押ししてコピーしてください。';
+ st.classList.remove('hidden');
 });
 function setRadio(name,value){document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.checked=i.value===value)}
 function setChecks(name,value){
@@ -506,3 +587,5 @@ goStep(1);refreshSlots();prefillIntake();
 </script>
 </body>
 </html>
+
+チャット — 茶々丸

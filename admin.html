@@ -11,8 +11,8 @@
 body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);background:linear-gradient(180deg,var(--sky) 0,var(--mint) 220px,#fff 520px);line-height:1.65;font-size:16px;min-height:100vh}
 .testbar{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;text-align:center;font-size:13px;font-weight:bold;padding:9px 12px;letter-spacing:.02em}
 .wrap{max-width:960px;margin:0 auto;padding:20px 14px 56px}
-header{text-align:center;background:rgba(255,255,255,.82);border:1px solid var(--border);border-radius:24px;padding:18px 16px 14px;box-shadow:0 8px 24px rgba(18,58,92,.08)}
-header img{width:132px;border-radius:14px;background:#fff}
+header{text-align:center;background:rgba(255,255,255,.82);border:1px solid var(--border);border-radius:20px;padding:10px 14px 8px;box-shadow:0 8px 24px rgba(18,58,92,.08)}
+header img{width:88px;border-radius:10px;background:#fff;mix-blend-mode:multiply}
 h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;color:var(--navy);font-size:23px;margin:8px 0 4px;letter-spacing:.04em}
 .card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:20px 18px;margin-top:16px;box-shadow:0 8px 24px rgba(18,58,92,.07)}
 .note{font-size:14px;color:var(--sub)}
@@ -86,6 +86,27 @@ details.fold>summary{cursor:pointer;font-weight:bold;color:var(--teal);min-heigh
 .weekDay{margin-top:18px}
 .weekDay h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--navy);font-size:18px;margin:0 0 8px;border-bottom:2.5px solid var(--mint);padding-bottom:4px}
 @media(max-width:560px){.wrap{padding:14px 10px 48px}.card{padding:16px 13px;border-radius:18px}.calCell{min-height:64px;padding:4px 2px;border-radius:11px}.calCell .n{font-size:11px}.seg button{padding:10px 16px}h1{font-size:20px}}
+
+.toolbarRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.toolbarRow .tbtn{flex:1;min-height:44px}
+details.fold>summary{justify-content:space-between}
+details.fold>summary:after{content:"+";font-size:20px;color:var(--teal)}
+details.fold[open]>summary:after{content:"−"}
+.weekDay{margin-top:10px}.weekDay .note{margin:2px 0 6px}
+.counts .countBox{min-width:100px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media(max-width:560px){.cal{gap:4px}.calCell{min-height:58px}.calCell .sym{font-size:16px;line-height:1.3}.calCell .n{font-size:12px}}
+
+.slotForm{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.slotForm .full{grid-column:1/-1}
+.delSlotBtn{margin-top:8px;border:1.5px solid #d8a7a7;background:#fff;color:var(--red);border-radius:999px;padding:7px 16px;font-weight:bold;cursor:pointer;min-height:40px;font-size:14px}
+@media(max-width:560px){.slotForm{grid-template-columns:1fr 1fr}}
+#slotSetting{border:0;padding:0;background:transparent;margin-top:4px}
+#slotSetting>summary{list-style:none;justify-content:center;min-height:52px;border:1.5px solid var(--teal);border-radius:999px;background:#fff;padding:10px 22px;box-shadow:0 4px 12px rgba(14,124,134,.12)}
+#slotSetting>summary::-webkit-details-marker{display:none}
+#slotSetting>summary:after{margin-left:12px;font-size:22px;line-height:1}
+#slotSetting[open]{border:1.5px solid var(--border);border-radius:18px;padding:14px;background:#fff}
+#slotSetting[open]>summary{border:0;box-shadow:none;min-height:44px;padding:4px 6px;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -102,20 +123,46 @@ details.fold>summary{cursor:pointer;font-weight:bold;color:var(--teal);min-heigh
 <p id="error" role="alert"></p>
 </div>
 <div id="main" class="hidden">
+<details class="fold" id="slotSetting">
+<summary>予約枠を追加</summary>
+<p class="note">受付日と受付時間、1枠の時間を入れて「予約枠を追加する」を押してください。追加した枠は、保護者の予約ページに空き日時として表示されます。すでに枠がある時間と重なる分は追加されません。</p>
+<div class="slotForm">
+<div class="full"><label for="slotDate">受付日</label><input type="date" id="slotDate"></div>
+<div><label for="slotStart">開始時刻</label><input type="time" id="slotStart" value="10:00"></div>
+<div><label for="slotEnd">終了時刻</label><input type="time" id="slotEnd" value="12:00"></div>
+<div class="full"><label for="slotDuration">1枠の時間</label>
+<select id="slotDuration">
+<option value="30">30分</option>
+<option value="45">45分</option>
+<option value="60" selected>60分</option>
+<option value="90">90分</option>
+<option value="120">2時間</option>
+</select></div>
+</div>
+<p class="note" id="slotPreview"></p>
+<button type="button" class="primary" id="addSlotsBtn">予約枠を追加する</button>
+<p class="saveMsg" id="slotMsg" role="alert"></p>
+</details>
 <div class="counts">
-<div class="countBox">本日の予約<br><b id="todayCount">—</b> 件</div>
-<div class="countBox">今週の予約<br><b id="weekCount">—</b> 件</div>
+<div class="countBox"><span id="countLabel1">予約</span><br><b id="countBooked">—</b> 件</div>
+<div class="countBox"><span id="countLabel2">空き</span><br><b id="countOpen">—</b> 枠</div>
+<div class="countBox"><span id="countLabel3">要確認</span><br><b id="countWarn">—</b> 件</div>
 </div>
 <div class="toolbar">
+<div class="toolbarRow">
 <div class="seg" role="tablist">
 <button type="button" data-view="day">日</button>
 <button type="button" data-view="week">週</button>
 <button type="button" data-view="month">月</button>
 </div>
+<button type="button" class="tbtn" id="refreshBtn">⟳ データ更新</button>
+<button type="button" class="tbtn" id="logoutBtn">ログアウト</button>
+</div>
+<div class="toolbarRow">
 <button type="button" class="tbtn" id="prevBtn">← 前へ</button>
 <button type="button" class="tbtn" id="todayBtn">今日に戻る</button>
 <button type="button" class="tbtn" id="nextBtn">次へ →</button>
-<button type="button" class="tbtn" id="refreshBtn">⟳ データ更新</button>
+</div>
 </div>
 <div class="period" id="periodLabel"></div>
 <div id="viewBox"></div>
@@ -199,13 +246,13 @@ function medInfo(kind,value){
  if(!v)return{level:'unknown',title:'未回答・要確認',body:'未回答です。来院時にご確認ください。',warn:true};
  if(v==='なし'||v==='該当なし')return{level:'none',title:v,body:'',warn:false};
  if(v==='わからない')return{level:'yellow',title:'不明・要確認',body:'「わからない」と回答されています。来院時にご確認ください。',warn:true};
- if(kind==='allergy')return{level:'red',title:'アレルギーあり・要確認',body:v,warn:true};
+ if(kind==='allergy')return{level:'red',title:'⚠ 要確認',body:v,warn:true};
  if(kind==='pregnancy')return{level:'orange',title:v+'・要確認',body:'',warn:true};
- return{level:'orange',title:'あり・要確認',body:v,warn:true};
+ return{level:'orange',title:'⚠ 要確認',body:v,warn:true};
 }
 function medList(r){
  return [
-  {label:'既往歴・現在治療中の病気',info:medInfo('history',r.medicalHistory)},
+  {label:'既往歴・治療中の病気',info:medInfo('history',r.medicalHistory)},
   {label:'アレルギー',info:medInfo('allergy',r.allergies)},
   {label:'妊娠・授乳',info:medInfo('pregnancy',r.pregnancyNursing)}
  ];
@@ -231,7 +278,7 @@ async function load(isRefresh){
   reservations=Array.isArray(r.reservations)?r.reservations:[];
   slots=Array.isArray(r.slots)?r.slots:[];
   loaded=true;dirty.clear();
-  $('main').classList.remove('hidden');
+  $('main').classList.remove('hidden');$('authBox').classList.add('hidden');
   render();
  }catch(e){
   $('error').textContent='通信できませんでした。予約データは取得できていません（0件という意味ではありません）。時間をおいて再度お試しください。';
@@ -241,27 +288,44 @@ async function load(isRefresh){
 function render(){
  if(!loaded)return;
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
- const today=jstToday();
- $('todayCount').textContent=resOn(today).length;
- const mon=mondayOf(today);let week=0;
- for(let i=0;i<7;i++)week+=resOn(addDays(mon,i)).length;
- $('weekCount').textContent=week;
+ let dates=[],label='';
+ if(view==='day'){dates=[cursor];label=fmtDate(cursor);}
+ else if(view==='week'){const mon=mondayOf(cursor);dates=Array.from({length:7},(_,i)=>addDays(mon,i));label='表示中の週';}
+ else{const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  dates=Array.from({length:last},(_,i)=>new Date(Date.UTC(y,m,i+1)));label='表示中の月';}
+ const keys=new Set(dates.map(keyOf));
+ const periodSlots=slots.filter(s=>{const d=slotDate(s);return d&&keys.has(keyOf(d))});
+ const periodRes=reservations.filter(r=>{if(r.status==='cancelled'||r.cancelled)return false;
+  const d=slotDate(slotOf(r));return d&&keys.has(keyOf(d))});
+ $('countLabel1').textContent=label+'の予約';
+ $('countLabel2').textContent=label+'の空き';
+ $('countLabel3').textContent=label+'の要確認';
+ $('countBooked').textContent=periodRes.length;
+ $('countOpen').textContent=periodSlots.filter(s=>s.status==='open'&&!resOfSlot(s)).length;
+ $('countWarn').textContent=periodRes.filter(needsCheck).length;
  if(view==='day')renderDay();
  else if(view==='week')renderWeek();
  else renderMonth();
  bindDetailEvents();
+ document.querySelectorAll('[data-delslot]').forEach(b=>b.addEventListener('click',()=>deleteSlot(b.dataset.delslot)));
+}
+function slotRange(s){
+ const st=slotTime(s);
+ if(s&&s.endAt){const d=new Date(s.endAt);if(!isNaN(d))
+  return st+'〜'+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);}
+ return st;
 }
 function slotCardHtml(s){
  const r=resOfSlot(s);
  if(!r){
   const open=s.status==='open';
-  return `<div class="slotCard openSlot"><div class="slotTop"><span class="slotTime">${esc(slotTime(s))}</span><span class="badge openB">${open?'○ 空き枠':'× 予約済み（詳細データなし）'}</span></div></div>`;
+  return `<div class="slotCard openSlot"><div class="slotTop"><span class="slotTime">${esc(slotRange(s))}</span><span class="badge openB">${open?'○ 空き枠':'× 予約済み（詳細データなし）'}</span></div>${open?`<button type="button" class="delSlotBtn" data-delslot="${esc(s.id)}">この枠を削除</button>`:''}</div>`;
  }
  const d=slotDate(s);
  const age=ageAt(r.childBirthdate,d)||r.childAge||r.age||'';
  const tags=concernsList(r).map(c=>`<span class="tag">${esc(c)}</span>`).join('');
  return `<div class="slotCard">
-  <div class="slotTop"><span class="slotTime">${esc(slotTime(s))}</span>
+  <div class="slotTop"><span class="slotTime">${esc(slotRange(s))}</span>
   <span class="slotName">${esc(r.childName||r.parentName||'—')}${r.childName?'さん':''}</span>
   <span class="slotMeta">${esc(age)}</span>
   ${needsCheck(r)?'<span class="badge warn">⚠ 医療情報・要確認</span>':''}</div>
@@ -303,7 +367,7 @@ function renderMonth(){
  const first=new Date(Date.UTC(y,m,1));
  const start=mondayOf(first);
  const todayKey=keyOf(jstToday()),selKey=keyOf(cursor);
- let html='<div class="legend">○ 空きあり　△ 残りわずか（空き1枠）　× 満枠　休 休診日　－ 予約枠なし　数字は「予約件数／全枠数」です。日付を押すとその日の表示へ移動します。</div>';
+ let html='<div class="legend"><span>○ 空きあり</span><span>△ 残り1枠</span><span>× 満枠</span><span>休 休診日</span><span>− 予約枠なし</span><span>数字は予約件数/全枠数</span></div>';
  html+='<div class="cal">'+['月','火','水','木','金','土','日'].map(w=>`<div class="calHead">${w}</div>`).join('');
  for(let i=0;i<42;i++){
   const date=addDays(start,i);const k=keyOf(date);
@@ -313,12 +377,12 @@ function renderMonth(){
   let cls='calCell',sym='',num='';
   if(date.getUTCMonth()!==m)cls+=' other';
   if(list.length){
-   num=booked+'／'+list.length;
-   if(open===0){cls+=' full';sym='× 満枠';}
-   else if(open===1){cls+=' few';sym='△ 残り1';}
-   else{cls+=' open';sym='○ 空き';}
+   num=booked+'/'+list.length;
+   if(open===0){cls+=' full';sym='×';}
+   else if(open===1){cls+=' few';sym='△';}
+   else{cls+=' open';sym='○';}
   }else if(date.getUTCDay()===0){cls+=' closed';sym='休';}
-  else{cls+=' noslot';sym='－';}
+  else{cls+=' noslot';sym='−';}
   if(k===todayKey)cls+=' today';
   if(k===selKey)cls+=' sel';
   html+=`<button type="button" class="${cls}" data-caldate="${k}"><div class="d">${date.getUTCDate()}</div><div class="sym">${sym}</div><div class="n">${num}</div></button>`;
@@ -337,7 +401,7 @@ function detailHtml(r,s){
  const age=ageAt(r.childBirthdate,d);
  const med=medList(r).map(x=>`
   <div class="medCard med-${x.info.level}">
-   <div class="medTitle">${esc(x.label)}：${esc(x.info.title)}</div>
+   <div class="medTitle">${esc(x.label)}${x.info.warn?'　':'：'}${esc(x.info.title)}</div>
    ${x.info.body?`<div class="medBody">${esc(x.info.body)}</div>`:''}
   </div>`).join('');
  const tags=concernsList(r).map(c=>`<span class="tag">${esc(c)}</span>`).join('');
@@ -451,6 +515,56 @@ function bindDetailEvents(){
   }catch(e){alert('通信できませんでした。取り消されたかどうか分からないため、データ更新で確認してください。');}
  }));
 }
+/* ---- 予約枠の設定 ---- */
+function slotPlan(){
+ const date=$('slotDate').value,start=$('slotStart').value,end=$('slotEnd').value,dur=+$('slotDuration').value;
+ const toMin=v=>{const m=String(v||'').match(/^(\d{1,2}):(\d{2})$/);return m?+m[1]*60+ +m[2]:null};
+ const s=toMin(start),e=toMin(end);
+ if(!date||s===null||e===null||e<=s||!dur)return null;
+ const times=[];
+ for(let min=s;min+dur<=e;min+=dur)times.push(String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0'));
+ return times.length?times:null;
+}
+function updateSlotPreview(){
+ const times=slotPlan();
+ $('slotPreview').textContent=times
+  ?'追加される枠：'+times.join('、')+'（'+times.length+'枠）'
+  :'受付日・開始時刻・終了時刻・1枠の時間を確認してください。';
+}
+['slotDate','slotStart','slotEnd','slotDuration'].forEach(id=>$(id).addEventListener('change',updateSlotPreview));
+$('slotDate').value=keyOf(jstToday());
+updateSlotPreview();
+$('addSlotsBtn').addEventListener('click',async()=>{
+ const msg=$('slotMsg');msg.className='saveMsg';msg.textContent='';
+ if(!slotPlan()){msg.className='saveMsg ng';msg.textContent='受付日と時刻を確認してください。終了時刻は開始時刻より後にしてください。';return}
+ const btn=$('addSlotsBtn');btn.disabled=true;
+ try{
+  const r=await api({action:'adminAddSlots',adminToken:token(),date:$('slotDate').value,startTime:$('slotStart').value,endTime:$('slotEnd').value,durationMin:+$('slotDuration').value});
+  if(!r||!r.ok){msg.className='saveMsg ng';msg.textContent=(r&&r.error)||'予約枠を追加できませんでした。';return}
+  if(Array.isArray(r.slots))slots=r.slots;
+  const p=$('slotDate').value.split('-');
+  cursor=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));view='day';
+  render();
+  msg.className='saveMsg ok';
+  msg.textContent=r.added.length
+   ?'予約枠を追加しました：'+r.added.join('、')+(r.skipped.length?'（重なるため追加しなかった枠：'+r.skipped.join('、')+'）':'')
+   :'重なる枠があるため、追加されませんでした：'+r.skipped.join('、');
+ }catch(e){
+  msg.className='saveMsg ng';
+  msg.textContent='通信できませんでした。追加されたかどうか分からないため、データ更新で確認してください。';
+ }finally{btn.disabled=false}
+});
+async function deleteSlot(id){
+ const s=slots.find(x=>x.id===id);
+ if(!s)return;
+ if(!confirm((s.label||slotRange(s))+' の空き枠を削除しますか？\n保護者の予約ページにも表示されなくなります。'))return;
+ try{
+  const r=await api({action:'adminDeleteSlot',adminToken:token(),slotId:id});
+  if(!r||!r.ok){alert((r&&r.error)||'削除できませんでした。');return}
+  if(Array.isArray(r.slots))slots=r.slots;
+  render();
+ }catch(e){alert('通信できませんでした。削除されたかどうか分からないため、データ更新で確認してください。');}
+}
 /* ---- 操作 ---- */
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
  if(view===b.dataset.view)return;
@@ -473,6 +587,7 @@ $('todayBtn').addEventListener('click',()=>{
 });
 $('refreshBtn').addEventListener('click',()=>load(true));
 $('loadBtn').addEventListener('click',()=>load(false));
+$('logoutBtn').addEventListener('click',()=>{if(!confirmLeave())return;dirty.clear();reservations=[];slots=[];loaded=false;openDetailId='';$('adminToken').value='';$('main').classList.add('hidden');$('authBox').classList.remove('hidden');});
 $('adminToken').addEventListener('keydown',e=>{if(e.key==='Enter')load(false)});
 window.addEventListener('beforeunload',e=>{
  if(dirty.size){e.preventDefault();e.returnValue='';}
@@ -480,3 +595,5 @@ window.addEventListener('beforeunload',e=>{
 </script>
 </body>
 </html>
+
+チャット — 茶々丸
